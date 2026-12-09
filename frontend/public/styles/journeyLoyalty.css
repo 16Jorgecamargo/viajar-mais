@@ -1,0 +1,369 @@
+.loyalty-section {
+  --pin: 260vh;
+}
+
+.loyalty-stage {
+  background: linear-gradient(#fada7c, #f9e6ac 46%, #f5efcf);
+}
+
+.loyalty-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper-texture) 0 0 / 60rem;
+  mix-blend-mode: multiply;
+  opacity: .55;
+}
+
+.loyalty-sun,
+.loyalty-cloud,
+.loyalty-range,
+.loyalty-hill,
+.loyalty-plots {
+  position: absolute;
+}
+
+.loyalty-sun {
+  top: 12%;
+  right: 8%;
+  width: calc(var(--u) * 26);
+  height: auto;
+  filter: drop-shadow(0 .6rem 1rem rgba(160, 80, 10, .35));
+}
+
+.loyalty-cloud {
+  height: auto;
+  filter: drop-shadow(0 .6rem .5rem rgba(150, 90, 20, .3));
+}
+
+.loyalty-cloud-a {
+  top: 22%;
+  left: 52%;
+  width: calc(var(--u) * 26);
+}
+
+.loyalty-cloud-b {
+  top: 13%;
+  left: 70%;
+  width: calc(var(--u) * 16);
+}
+
+.loyalty-range {
+  bottom: 22%;
+  left: -4vw;
+  width: 136vw;
+  height: auto;
+  min-height: 24vh;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.loyalty-hill {
+  left: -10vw;
+  width: 124vw;
+  filter: drop-shadow(0 -.5rem .6rem rgba(30, 40, 4, .4));
+}
+
+.loyalty-hill::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7.4rem;
+  background: var(--hill-art) 0 0 / 100% 100% no-repeat;
+}
+
+.loyalty-hill::after {
+  content: "";
+  position: absolute;
+  inset: 7.3rem 0 0;
+  background: var(--hill);
+}
+
+.loyalty-hill-back {
+  --hill-art: url("../assets/images/journey/wave-leaf.webp");
+  --hill: #2c6a39;
+  bottom: -2rem;
+  height: 35%;
+  transform: scaleX(-1);
+}
+
+.loyalty-hill-front {
+  --hill-art: url("../assets/images/journey/wave-moss.webp");
+  --hill: #7c8c22;
+  bottom: -2rem;
+  height: 24%;
+}
+
+.loyalty-plots {
+  right: calc(var(--u) * 2);
+  bottom: calc(20% + var(--u) * 1);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: calc(100vw - var(--u) * 62);
+}
+
+.loyalty-plot {
+  position: relative;
+  height: calc(var(--u) * 50);
+}
+
+.loyalty-tree {
+  position: absolute;
+  bottom: calc(var(--u) * -2);
+  left: 50%;
+  width: calc(var(--u) * (36 + var(--slot) * 6));
+  height: auto;
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 .6rem .7rem rgba(40, 40, 4, .4));
+}
+
+.loyalty-seed {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--u) * 6.4);
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 .4rem .3rem rgba(50, 24, 2, .5));
+}
+
+.loyalty-sign {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--u) * 1.6);
+  left: 50%;
+  width: calc(var(--u) * 27);
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 1.4) calc(var(--u) * 1.3);
+  background: #e6d3ac var(--paper-texture) 0 0 / 40rem;
+  border-radius: calc(var(--u) * 1.6);
+  box-shadow: var(--bevel-paper), var(--shadow-mid);
+  translate: -50% 0;
+  text-align: center;
+  transition: background-color .4s ease, rotate .6s var(--spring), scale .6s var(--spring);
+}
+
+.loyalty-sign strong,
+.loyalty-sign span,
+.loyalty-sign small {
+  display: block;
+}
+
+.loyalty-sign strong {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: max(calc(var(--u) * 2.4), 18px);
+  line-height: 1.08;
+}
+
+.loyalty-sign span {
+  margin: calc(var(--u) * .3) 0 calc(var(--u) * .4);
+  font-size: max(calc(var(--u) * 1.75), 15px);
+  line-height: 1.2;
+}
+
+.loyalty-sign small {
+  color: #6a3204;
+  font-size: max(calc(var(--u) * 1.7), 14px);
+  font-weight: 600;
+}
+
+.loyalty-plot.is-reached .loyalty-sign {
+  background-color: #fff6e2;
+  rotate: calc((var(--slot) - 1) * 2deg);
+  scale: 1.04;
+}
+
+.loyalty-plots {
+  z-index: 3;
+}
+
+.loyalty-hill-front {
+  z-index: 2;
+}
+
+.loyalty-copy {
+  position: absolute;
+  top: calc(var(--u) * 13);
+  left: calc(var(--u) * 8);
+  z-index: 4;
+  width: calc(var(--u) * 46);
+}
+
+.loyalty-copy .journey-title {
+  font-size: max(calc(var(--u) * 6.2), 34px);
+}
+
+.loyalty-copy .journey-lead {
+  font-size: max(calc(var(--u) * 2.1), 16px);
+}
+
+.loyalty-count {
+  margin-top: calc(var(--u) * 2.4);
+  padding: calc(var(--u) * 1.8) calc(var(--u) * 2.2) calc(var(--u) * 1.8);
+  background: var(--paper-light) var(--paper-texture) 0 0 / 40rem;
+  border-radius: calc(var(--u) * 2.2);
+  box-shadow: var(--bevel-paper), var(--shadow-mid);
+  font-size: max(calc(var(--u) * 1.9), 16px);
+  line-height: 1.3;
+}
+
+.loyalty-total {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.loyalty-total strong {
+  color: var(--clay-text);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: max(calc(var(--u) * 7), 44px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.loyalty-slider {
+  display: grid;
+  margin-top: calc(var(--u) * .8);
+}
+
+.loyalty-rule {
+  margin-top: calc(var(--u) * 1);
+  padding-top: calc(var(--u) * 1);
+  border-top: .15rem dashed var(--paper-edge);
+  color: #5a4526;
+  font-size: max(calc(var(--u) * 1.75), 15px);
+  line-height: 1.3;
+}
+
+.is-flat .loyalty-stage {
+  padding: 11rem 4rem 34rem;
+}
+
+.is-flat .loyalty-copy {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: 60rem;
+  margin-bottom: 44rem;
+}
+
+.is-flat .loyalty-plots {
+  bottom: 24rem;
+}
+
+.is-flat .loyalty-hill-back {
+  height: 34rem;
+}
+
+.is-flat .loyalty-hill-front {
+  height: 26rem;
+}
+
+.is-flat .loyalty-range {
+  bottom: 24rem;
+}
+
+.is-flat .loyalty-plot {
+  height: 30rem;
+}
+
+@media (max-width: 1180px) {
+  .loyalty-copy {
+    top: 8.4rem;
+    left: 2.4rem;
+    width: calc(100% - 4.8rem);
+    max-width: 60rem;
+  }
+
+  .loyalty-copy .journey-title {
+    max-width: none;
+    font-size: clamp(3rem, 7vw, 5rem);
+  }
+
+  .loyalty-copy .journey-lead {
+    margin-top: .8rem;
+    font-size: 1.7rem;
+  }
+
+  .loyalty-count {
+    margin-top: 1.4rem;
+    padding: 1.2rem 1.6rem;
+    border-radius: 2rem;
+    font-size: 1.6rem;
+  }
+
+  .loyalty-total strong {
+    font-size: 4rem;
+  }
+
+  .loyalty-rule {
+    margin-top: .8rem;
+    padding-top: .8rem;
+    font-size: 1.45rem;
+  }
+
+  .loyalty-sun {
+    top: 40%;
+    width: 16rem;
+  }
+
+  .loyalty-cloud {
+    display: none;
+  }
+
+  .loyalty-plots {
+    right: 0;
+    bottom: 20%;
+    width: 100%;
+    padding: 0 .8rem;
+  }
+
+  .loyalty-plot {
+    height: 26vh;
+  }
+
+  .loyalty-tree {
+    width: min(calc(40vw + var(--slot) * 2vw), 34rem);
+  }
+
+  .loyalty-hill {
+    left: -40vw;
+    width: max(150vw, 110rem);
+  }
+
+  .loyalty-seed {
+    width: min(4.6rem, 9vw);
+  }
+
+  .loyalty-sign {
+    top: calc(100% + 1.2rem);
+    width: calc(100% - 1rem);
+    max-width: 24rem;
+    padding: .9rem .8rem 1rem;
+    border-radius: 1.4rem;
+  }
+
+  .loyalty-sign strong {
+    font-size: 1.65rem;
+  }
+
+  .loyalty-sign span {
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  .loyalty-sign small {
+    font-size: 1.4rem;
+  }
+
+  .is-flat .loyalty-stage {
+    padding: 9rem 2.4rem 30rem;
+  }
+
+  .is-flat .loyalty-copy {
+    margin-bottom: 34rem;
+  }
+}

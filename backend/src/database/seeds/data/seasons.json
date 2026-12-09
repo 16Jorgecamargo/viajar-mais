@@ -1,0 +1,66 @@
+[
+  {
+    "id": "summer",
+    "label": "Verão",
+    "months": "De dezembro a março",
+    "text": "Mar morno no litoral, praia de rio no Noroeste e no Oeste.",
+    "ideas": [
+      "Praias da Ilha do Mel",
+      "Ilhas do rio Paraná, em Porto Rico",
+      "Balneário de Santa Helena"
+    ],
+    "destinations": [
+      "ilha-do-mel",
+      "porto-rico",
+      "santa-helena"
+    ]
+  },
+  {
+    "id": "autumn",
+    "label": "Outono",
+    "months": "De março a junho",
+    "text": "Tempo de pinhão, céu limpo e vinho novo.",
+    "ideas": [
+      "Pinhão na chapa em Guarapuava",
+      "Vinícolas de Bituruna",
+      "Mirantes do Cânion Guartelá"
+    ],
+    "destinations": [
+      "guarapuava",
+      "bituruna",
+      "tibagi"
+    ]
+  },
+  {
+    "id": "winter",
+    "label": "Inverno",
+    "months": "De junho a setembro",
+    "text": "Geada no campo, fogo aceso dentro de casa.",
+    "ideas": [
+      "Campos gelados de Palmas",
+      "Carneiro no buraco em Campo Mourão",
+      "Barreado em Morretes"
+    ],
+    "destinations": [
+      "palmas",
+      "campo-mourao",
+      "morretes"
+    ]
+  },
+  {
+    "id": "spring",
+    "label": "Primavera",
+    "months": "De setembro a dezembro",
+    "text": "Ipê amarelo, jardim aberto e cachoeira cheia.",
+    "ideas": [
+      "Ruas arborizadas de Maringá",
+      "Cachoeiras de Faxinal",
+      "Canteiros do Jardim Botânico"
+    ],
+    "destinations": [
+      "maringa",
+      "faxinal",
+      "curitiba"
+    ]
+  }
+]

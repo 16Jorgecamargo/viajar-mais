@@ -1,0 +1,2 @@
+export const fieldBase =
+  "w-full rounded-field border border-cream-600/70 bg-cream-50 px-4 text-base text-ink shadow-[var(--shadow-inset-field)] transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-muted/80 hover:border-cream-600 focus-visible:border-petrol-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-petrol-700/20 disabled:cursor-not-allowed disabled:bg-cream-200/60 disabled:opacity-70 aria-[invalid=true]:border-danger-600 aria-[invalid=true]:focus-visible:ring-danger-600/20";

@@ -1,0 +1,250 @@
+.suggestions-section {
+  --hold: 150vh;
+  padding: 11rem 6rem 16rem;
+}
+
+.suggestions-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4rem;
+  max-width: 150rem;
+  margin: 0 auto;
+}
+
+.suggestions-head .journey-lead {
+  max-width: 44ch;
+  margin: 0 0 .8rem;
+}
+
+.taste-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 150rem;
+  margin: 2.6rem auto 0;
+}
+
+.taste-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.taste {
+  min-height: max(4.8rem, 44px);
+  padding: 0 2rem;
+  border-radius: 2.4rem;
+  background: rgba(253, 243, 223, .1);
+  box-shadow: inset 0 0 0 .15rem rgba(253, 243, 223, .62);
+  font-size: var(--body);
+  font-weight: 500;
+  line-height: 1.1;
+  transition: transform .35s var(--spring), background-color .25s ease, color .25s ease;
+}
+
+.taste:hover {
+  background: rgba(253, 243, 223, .22);
+}
+
+.taste[aria-pressed="true"] {
+  background: var(--paper-light) var(--paper-texture) 0 0 / 40rem;
+  box-shadow: var(--bevel-paper), var(--shadow-low);
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.taste:nth-child(even)[aria-pressed="true"] {
+  transform: rotate(1.5deg);
+}
+
+.taste-clear {
+  flex: none;
+  min-height: max(4.8rem, 44px);
+  padding: 0 2rem;
+}
+
+.suggestions-list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.6rem;
+  max-width: 150rem;
+  margin: 4rem auto 0;
+}
+
+.suggestion {
+  position: relative;
+  transform-origin: 50% 130%;
+  will-change: transform;
+}
+
+.suggestion-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 42rem;
+  overflow: hidden;
+  padding: 1.4rem 1.4rem 2.2rem;
+  background: var(--paper-light) var(--paper-texture) 0 0 / 40rem;
+  border-radius: 2.2rem;
+  box-shadow: var(--bevel-paper), 0 1.4rem 2.6rem rgba(0, 12, 6, .48);
+  color: var(--ink);
+  text-align: left;
+  transition: translate .5s var(--spring), rotate .5s var(--spring);
+}
+
+.suggestion:nth-child(even) .suggestion-card {
+  translate: 0 2.4rem;
+}
+
+.suggestion-card:hover {
+  rotate: -1.4deg;
+  translate: 0 -1rem;
+}
+
+.suggestion:nth-child(even) .suggestion-card:hover {
+  rotate: 1.4deg;
+  translate: 0 1.4rem;
+}
+
+.suggestion-media {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.4rem;
+}
+
+.suggestion-media img {
+  width: 100%;
+  height: 19rem;
+  object-fit: cover;
+  transition: scale .9s var(--smooth);
+}
+
+.suggestion-card:hover img {
+  scale: 1.07;
+}
+
+.suggestion-title {
+  margin: 1.6rem 1rem .2rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: max(2.8rem, 22px);
+  line-height: 1.06;
+}
+
+.suggestion-place {
+  margin: 0 1rem .8rem;
+  color: #5a4526;
+  font-size: var(--body);
+}
+
+.suggestion-reason {
+  margin: 0 1rem;
+  font-size: var(--body);
+  line-height: 1.32;
+}
+
+.suggestion-more {
+  margin: auto 1rem 0;
+  padding-top: 1.6rem;
+  color: var(--clay-text);
+  font-size: var(--body);
+  font-weight: 600;
+}
+
+.suggestions-empty {
+  position: relative;
+  z-index: 1;
+  max-width: 150rem;
+  margin: 4rem auto 0;
+  font-size: var(--lead);
+}
+
+.suggestions-leaves {
+  position: absolute;
+  right: -3rem;
+  bottom: -4rem;
+  width: 46rem;
+  height: auto;
+  filter: drop-shadow(0 .6rem .9rem rgba(0, 10, 6, .5));
+  pointer-events: none;
+}
+
+@media (max-width: 1180px) {
+  .suggestions-section {
+    padding: 9rem 2.4rem 14rem;
+  }
+
+  .suggestions-head {
+    display: block;
+  }
+
+  .suggestions-head .journey-lead {
+    max-width: none;
+    margin-top: 1.2rem;
+  }
+
+  .taste-row {
+    align-items: flex-end;
+    margin-top: 2rem;
+  }
+
+  .taste-list {
+    gap: .8rem;
+  }
+
+  .taste {
+    padding: 0 1.5rem;
+  }
+
+  .suggestions-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin-top: 3rem;
+  }
+
+  .suggestion-card {
+    min-height: 34rem;
+  }
+
+  .suggestion:nth-child(n) .suggestion-card,
+  .suggestion:nth-child(n) .suggestion-card:hover {
+    translate: none;
+  }
+
+  .suggestion-media img {
+    height: 15rem;
+  }
+
+  .suggestions-leaves {
+    width: 26rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .taste-row {
+    display: block;
+  }
+
+  .taste-clear {
+    margin-top: 1rem;
+  }
+
+  .suggestions-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .suggestion-card {
+    min-height: 0;
+  }
+}

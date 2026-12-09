@@ -1,0 +1,145 @@
+[
+  {
+    "id": "train",
+    "name": "Trem da Serra do Mar",
+    "image": "/assets/images/journey/experience-train.webp",
+    "alt": "Trem laranja e creme atravessando um viaduto de arcos na serra",
+    "text": "De Curitiba a Morretes entre túneis, pontes e mata.",
+    "destinations": [
+      "curitiba",
+      "morretes"
+    ],
+    "category": "tours",
+    "price": 149,
+    "hours": 4,
+    "capacity": 40,
+    "sessions": [
+      "08:15"
+    ]
+  },
+  {
+    "id": "table",
+    "name": "Mesa de Curitiba",
+    "image": "/assets/images/journey/experience-food.webp",
+    "alt": "Mesa com panelas de barro fumegando, pão e uvas",
+    "text": "Cantinas, feiras e panela de barro na capital.",
+    "destinations": [
+      "curitiba"
+    ],
+    "category": "food",
+    "price": 129,
+    "hours": 3,
+    "capacity": 16,
+    "sessions": [
+      "11:30",
+      "19:00"
+    ]
+  },
+  {
+    "id": "canyon",
+    "name": "Cânion Guartelá a pé",
+    "image": "/assets/images/journey/experience-canyon.webp",
+    "alt": "Duas pessoas em uma trilha com corrimão na beira do cânion",
+    "text": "Caminhada guiada até o mirante do rio Iapó.",
+    "destinations": [
+      "tibagi"
+    ],
+    "category": "adventure",
+    "price": 85,
+    "hours": 4,
+    "capacity": 15,
+    "sessions": [
+      "08:00",
+      "13:30"
+    ]
+  },
+  {
+    "id": "reservoir",
+    "name": "Mirantes da Angra Doce",
+    "image": "/assets/images/journey/experience-lookout.webp",
+    "alt": "Pessoa com mochila em um mirante de madeira sobre a represa",
+    "text": "Trilha leve com vista para a represa de Chavantes.",
+    "destinations": [
+      "ribeirao-claro"
+    ],
+    "category": "nature",
+    "price": 95,
+    "hours": 3,
+    "capacity": 12,
+    "sessions": [
+      "15:30"
+    ]
+  },
+  {
+    "id": "rappel",
+    "name": "Rapel em Faxinal",
+    "image": "/assets/images/journey/experience-rappel.webp",
+    "alt": "Pessoa descendo de corda ao lado da cachoeira",
+    "text": "Descida ao lado da queda, com instrutor e capacete.",
+    "destinations": [
+      "faxinal"
+    ],
+    "category": "adventure",
+    "price": 140,
+    "hours": 4,
+    "capacity": 8,
+    "sessions": [
+      "09:00",
+      "14:00"
+    ]
+  },
+  {
+    "id": "islands",
+    "name": "Ilhas do rio Paraná",
+    "image": "/assets/images/journey/experience-islands.webp",
+    "alt": "Barco de passeio entre margens de areia, com uma garça",
+    "text": "Barco, banho e praia de areia clara em Porto Rico.",
+    "destinations": [
+      "porto-rico"
+    ],
+    "category": "tours",
+    "price": 120,
+    "hours": 5,
+    "capacity": 10,
+    "sessions": [
+      "09:30",
+      "14:30"
+    ]
+  },
+  {
+    "id": "lamb",
+    "name": "Carneiro no buraco",
+    "image": "/assets/images/journey/experience-pit.webp",
+    "alt": "Pessoa erguendo uma panela de ferro sobre as brasas",
+    "text": "O tacho sai do chão na sua frente, em Campo Mourão.",
+    "destinations": [
+      "campo-mourao"
+    ],
+    "category": "food",
+    "price": 110,
+    "hours": 3,
+    "capacity": 30,
+    "sessions": [
+      "12:00"
+    ]
+  },
+  {
+    "id": "rafting",
+    "name": "Rafting no Iguaçu",
+    "image": "/assets/images/journey/experience-rafting.webp",
+    "alt": "Bote azul na corredeira entre pedras",
+    "text": "Água rápida, colete e remo junto das Cataratas.",
+    "destinations": [
+      "foz-do-iguacu"
+    ],
+    "category": "adventure",
+    "price": 189,
+    "hours": 2,
+    "capacity": 8,
+    "sessions": [
+      "09:00",
+      "11:00",
+      "15:00"
+    ]
+  }
+]

@@ -1,0 +1,368 @@
+.farewell {
+  --sky-top: #f8d280;
+  z-index: 3;
+  color: var(--cream-text);
+}
+
+.farewell-scene {
+  position: relative;
+  z-index: 0;
+  --range: 168vw;
+  --letter: min(14.6vw, 44vh);
+  --sky-line: calc(var(--range) * .111 - 1vw);
+  height: clamp(54rem, 84vh, 88rem);
+  overflow: hidden;
+  background: var(--paper-texture) 0 0 / 60rem, linear-gradient(var(--sky-top), #f6bd5a 22%, #f5a94a 52%, #f08a3c);
+  background-blend-mode: soft-light;
+}
+
+.farewell-scene > * {
+  position: absolute;
+}
+
+.farewell-dusk {
+  inset: 0;
+  background: linear-gradient(#c9563f 0%, #ea7a3a 34%, #f7a548 62%, #ffd27a);
+  opacity: 0;
+  mask-image: linear-gradient(transparent, #000 26%);
+  -webkit-mask-image: linear-gradient(transparent, #000 26%);
+}
+
+.farewell-sun {
+  top: 9rem;
+  left: 50%;
+  width: 40rem;
+  height: auto;
+  margin-left: -20rem;
+  will-change: transform;
+}
+
+.farewell-cloud {
+  height: auto;
+}
+
+.farewell-cloud-a {
+  top: 16%;
+  right: 7%;
+  width: 24rem;
+}
+
+.farewell-cloud-b {
+  top: 24%;
+  left: 9%;
+  width: 17rem;
+}
+
+.farewell-title {
+  right: 0;
+  bottom: calc(var(--sky-line) - .2em);
+  left: 0;
+  display: flex;
+  justify-content: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: var(--letter);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--deep);
+  text-shadow: .012em .012em 0 #fbe6bd, .022em .024em 0 #e9c88d, .03em .05em .05em rgba(90, 34, 0, .5);
+}
+
+.farewell-title span {
+  display: block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.farewell-range {
+  bottom: -1vw;
+  left: calc((100vw - var(--range)) / 2 + var(--range) * .035);
+  width: var(--range);
+  max-width: none;
+  height: auto;
+  will-change: transform;
+}
+
+.farewell-tree {
+  right: -12rem;
+  bottom: 13%;
+  width: 46rem;
+  height: auto;
+  will-change: transform;
+}
+
+.farewell-hill {
+  left: -14vw;
+  width: 128vw;
+  will-change: transform;
+  filter: drop-shadow(0 -.4rem .6rem rgba(6, 22, 12, .4));
+}
+
+.farewell-hill::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: var(--hill-art) 0 0 / 100% 100% no-repeat;
+}
+
+.farewell-hill::after {
+  content: "";
+  position: absolute;
+  inset: 6.9rem 0 -20rem;
+  background: var(--hill);
+}
+
+.farewell-hill-back {
+  --hill-art: url("../assets/images/journey/wave-leaf.webp");
+  --hill: #2c6a39;
+  bottom: 0;
+  height: 18%;
+}
+
+.farewell-hill-front {
+  --hill-art: url("../assets/images/journey/wave-moss.webp");
+  --hill: #7c8c22;
+  bottom: 0;
+  height: 10%;
+}
+
+.farewell-home {
+  right: 13vw;
+  bottom: 6%;
+  width: 44rem;
+  will-change: transform;
+}
+
+.farewell-chalet {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.farewell-lights {
+  opacity: 0;
+}
+
+.farewell-glow {
+  position: absolute;
+  inset: -12% -8%;
+  background:
+    radial-gradient(circle at 44% 66%, rgba(255, 196, 72, .5), transparent 17%),
+    radial-gradient(circle at 63% 62%, rgba(255, 196, 72, .55), transparent 17%),
+    radial-gradient(circle at 49% 34%, rgba(255, 196, 72, .45), transparent 14%),
+    radial-gradient(circle at 76% 63%, rgba(255, 196, 72, .45), transparent 14%);
+}
+
+.farewell-smoke {
+  position: absolute;
+  bottom: 88%;
+  left: 78%;
+  width: 7rem;
+}
+
+.farewell-smoke img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+}
+
+.farewell-scene.is-live .farewell-smoke img {
+  animation: farewellSmoke 9s linear infinite;
+}
+
+.farewell-scene.is-live .farewell-smoke img:nth-child(2) {
+  animation-delay: -3s;
+}
+
+.farewell-scene.is-live .farewell-smoke img:nth-child(3) {
+  animation-delay: -6s;
+}
+
+@keyframes farewellSmoke {
+  from { transform: translate3d(-10%, 30%, 0) scale(.28); opacity: 0; }
+  16% { opacity: .85; }
+  to { transform: translate3d(70%, -330%, 0) scale(1.25); opacity: 0; }
+}
+
+.farewell-shade {
+  inset: 0;
+  background: linear-gradient(rgba(44, 14, 44, 0) 34%, rgba(26, 14, 44, .62));
+  opacity: 0;
+}
+
+.farewell-foliage {
+  bottom: -3rem;
+  left: -5rem;
+  width: 38rem;
+  height: auto;
+}
+
+.farewell-hydrangea {
+  bottom: 1rem;
+  left: 14rem;
+  width: 22rem;
+  height: auto;
+}
+
+.farewell-gralha {
+  bottom: calc(var(--sky-line) + var(--letter) * .64);
+  left: calc(50% - var(--letter) * .1);
+  width: calc(var(--letter) * .4);
+  height: auto;
+  opacity: 0;
+  filter: brightness(1.12);
+  transform: translate3d(-1.6rem, -1.8rem, 0) rotate(8deg);
+  transition: opacity .18s linear, transform .7s var(--spring);
+}
+
+.farewell-gralha.is-perched {
+  opacity: 1;
+  transform: none;
+}
+
+.farewell-ground {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 1fr) auto;
+  gap: 6rem 9rem;
+  align-items: start;
+  padding: 2.4rem 8rem 4rem;
+  background: var(--relief-texture) 0 0 / 46rem, var(--deep);
+  background-blend-mode: soft-light;
+}
+
+.farewell-brand img {
+  width: 13rem;
+  height: auto;
+}
+
+.farewell-name {
+  margin: -.2rem 0 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: max(4.6rem, 34px);
+  line-height: 1;
+}
+
+.farewell-line {
+  font-size: var(--body);
+  line-height: 1.4;
+}
+
+.farewell-links {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 3rem 4rem;
+  padding-top: 2rem;
+}
+
+.farewell-links h3 {
+  margin: 0 0 .6rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: max(2.5rem, 20px);
+  line-height: 1.1;
+  color: var(--amber);
+}
+
+.farewell-links a,
+.farewell-links button {
+  display: inline-grid;
+  align-items: center;
+  min-height: max(4rem, 44px);
+  font-size: var(--body);
+  text-align: left;
+  text-decoration: underline transparent;
+  text-underline-offset: .5rem;
+  transition: color .25s ease, text-decoration-color .25s ease, translate .4s var(--spring);
+}
+
+.farewell-links a:hover,
+.farewell-links button:hover {
+  color: var(--amber);
+  text-decoration-color: currentColor;
+  translate: .4rem 0;
+}
+
+.farewell-top {
+  margin-top: 2rem;
+}
+
+@media (max-width: 1180px) {
+  .farewell-scene {
+    --range: max(256vw, 148rem);
+    --letter: min(16.6vw, 34vh);
+    height: clamp(52rem, 74vh, 84rem);
+  }
+
+  .farewell-sun {
+    width: min(30rem, 58vw);
+    margin-left: calc(min(30rem, 58vw) / -2);
+  }
+
+  .farewell-tree {
+    right: -15vw;
+    bottom: 9%;
+    width: min(38rem, 46vw);
+  }
+
+  .farewell-home {
+    right: 4vw;
+    width: min(40rem, 62vw);
+  }
+
+  .farewell-foliage {
+    left: -9rem;
+    width: 30rem;
+  }
+
+  .farewell-hydrangea {
+    left: 5rem;
+    width: 16rem;
+  }
+
+  .farewell-hill {
+    left: -40vw;
+    width: 190vw;
+  }
+
+  .farewell-ground {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding: 3rem 2.4rem 4.4rem;
+  }
+
+  .farewell-brand {
+    max-width: 46rem;
+  }
+
+  .farewell-links {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    padding-top: 0;
+  }
+
+  .farewell-top {
+    justify-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farewell-scene.is-live .farewell-smoke img {
+    animation: none;
+  }
+}
+
+.motion-off .farewell-scene.is-live .farewell-smoke img {
+  animation: none;
+}

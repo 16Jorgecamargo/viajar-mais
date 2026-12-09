@@ -1,0 +1,22 @@
+{
+  "name": "viajar-plus",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/contracts",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:contracts": "npm run build -w @viajar/contracts",
+    "dev:backend": "npm run start:dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w @viajar/contracts && npm run build -w backend && npm run build -w frontend",
+    "test": "npm test -w backend",
+    "db:migrate": "npm run migration:run -w backend",
+    "db:seed": "npm run seed -w backend"
+  }
+}

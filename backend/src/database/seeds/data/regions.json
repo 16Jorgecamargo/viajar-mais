@@ -1,0 +1,2107 @@
+[
+  {
+    "code": "litoral",
+    "name": "Litoral",
+    "description": "Baías, ilhas e casario antigo no pé da Serra do Mar.",
+    "outlinePath": "M1323 900 1331 911 1328 916 1330 918 1392 916 1401 909 1403 914 1412 914 1419 884 1425 881 1450 830 1465 818 1473 818 1483 800 1476 795 1497 790 1509 766 1540 730 1536 727 1520 735 1502 721 1510 710 1498 694 1498 681 1489 668 1482 683 1480 679 1471 690 1473 682 1467 682 1453 668 1439 676 1426 698 1420 694 1422 700 1417 694 1410 695 1394 709 1388 699 1375 696 1369 704 1360 707 1356 713 1361 728 1357 738 1359 748 1342 748 1344 758 1329 778 1333 791 1327 798 1327 815 1334 818 1330 822 1327 852 1349 861 1356 870 1329 878Z",
+    "color": "#1f6f8b",
+    "sortOrder": 1,
+    "municipalities": [
+      {
+        "name": "Antonina",
+        "mapX": 1383,
+        "mapY": 748
+      },
+      {
+        "name": "Guaraqueçaba",
+        "mapX": 1463,
+        "mapY": 731
+      },
+      {
+        "name": "Guaratuba",
+        "mapX": 1373,
+        "mapY": 875
+      },
+      {
+        "name": "Matinhos",
+        "mapX": 1421,
+        "mapY": 861
+      },
+      {
+        "name": "Morretes",
+        "mapX": 1353,
+        "mapY": 801
+      },
+      {
+        "name": "Paranaguá",
+        "mapX": 1429,
+        "mapY": 803
+      },
+      {
+        "name": "Pontal do Paraná",
+        "mapX": 1439,
+        "mapY": 830
+      }
+    ]
+  },
+  {
+    "code": "curitiba",
+    "name": "Curitiba e região",
+    "description": "Capital de parques e cantinas, com vinho e cidade histórica a menos de uma hora.",
+    "outlinePath": "M1045 874 1064 892 1078 895 1088 890 1093 894 1094 903 1103 912 1104 921 1097 920 1105 927 1103 934 1109 922 1110 927 1126 928 1136 943 1157 955 1158 962 1161 958 1175 971 1190 976 1191 973 1195 978 1200 972 1211 973 1218 960 1235 958 1254 947 1267 928 1283 920 1304 920 1309 925 1311 921 1322 922 1331 911 1323 901 1327 894 1328 879 1356 870 1349 861 1327 852 1330 822 1334 818 1327 815 1327 798 1334 791 1329 778 1344 758 1344 746 1359 748 1357 738 1361 728 1356 713 1361 706 1369 704 1375 696 1388 699 1394 709 1410 695 1417 694 1422 700 1411 675 1418 666 1421 625 1429 619 1432 608 1410 591 1397 600 1393 592 1390 597 1375 594 1371 598 1360 588 1330 595 1314 583 1309 595 1282 592 1274 599 1259 597 1251 590 1250 563 1258 558 1255 550 1266 541 1264 533 1257 530 1240 544 1225 550 1211 562 1206 578 1200 567 1188 583 1176 587 1180 594 1192 591 1202 603 1194 622 1209 649 1192 658 1177 675 1161 679 1155 698 1168 717 1161 727 1154 728 1146 721 1130 731 1155 764 1153 781 1149 788 1131 790 1128 795 1117 784 1112 797 1103 802 1098 824 1093 821 1082 833 1075 830 1075 837 1067 836 1062 842 1068 850 1054 862 1056 868 1049 868Z",
+    "color": "#2e7d4f",
+    "sortOrder": 2,
+    "municipalities": [
+      {
+        "name": "Adrianópolis",
+        "mapX": 1361,
+        "mapY": 620
+      },
+      {
+        "name": "Agudos do Sul",
+        "mapX": 1251,
+        "mapY": 926
+      },
+      {
+        "name": "Almirante Tamandaré",
+        "mapX": 1248,
+        "mapY": 746
+      },
+      {
+        "name": "Araucária",
+        "mapX": 1222,
+        "mapY": 823
+      },
+      {
+        "name": "Balsa Nova",
+        "mapX": 1166,
+        "mapY": 802
+      },
+      {
+        "name": "Bocaiúva do Sul",
+        "mapX": 1335,
+        "mapY": 702
+      },
+      {
+        "name": "Campina Grande do Sul",
+        "mapX": 1356,
+        "mapY": 719
+      },
+      {
+        "name": "Campo Largo",
+        "mapX": 1182,
+        "mapY": 745
+      },
+      {
+        "name": "Campo Magro",
+        "mapX": 1217,
+        "mapY": 744
+      },
+      {
+        "name": "Campo do Tenente",
+        "mapX": 1174,
+        "mapY": 914
+      },
+      {
+        "name": "Cerro Azul",
+        "mapX": 1258,
+        "mapY": 642
+      },
+      {
+        "name": "Colombo",
+        "mapX": 1279,
+        "mapY": 749
+      },
+      {
+        "name": "Contenda",
+        "mapX": 1203,
+        "mapY": 850
+      },
+      {
+        "name": "Curitiba",
+        "mapX": 1256,
+        "mapY": 791
+      },
+      {
+        "name": "Doutor Ulysses",
+        "mapX": 1233,
+        "mapY": 581
+      },
+      {
+        "name": "Fazenda Rio Grande",
+        "mapX": 1254,
+        "mapY": 840
+      },
+      {
+        "name": "Itaperuçu",
+        "mapX": 1211,
+        "mapY": 704
+      },
+      {
+        "name": "Lapa",
+        "mapX": 1125,
+        "mapY": 863
+      },
+      {
+        "name": "Mandirituba",
+        "mapX": 1249,
+        "mapY": 881
+      },
+      {
+        "name": "Piên",
+        "mapX": 1219,
+        "mapY": 942
+      },
+      {
+        "name": "Pinhais",
+        "mapX": 1286,
+        "mapY": 777
+      },
+      {
+        "name": "Piraquara",
+        "mapX": 1309,
+        "mapY": 790
+      },
+      {
+        "name": "Porto Amazonas",
+        "mapX": 1120,
+        "mapY": 804
+      },
+      {
+        "name": "Quatro Barras",
+        "mapX": 1322,
+        "mapY": 764
+      },
+      {
+        "name": "Quitandinha",
+        "mapX": 1213,
+        "mapY": 898
+      },
+      {
+        "name": "Rio Branco do Sul",
+        "mapX": 1243,
+        "mapY": 692
+      },
+      {
+        "name": "Rio Negro",
+        "mapX": 1167,
+        "mapY": 943
+      },
+      {
+        "name": "São José dos Pinhais",
+        "mapX": 1300,
+        "mapY": 837
+      },
+      {
+        "name": "Tijucas do Sul",
+        "mapX": 1296,
+        "mapY": 895
+      },
+      {
+        "name": "Tunas do Paraná",
+        "mapX": 1343,
+        "mapY": 661
+      }
+    ]
+  },
+  {
+    "code": "campos-gerais",
+    "name": "Campos Gerais",
+    "description": "Arenitos, cânion e colônias que assam torta.",
+    "outlinePath": "M789 461 817 480 826 481 831 490 838 488 850 500 848 511 855 513 851 523 840 535 842 540 834 552 829 554 844 572 843 581 853 583 857 628 866 637 891 637 900 632 908 638 928 631 936 637 950 636 958 645 990 626 978 658 988 670 999 673 1000 677 994 676 1000 684 1005 682 1005 691 1010 689 1014 699 1035 709 1038 722 1034 725 1034 766 1028 767 1017 780 1016 803 1035 807 1041 816 1058 817 1082 834 1090 828 1091 822 1098 824 1103 802 1112 797 1117 784 1128 796 1131 790 1149 788 1155 764 1130 731 1146 721 1154 728 1161 727 1168 714 1157 704 1154 692 1161 687 1161 679 1177 675 1192 658 1209 650 1194 623 1202 603 1192 591 1180 594 1177 585 1188 583 1200 567 1206 578 1213 560 1240 544 1251 532 1259 529 1264 533 1265 523 1276 511 1257 501 1252 488 1242 481 1245 460 1229 453 1217 433 1212 432 1204 406 1200 412 1194 411 1194 418 1184 420 1179 444 1151 446 1143 427 1135 421 1132 405 1114 388 1106 390 1111 393 1104 394 1103 415 1094 422 1082 423 1078 417 1060 412 1047 425 1041 417 1031 416 1027 432 1019 437 1020 456 990 452 970 442 965 446 948 444 941 433 930 428 932 423 926 418 932 410 916 396 907 400 896 387 895 376 880 389 883 400 869 406 854 403 847 412 853 444 838 444 825 452 815 448 803 459 793 456Z",
+    "color": "#b5852f",
+    "sortOrder": 3,
+    "municipalities": [
+      {
+        "name": "Arapoti",
+        "mapX": 1102,
+        "mapY": 449
+      },
+      {
+        "name": "Carambeí",
+        "mapX": 1063,
+        "mapY": 647
+      },
+      {
+        "name": "Castro",
+        "mapX": 1132,
+        "mapY": 623
+      },
+      {
+        "name": "Imbaú",
+        "mapX": 930,
+        "mapY": 534
+      },
+      {
+        "name": "Jaguariaíva",
+        "mapX": 1163,
+        "mapY": 508
+      },
+      {
+        "name": "Ortigueira",
+        "mapX": 884,
+        "mapY": 460
+      },
+      {
+        "name": "Palmeira",
+        "mapX": 1084,
+        "mapY": 782
+      },
+      {
+        "name": "Piraí do Sul",
+        "mapX": 1113,
+        "mapY": 543
+      },
+      {
+        "name": "Ponta Grossa",
+        "mapX": 1078,
+        "mapY": 707
+      },
+      {
+        "name": "Reserva",
+        "mapX": 882,
+        "mapY": 573
+      },
+      {
+        "name": "Sengés",
+        "mapX": 1219,
+        "mapY": 488
+      },
+      {
+        "name": "Telêmaco Borba",
+        "mapX": 979,
+        "mapY": 488
+      },
+      {
+        "name": "Tibagi",
+        "mapX": 991,
+        "mapY": 588
+      },
+      {
+        "name": "Ventania",
+        "mapX": 1043,
+        "mapY": 473
+      }
+    ]
+  },
+  {
+    "code": "norte-pioneiro",
+    "name": "Norte Pioneiro",
+    "description": "Represa de água clara, corredeira e morro para ver o sol baixar.",
+    "outlinePath": "M870 267 875 280 883 282 880 293 889 292 883 313 888 319 883 324 890 343 899 348 891 356 900 369 895 371 896 387 907 400 916 396 932 410 930 418 926 418 932 423 930 428 941 433 948 444 965 446 969 442 990 452 1022 456 1019 436 1027 432 1031 416 1044 419 1047 426 1060 412 1078 417 1082 423 1094 422 1103 415 1104 394 1111 393 1107 390 1114 388 1132 405 1135 421 1143 427 1151 447 1179 444 1184 420 1194 418 1194 411 1200 412 1185 390 1195 380 1194 361 1197 362 1198 353 1183 337 1186 312 1180 306 1191 282 1182 277 1188 275 1178 266 1181 250 1174 232 1169 220 1158 215 1155 204 1144 205 1134 196 1116 192 1119 179 1103 171 1105 162 1100 154 1098 162 1087 155 1071 165 1043 168 1035 162 1020 167 1011 156 1003 158 1001 166 982 166 975 158 967 156 959 160 948 154 933 170 918 167 919 153 897 129 871 128 871 134 877 135 873 143 881 142 888 154 876 168 885 173 885 187 875 191 877 203 883 206 874 216 880 214 883 222 875 242 880 254 874 256 875 268Z",
+    "color": "#8a5a2b",
+    "sortOrder": 4,
+    "municipalities": [
+      {
+        "name": "Abatiá",
+        "mapX": 1027,
+        "mapY": 255
+      },
+      {
+        "name": "Andirá",
+        "mapX": 1036,
+        "mapY": 184
+      },
+      {
+        "name": "Assaí",
+        "mapX": 900,
+        "mapY": 279
+      },
+      {
+        "name": "Bandeirantes",
+        "mapX": 1019,
+        "mapY": 219
+      },
+      {
+        "name": "Barra do Jacaré",
+        "mapX": 1061,
+        "mapY": 205
+      },
+      {
+        "name": "Cambará",
+        "mapX": 1078,
+        "mapY": 179
+      },
+      {
+        "name": "Carlópolis",
+        "mapX": 1161,
+        "mapY": 293
+      },
+      {
+        "name": "Congonhinhas",
+        "mapX": 984,
+        "mapY": 329
+      },
+      {
+        "name": "Conselheiro Mairinck",
+        "mapX": 1067,
+        "mapY": 327
+      },
+      {
+        "name": "Cornélio Procópio",
+        "mapX": 957,
+        "mapY": 235
+      },
+      {
+        "name": "Curiúva",
+        "mapX": 992,
+        "mapY": 429
+      },
+      {
+        "name": "Figueira",
+        "mapX": 1000,
+        "mapY": 396
+      },
+      {
+        "name": "Guapirama",
+        "mapX": 1079,
+        "mapY": 295
+      },
+      {
+        "name": "Ibaiti",
+        "mapX": 1032,
+        "mapY": 371
+      },
+      {
+        "name": "Itambaracá",
+        "mapX": 1004,
+        "mapY": 175
+      },
+      {
+        "name": "Jaboti",
+        "mapX": 1079,
+        "mapY": 357
+      },
+      {
+        "name": "Jacarezinho",
+        "mapX": 1108,
+        "mapY": 217
+      },
+      {
+        "name": "Japira",
+        "mapX": 1060,
+        "mapY": 360
+      },
+      {
+        "name": "Jataizinho",
+        "mapX": 889,
+        "mapY": 241
+      },
+      {
+        "name": "Joaquim Távora",
+        "mapX": 1117,
+        "mapY": 292
+      },
+      {
+        "name": "Jundiaí do Sul",
+        "mapX": 1044,
+        "mapY": 296
+      },
+      {
+        "name": "Leópolis",
+        "mapX": 937,
+        "mapY": 186
+      },
+      {
+        "name": "Nova América da Colina",
+        "mapX": 938,
+        "mapY": 265
+      },
+      {
+        "name": "Nova Fátima",
+        "mapX": 976,
+        "mapY": 283
+      },
+      {
+        "name": "Nova Santa Bárbara",
+        "mapX": 930,
+        "mapY": 326
+      },
+      {
+        "name": "Pinhalão",
+        "mapX": 1083,
+        "mapY": 402
+      },
+      {
+        "name": "Quatiguá",
+        "mapX": 1112,
+        "mapY": 318
+      },
+      {
+        "name": "Rancho Alegre",
+        "mapX": 890,
+        "mapY": 199
+      },
+      {
+        "name": "Ribeirão Claro",
+        "mapX": 1150,
+        "mapY": 244
+      },
+      {
+        "name": "Ribeirão do Pinhal",
+        "mapX": 1013,
+        "mapY": 290
+      },
+      {
+        "name": "Salto do Itararé",
+        "mapX": 1168,
+        "mapY": 335
+      },
+      {
+        "name": "Santa Amélia",
+        "mapX": 1005,
+        "mapY": 243
+      },
+      {
+        "name": "Santa Cecília do Pavão",
+        "mapX": 917,
+        "mapY": 313
+      },
+      {
+        "name": "Santa Mariana",
+        "mapX": 976,
+        "mapY": 194
+      },
+      {
+        "name": "Santana do Itararé",
+        "mapX": 1179,
+        "mapY": 365
+      },
+      {
+        "name": "Santo Antônio da Platina",
+        "mapX": 1077,
+        "mapY": 253
+      },
+      {
+        "name": "Santo Antônio do Paraíso",
+        "mapX": 955,
+        "mapY": 323
+      },
+      {
+        "name": "São Jerônimo da Serra",
+        "mapX": 922,
+        "mapY": 356
+      },
+      {
+        "name": "São José da Boa Vista",
+        "mapX": 1170,
+        "mapY": 416
+      },
+      {
+        "name": "São Sebastião da Amoreira",
+        "mapX": 934,
+        "mapY": 292
+      },
+      {
+        "name": "Sapopema",
+        "mapX": 961,
+        "mapY": 395
+      },
+      {
+        "name": "Sertaneja",
+        "mapX": 900,
+        "mapY": 163
+      },
+      {
+        "name": "Siqueira Campos",
+        "mapX": 1143,
+        "mapY": 337
+      },
+      {
+        "name": "Tomazina",
+        "mapX": 1105,
+        "mapY": 358
+      },
+      {
+        "name": "Uraí",
+        "mapX": 910,
+        "mapY": 233
+      },
+      {
+        "name": "Wenceslau Braz",
+        "mapX": 1145,
+        "mapY": 390
+      }
+    ]
+  },
+  {
+    "code": "norte",
+    "name": "Norte",
+    "description": "As cidades que o café ergueu e as cachoeiras do Vale do Ivaí.",
+    "outlinePath": "M553 295 560 315 575 316 588 337 611 339 617 350 622 346 621 353 639 368 638 380 649 375 649 389 655 388 661 396 661 412 655 414 663 438 657 443 666 445 672 455 665 455 660 461 666 466 660 462 656 476 654 470 646 474 659 483 655 483 658 487 648 497 652 500 646 511 650 517 644 516 640 528 644 543 636 557 637 566 652 578 675 573 675 562 684 558 680 550 687 538 710 573 737 563 746 568 752 563 760 568 771 564 760 582 766 583 772 596 778 597 780 613 788 617 799 612 806 618 810 612 809 617 820 621 827 616 825 622 837 626 843 642 848 641 846 649 851 649 851 655 856 657 863 652 860 662 875 664 881 656 873 639 857 627 858 597 853 583 843 581 845 572 829 554 851 523 855 513 849 511 850 500 838 488 831 490 826 481 817 480 789 461 793 457 803 459 815 449 825 452 838 445 853 445 847 412 854 403 868 406 883 400 881 389 885 390 887 381 893 382 895 371 900 369 891 356 899 347 890 343 883 324 888 319 883 313 889 292 880 293 883 282 875 280 870 267 875 268 874 256 880 254 875 242 883 222 879 214 874 216 884 206 877 203 875 191 885 187 885 173 876 168 888 154 881 142 873 143 877 135 872 135 871 128 859 122 839 119 824 111 813 97 772 94 760 103 747 105 731 95 711 98 704 85 678 88 661 73 641 66 648 85 635 104 636 118 628 123 633 149 625 156 638 167 642 183 611 196 592 186 593 222 562 229 553 237Z",
+    "color": "#6f8f3a",
+    "sortOrder": 5,
+    "municipalities": [
+      {
+        "name": "Alvorada do Sul",
+        "mapX": 815,
+        "mapY": 133
+      },
+      {
+        "name": "Ângulo",
+        "mapX": 666,
+        "mapY": 227
+      },
+      {
+        "name": "Apucarana",
+        "mapX": 772,
+        "mapY": 320
+      },
+      {
+        "name": "Arapongas",
+        "mapX": 776,
+        "mapY": 288
+      },
+      {
+        "name": "Arapuã",
+        "mapX": 689,
+        "mapY": 511
+      },
+      {
+        "name": "Ariranha do Ivaí",
+        "mapX": 751,
+        "mapY": 519
+      },
+      {
+        "name": "Astorga",
+        "mapX": 715,
+        "mapY": 241
+      },
+      {
+        "name": "Atalaia",
+        "mapX": 633,
+        "mapY": 211
+      },
+      {
+        "name": "Bela Vista do Paraíso",
+        "mapX": 819,
+        "mapY": 181
+      },
+      {
+        "name": "Bom Sucesso",
+        "mapX": 687,
+        "mapY": 355
+      },
+      {
+        "name": "Borrazópolis",
+        "mapX": 739,
+        "mapY": 411
+      },
+      {
+        "name": "Cafeara",
+        "mapX": 713,
+        "mapY": 133
+      },
+      {
+        "name": "Califórnia",
+        "mapX": 797,
+        "mapY": 344
+      },
+      {
+        "name": "Cambé",
+        "mapX": 808,
+        "mapY": 224
+      },
+      {
+        "name": "Cambira",
+        "mapX": 745,
+        "mapY": 335
+      },
+      {
+        "name": "Cândido de Abreu",
+        "mapX": 815,
+        "mapY": 585
+      },
+      {
+        "name": "Centenário do Sul",
+        "mapX": 746,
+        "mapY": 131
+      },
+      {
+        "name": "Colorado",
+        "mapX": 654,
+        "mapY": 139
+      },
+      {
+        "name": "Cruzmaltina",
+        "mapX": 766,
+        "mapY": 431
+      },
+      {
+        "name": "Doutor Camargo",
+        "mapX": 600,
+        "mapY": 318
+      },
+      {
+        "name": "Faxinal",
+        "mapX": 808,
+        "mapY": 427
+      },
+      {
+        "name": "Floraí",
+        "mapX": 570,
+        "mapY": 261
+      },
+      {
+        "name": "Floresta",
+        "mapX": 628,
+        "mapY": 329
+      },
+      {
+        "name": "Florestópolis",
+        "mapX": 782,
+        "mapY": 153
+      },
+      {
+        "name": "Flórida",
+        "mapX": 658,
+        "mapY": 205
+      },
+      {
+        "name": "Godoy Moreira",
+        "mapX": 669,
+        "mapY": 466
+      },
+      {
+        "name": "Grandes Rios",
+        "mapX": 772,
+        "mapY": 473
+      },
+      {
+        "name": "Guaraci",
+        "mapX": 720,
+        "mapY": 169
+      },
+      {
+        "name": "Ibiporã",
+        "mapX": 864,
+        "mapY": 238
+      },
+      {
+        "name": "Iguaraçu",
+        "mapX": 682,
+        "mapY": 235
+      },
+      {
+        "name": "Itaguajé",
+        "mapX": 655,
+        "mapY": 95
+      },
+      {
+        "name": "Itambé",
+        "mapX": 646,
+        "mapY": 354
+      },
+      {
+        "name": "Ivaiporã",
+        "mapX": 731,
+        "mapY": 496
+      },
+      {
+        "name": "Ivatuba",
+        "mapX": 608,
+        "mapY": 327
+      },
+      {
+        "name": "Jaguapitã",
+        "mapX": 747,
+        "mapY": 195
+      },
+      {
+        "name": "Jandaia do Sul",
+        "mapX": 718,
+        "mapY": 334
+      },
+      {
+        "name": "Jardim Alegre",
+        "mapX": 700,
+        "mapY": 477
+      },
+      {
+        "name": "Kaloré",
+        "mapX": 717,
+        "mapY": 391
+      },
+      {
+        "name": "Lidianópolis",
+        "mapX": 729,
+        "mapY": 447
+      },
+      {
+        "name": "Lobato",
+        "mapX": 651,
+        "mapY": 175
+      },
+      {
+        "name": "Londrina",
+        "mapX": 847,
+        "mapY": 306
+      },
+      {
+        "name": "Lunardelli",
+        "mapX": 699,
+        "mapY": 446
+      },
+      {
+        "name": "Lupionópolis",
+        "mapX": 723,
+        "mapY": 112
+      },
+      {
+        "name": "Mandaguaçu",
+        "mapX": 635,
+        "mapY": 248
+      },
+      {
+        "name": "Mandaguari",
+        "mapX": 714,
+        "mapY": 298
+      },
+      {
+        "name": "Manoel Ribas",
+        "mapX": 729,
+        "mapY": 547
+      },
+      {
+        "name": "Marialva",
+        "mapX": 678,
+        "mapY": 310
+      },
+      {
+        "name": "Marilândia do Sul",
+        "mapX": 809,
+        "mapY": 370
+      },
+      {
+        "name": "Maringá",
+        "mapX": 655,
+        "mapY": 278
+      },
+      {
+        "name": "Marumbi",
+        "mapX": 724,
+        "mapY": 366
+      },
+      {
+        "name": "Mauá da Serra",
+        "mapX": 832,
+        "mapY": 404
+      },
+      {
+        "name": "Miraselva",
+        "mapX": 763,
+        "mapY": 173
+      },
+      {
+        "name": "Munhoz de Melo",
+        "mapX": 707,
+        "mapY": 212
+      },
+      {
+        "name": "Nossa Senhora das Graças",
+        "mapX": 693,
+        "mapY": 158
+      },
+      {
+        "name": "Nova Esperança",
+        "mapX": 591,
+        "mapY": 227
+      },
+      {
+        "name": "Nova Tebas",
+        "mapX": 660,
+        "mapY": 540
+      },
+      {
+        "name": "Novo Itacolomi",
+        "mapX": 753,
+        "mapY": 372
+      },
+      {
+        "name": "Ourizona",
+        "mapX": 596,
+        "mapY": 293
+      },
+      {
+        "name": "Paiçandu",
+        "mapX": 620,
+        "mapY": 294
+      },
+      {
+        "name": "Pitangueiras",
+        "mapX": 744,
+        "mapY": 231
+      },
+      {
+        "name": "Porecatu",
+        "mapX": 780,
+        "mapY": 116
+      },
+      {
+        "name": "Prado Ferreira",
+        "mapX": 782,
+        "mapY": 186
+      },
+      {
+        "name": "Presidente Castelo Branco",
+        "mapX": 614,
+        "mapY": 244
+      },
+      {
+        "name": "Primeiro de Maio",
+        "mapX": 856,
+        "mapY": 145
+      },
+      {
+        "name": "Rio Bom",
+        "mapX": 775,
+        "mapY": 376
+      },
+      {
+        "name": "Rio Branco do Ivaí",
+        "mapX": 797,
+        "mapY": 512
+      },
+      {
+        "name": "Rolândia",
+        "mapX": 780,
+        "mapY": 246
+      },
+      {
+        "name": "Rosário do Ivaí",
+        "mapX": 827,
+        "mapY": 504
+      },
+      {
+        "name": "Sabáudia",
+        "mapX": 741,
+        "mapY": 265
+      },
+      {
+        "name": "Santa Fé",
+        "mapX": 684,
+        "mapY": 195
+      },
+      {
+        "name": "Santa Inês",
+        "mapX": 671,
+        "mapY": 109
+      },
+      {
+        "name": "Santo Inácio",
+        "mapX": 692,
+        "mapY": 110
+      },
+      {
+        "name": "São João do Ivaí",
+        "mapX": 682,
+        "mapY": 424
+      },
+      {
+        "name": "São Jorge do Ivaí",
+        "mapX": 577,
+        "mapY": 287
+      },
+      {
+        "name": "São Pedro do Ivaí",
+        "mapX": 677,
+        "mapY": 388
+      },
+      {
+        "name": "Sarandi",
+        "mapX": 678,
+        "mapY": 295
+      },
+      {
+        "name": "Sertanópolis",
+        "mapX": 856,
+        "mapY": 194
+      },
+      {
+        "name": "Tamarana",
+        "mapX": 860,
+        "mapY": 382
+      },
+      {
+        "name": "Uniflor",
+        "mapX": 623,
+        "mapY": 196
+      }
+    ]
+  },
+  {
+    "code": "noroeste",
+    "name": "Noroeste",
+    "description": "Praia de rio, ilha e lagoa na beira do Paraná.",
+    "outlinePath": "M161 426 187 435 205 422 202 457 213 456 219 460 216 465 220 469 231 473 234 468 242 472 256 463 256 473 264 470 281 486 291 486 295 491 316 480 342 488 351 475 360 472 360 467 371 468 378 460 392 464 400 409 419 413 427 420 432 418 457 428 460 425 476 433 492 414 490 409 510 414 521 391 524 365 531 371 574 316 560 315 556 309 560 306 553 295 553 237 562 229 593 222 592 186 607 190 611 196 642 183 638 167 625 156 633 149 628 123 636 119 635 104 649 85 641 66 619 61 612 78 613 92 598 99 592 84 578 90 551 82 534 89 516 72 487 87 465 80 455 83 440 72 430 73 404 95 400 86 380 112 344 124 301 152 281 179 281 210 257 262 249 272 202 295 181 372 177 412Z",
+    "color": "#c2703d",
+    "sortOrder": 6,
+    "municipalities": [
+      {
+        "name": "Alto Paraíso",
+        "mapX": 238,
+        "mapY": 312
+      },
+      {
+        "name": "Alto Paraná",
+        "mapX": 575,
+        "mapY": 198
+      },
+      {
+        "name": "Alto Piquiri",
+        "mapX": 333,
+        "mapY": 450
+      },
+      {
+        "name": "Altônia",
+        "mapX": 211,
+        "mapY": 402
+      },
+      {
+        "name": "Amaporã",
+        "mapX": 461,
+        "mapY": 211
+      },
+      {
+        "name": "Brasilândia do Sul",
+        "mapX": 302,
+        "mapY": 467
+      },
+      {
+        "name": "Cafezal do Sul",
+        "mapX": 297,
+        "mapY": 411
+      },
+      {
+        "name": "Cianorte",
+        "mapX": 507,
+        "mapY": 359
+      },
+      {
+        "name": "Cidade Gaúcha",
+        "mapX": 433,
+        "mapY": 274
+      },
+      {
+        "name": "Cruzeiro do Oeste",
+        "mapX": 405,
+        "mapY": 367
+      },
+      {
+        "name": "Cruzeiro do Sul",
+        "mapX": 611,
+        "mapY": 176
+      },
+      {
+        "name": "Diamante do Norte",
+        "mapX": 448,
+        "mapY": 89
+      },
+      {
+        "name": "Douradina",
+        "mapX": 358,
+        "mapY": 265
+      },
+      {
+        "name": "Esperança Nova",
+        "mapX": 245,
+        "mapY": 356
+      },
+      {
+        "name": "Francisco Alves",
+        "mapX": 228,
+        "mapY": 450
+      },
+      {
+        "name": "Guairaçá",
+        "mapX": 482,
+        "mapY": 160
+      },
+      {
+        "name": "Guaporema",
+        "mapX": 462,
+        "mapY": 260
+      },
+      {
+        "name": "Icaraíma",
+        "mapX": 292,
+        "mapY": 272
+      },
+      {
+        "name": "Inajá",
+        "mapX": 597,
+        "mapY": 110
+      },
+      {
+        "name": "Indianópolis",
+        "mapX": 497,
+        "mapY": 300
+      },
+      {
+        "name": "Iporã",
+        "mapX": 262,
+        "mapY": 437
+      },
+      {
+        "name": "Itaúna do Sul",
+        "mapX": 446,
+        "mapY": 112
+      },
+      {
+        "name": "Ivaté",
+        "mapX": 328,
+        "mapY": 267
+      },
+      {
+        "name": "Japurá",
+        "mapX": 526,
+        "mapY": 288
+      },
+      {
+        "name": "Jardim Olinda",
+        "mapX": 630,
+        "mapY": 74
+      },
+      {
+        "name": "Jussara",
+        "mapX": 547,
+        "mapY": 337
+      },
+      {
+        "name": "Loanda",
+        "mapX": 407,
+        "mapY": 167
+      },
+      {
+        "name": "Maria Helena",
+        "mapX": 374,
+        "mapY": 323
+      },
+      {
+        "name": "Marilena",
+        "mapX": 409,
+        "mapY": 113
+      },
+      {
+        "name": "Mariluz",
+        "mapX": 376,
+        "mapY": 439
+      },
+      {
+        "name": "Mirador",
+        "mapX": 480,
+        "mapY": 229
+      },
+      {
+        "name": "Nova Aliança do Ivaí",
+        "mapX": 511,
+        "mapY": 221
+      },
+      {
+        "name": "Nova Londrina",
+        "mapX": 434,
+        "mapY": 127
+      },
+      {
+        "name": "Nova Olímpia",
+        "mapX": 407,
+        "mapY": 285
+      },
+      {
+        "name": "Paraíso do Norte",
+        "mapX": 505,
+        "mapY": 246
+      },
+      {
+        "name": "Paranacity",
+        "mapX": 615,
+        "mapY": 142
+      },
+      {
+        "name": "Paranapoema",
+        "mapX": 625,
+        "mapY": 96
+      },
+      {
+        "name": "Paranavaí",
+        "mapX": 533,
+        "mapY": 160
+      },
+      {
+        "name": "Perobal",
+        "mapX": 342,
+        "mapY": 407
+      },
+      {
+        "name": "Pérola",
+        "mapX": 265,
+        "mapY": 385
+      },
+      {
+        "name": "Planaltina do Paraná",
+        "mapX": 438,
+        "mapY": 202
+      },
+      {
+        "name": "Porto Rico",
+        "mapX": 353,
+        "mapY": 138
+      },
+      {
+        "name": "Querência do Norte",
+        "mapX": 306,
+        "mapY": 190
+      },
+      {
+        "name": "Rondon",
+        "mapX": 467,
+        "mapY": 297
+      },
+      {
+        "name": "Santa Cruz de Monte Castelo",
+        "mapX": 342,
+        "mapY": 200
+      },
+      {
+        "name": "Santa Isabel do Ivaí",
+        "mapX": 369,
+        "mapY": 208
+      },
+      {
+        "name": "Santa Mônica",
+        "mapX": 399,
+        "mapY": 217
+      },
+      {
+        "name": "Santo Antônio do Caiuá",
+        "mapX": 568,
+        "mapY": 105
+      },
+      {
+        "name": "São Carlos do Ivaí",
+        "mapX": 540,
+        "mapY": 264
+      },
+      {
+        "name": "São João do Caiuá",
+        "mapX": 574,
+        "mapY": 139
+      },
+      {
+        "name": "São Jorge do Patrocínio",
+        "mapX": 211,
+        "mapY": 362
+      },
+      {
+        "name": "São Manoel do Paraná",
+        "mapX": 510,
+        "mapY": 271
+      },
+      {
+        "name": "São Pedro do Paraná",
+        "mapX": 383,
+        "mapY": 126
+      },
+      {
+        "name": "São Tomé",
+        "mapX": 527,
+        "mapY": 309
+      },
+      {
+        "name": "Tamboara",
+        "mapX": 539,
+        "mapY": 228
+      },
+      {
+        "name": "Tapejara",
+        "mapX": 448,
+        "mapY": 342
+      },
+      {
+        "name": "Tapira",
+        "mapX": 393,
+        "mapY": 261
+      },
+      {
+        "name": "Terra Rica",
+        "mapX": 495,
+        "mapY": 113
+      },
+      {
+        "name": "Tuneiras do Oeste",
+        "mapX": 459,
+        "mapY": 396
+      },
+      {
+        "name": "Umuarama",
+        "mapX": 331,
+        "mapY": 347
+      },
+      {
+        "name": "Xambrê",
+        "mapX": 291,
+        "mapY": 361
+      }
+    ]
+  },
+  {
+    "code": "centro-ocidental",
+    "name": "Centro-Ocidental",
+    "description": "Carneiro no buraco e as ruínas de uma cidade espanhola.",
+    "outlinePath": "M358 502 362 510 368 507 374 514 376 511 386 516 389 529 383 553 402 568 402 577 414 577 410 587 418 583 418 591 434 595 432 604 445 604 441 613 455 613 454 624 461 627 473 624 469 634 479 636 474 637 482 643 482 638 487 638 494 643 492 647 499 647 495 656 501 656 527 634 526 613 552 608 551 600 557 606 597 580 618 580 637 566 636 557 644 543 640 528 645 516 651 517 646 512 652 500 649 497 658 487 655 483 659 483 646 473 654 470 656 476 659 462 666 466 662 458 672 455 657 443 664 438 655 414 660 413 661 396 655 388 649 390 649 374 638 380 639 368 621 353 622 345 616 350 611 339 588 338 574 316 532 371 524 365 521 391 510 414 490 408 492 414 479 433 399 409 392 464 378 460 372 465Z",
+    "color": "#7a4e8c",
+    "sortOrder": 7,
+    "municipalities": [
+      {
+        "name": "Altamira do Paraná",
+        "mapX": 492,
+        "mapY": 627
+      },
+      {
+        "name": "Araruna",
+        "mapX": 518,
+        "mapY": 415
+      },
+      {
+        "name": "Barbosa Ferraz",
+        "mapX": 637,
+        "mapY": 446
+      },
+      {
+        "name": "Boa Esperança",
+        "mapX": 479,
+        "mapY": 489
+      },
+      {
+        "name": "Campina da Lagoa",
+        "mapX": 471,
+        "mapY": 578
+      },
+      {
+        "name": "Campo Mourão",
+        "mapX": 562,
+        "mapY": 452
+      },
+      {
+        "name": "Corumbataí do Sul",
+        "mapX": 616,
+        "mapY": 457
+      },
+      {
+        "name": "Engenheiro Beltrão",
+        "mapX": 587,
+        "mapY": 367
+      },
+      {
+        "name": "Farol",
+        "mapX": 507,
+        "mapY": 457
+      },
+      {
+        "name": "Fênix",
+        "mapX": 641,
+        "mapY": 402
+      },
+      {
+        "name": "Goioerê",
+        "mapX": 412,
+        "mapY": 469
+      },
+      {
+        "name": "Iretama",
+        "mapX": 623,
+        "mapY": 513
+      },
+      {
+        "name": "Janiópolis",
+        "mapX": 466,
+        "mapY": 458
+      },
+      {
+        "name": "Juranda",
+        "mapX": 461,
+        "mapY": 524
+      },
+      {
+        "name": "Luiziana",
+        "mapX": 574,
+        "mapY": 512
+      },
+      {
+        "name": "Mamborê",
+        "mapX": 516,
+        "mapY": 515
+      },
+      {
+        "name": "Moreira Sales",
+        "mapX": 422,
+        "mapY": 432
+      },
+      {
+        "name": "Nova Cantu",
+        "mapX": 522,
+        "mapY": 589
+      },
+      {
+        "name": "Peabiru",
+        "mapX": 575,
+        "mapY": 409
+      },
+      {
+        "name": "Quarto Centenário",
+        "mapX": 389,
+        "mapY": 501
+      },
+      {
+        "name": "Quinta do Sol",
+        "mapX": 616,
+        "mapY": 384
+      },
+      {
+        "name": "Rancho Alegre D'Oeste",
+        "mapX": 432,
+        "mapY": 498
+      },
+      {
+        "name": "Roncador",
+        "mapX": 589,
+        "mapY": 566
+      },
+      {
+        "name": "Terra Boa",
+        "mapX": 561,
+        "mapY": 351
+      },
+      {
+        "name": "Ubiratã",
+        "mapX": 419,
+        "mapY": 551
+      }
+    ]
+  },
+  {
+    "code": "oeste",
+    "name": "Oeste",
+    "description": "As Cataratas, o lago de Itaipu e cidades de sotaque alemão.",
+    "outlinePath": "M60 787 66 819 75 818 81 828 89 826 101 845 112 821 122 822 125 814 134 810 144 820 147 812 160 817 153 807 162 807 176 795 178 799 171 813 176 826 180 812 187 817 195 812 201 818 213 814 222 820 240 806 244 807 242 822 248 821 251 809 263 819 263 807 271 798 290 812 294 812 297 798 303 808 320 805 325 798 337 798 344 805 344 794 350 791 355 796 351 809 361 807 365 819 379 813 381 800 394 799 390 796 394 788 398 791 398 773 405 760 410 762 416 754 422 755 424 748 439 747 444 739 449 744 462 735 470 737 483 727 501 722 493 713 498 709 499 691 512 676 509 668 517 663 510 655 503 668 500 662 505 660 494 655 499 647 492 647 494 643 487 638 481 638 482 643 475 640 480 638 475 633 469 634 473 624 461 627 454 624 455 613 441 614 445 604 437 601 432 604 434 595 418 591 418 583 410 587 414 577 403 577 402 568 383 555 389 529 386 516 376 511 373 514 368 507 362 509 358 502 370 467 360 467 360 471 351 475 342 488 316 480 296 490 281 486 264 470 256 472 256 463 242 472 234 468 231 473 220 469 216 465 219 460 213 456 202 457 205 422 187 435 161 426 135 443 122 459 125 483 137 498 140 519 126 541 125 598 112 618 95 687 103 714 95 719 87 746Z",
+    "color": "#2f8f83",
+    "sortOrder": 8,
+    "municipalities": [
+      {
+        "name": "Anahy",
+        "mapX": 391,
+        "mapY": 585
+      },
+      {
+        "name": "Assis Chateaubriand",
+        "mapX": 292,
+        "mapY": 531
+      },
+      {
+        "name": "Boa Vista da Aparecida",
+        "mapX": 329,
+        "mapY": 779
+      },
+      {
+        "name": "Braganey",
+        "mapX": 403,
+        "mapY": 624
+      },
+      {
+        "name": "Cafelândia",
+        "mapX": 342,
+        "mapY": 597
+      },
+      {
+        "name": "Campo Bonito",
+        "mapX": 420,
+        "mapY": 656
+      },
+      {
+        "name": "Capitão Leônidas Marques",
+        "mapX": 291,
+        "mapY": 789
+      },
+      {
+        "name": "Cascavel",
+        "mapX": 338,
+        "mapY": 680
+      },
+      {
+        "name": "Catanduvas",
+        "mapX": 389,
+        "mapY": 732
+      },
+      {
+        "name": "Céu Azul",
+        "mapX": 252,
+        "mapY": 734
+      },
+      {
+        "name": "Corbélia",
+        "mapX": 370,
+        "mapY": 609
+      },
+      {
+        "name": "Diamante D'Oeste",
+        "mapX": 177,
+        "mapY": 662
+      },
+      {
+        "name": "Diamante do Sul",
+        "mapX": 490,
+        "mapY": 671
+      },
+      {
+        "name": "Entre Rios do Oeste",
+        "mapX": 149,
+        "mapY": 602
+      },
+      {
+        "name": "Formosa do Oeste",
+        "mapX": 349,
+        "mapY": 499
+      },
+      {
+        "name": "Foz do Iguaçu",
+        "mapX": 75,
+        "mapY": 786
+      },
+      {
+        "name": "Guaíra",
+        "mapX": 147,
+        "mapY": 473
+      },
+      {
+        "name": "Guaraniaçu",
+        "mapX": 454,
+        "mapY": 687
+      },
+      {
+        "name": "Ibema",
+        "mapX": 418,
+        "mapY": 710
+      },
+      {
+        "name": "Iguatu",
+        "mapX": 404,
+        "mapY": 596
+      },
+      {
+        "name": "Iracema do Oeste",
+        "mapX": 344,
+        "mapY": 534
+      },
+      {
+        "name": "Itaipulândia",
+        "mapX": 119,
+        "mapY": 712
+      },
+      {
+        "name": "Jesuítas",
+        "mapX": 331,
+        "mapY": 528
+      },
+      {
+        "name": "Lindoeste",
+        "mapX": 298,
+        "mapY": 737
+      },
+      {
+        "name": "Marechal Cândido Rondon",
+        "mapX": 168,
+        "mapY": 567
+      },
+      {
+        "name": "Maripá",
+        "mapX": 246,
+        "mapY": 536
+      },
+      {
+        "name": "Matelândia",
+        "mapX": 220,
+        "mapY": 760
+      },
+      {
+        "name": "Medianeira",
+        "mapX": 178,
+        "mapY": 738
+      },
+      {
+        "name": "Mercedes",
+        "mapX": 157,
+        "mapY": 533
+      },
+      {
+        "name": "Missal",
+        "mapX": 145,
+        "mapY": 697
+      },
+      {
+        "name": "Nova Aurora",
+        "mapX": 361,
+        "mapY": 550
+      },
+      {
+        "name": "Nova Santa Rosa",
+        "mapX": 208,
+        "mapY": 535
+      },
+      {
+        "name": "Ouro Verde do Oeste",
+        "mapX": 219,
+        "mapY": 622
+      },
+      {
+        "name": "Palotina",
+        "mapX": 239,
+        "mapY": 494
+      },
+      {
+        "name": "Pato Bragado",
+        "mapX": 143,
+        "mapY": 583
+      },
+      {
+        "name": "Quatro Pontes",
+        "mapX": 204,
+        "mapY": 567
+      },
+      {
+        "name": "Ramilândia",
+        "mapX": 182,
+        "mapY": 696
+      },
+      {
+        "name": "Santa Helena",
+        "mapX": 131,
+        "mapY": 646
+      },
+      {
+        "name": "Santa Lúcia",
+        "mapX": 299,
+        "mapY": 768
+      },
+      {
+        "name": "Santa Tereza do Oeste",
+        "mapX": 287,
+        "mapY": 682
+      },
+      {
+        "name": "Santa Terezinha de Itaipu",
+        "mapX": 103,
+        "mapY": 785
+      },
+      {
+        "name": "São José das Palmeiras",
+        "mapX": 172,
+        "mapY": 627
+      },
+      {
+        "name": "São Miguel do Iguaçu",
+        "mapX": 140,
+        "mapY": 769
+      },
+      {
+        "name": "São Pedro do Iguaçu",
+        "mapX": 223,
+        "mapY": 650
+      },
+      {
+        "name": "Serranópolis do Iguaçu",
+        "mapX": 193,
+        "mapY": 791
+      },
+      {
+        "name": "Terra Roxa",
+        "mapX": 185,
+        "mapY": 478
+      },
+      {
+        "name": "Toledo",
+        "mapX": 249,
+        "mapY": 600
+      },
+      {
+        "name": "Três Barras do Paraná",
+        "mapX": 373,
+        "mapY": 781
+      },
+      {
+        "name": "Tupãssi",
+        "mapX": 309,
+        "mapY": 586
+      },
+      {
+        "name": "Vera Cruz do Oeste",
+        "mapX": 217,
+        "mapY": 675
+      }
+    ]
+  },
+  {
+    "code": "sudoeste",
+    "name": "Sudoeste",
+    "description": "Colônias de mesa farta na margem esquerda do Iguaçu.",
+    "outlinePath": "M201 818 208 832 211 826 219 830 223 827 224 835 232 839 233 846 226 847 239 870 233 879 239 895 236 912 259 930 257 949 277 968 280 982 312 994 339 979 355 984 360 980 364 991 403 1017 427 1005 437 1009 482 1004 495 1007 513 1022 530 1018 538 991 523 972 528 962 519 948 530 947 534 941 555 946 567 936 562 932 566 928 562 906 569 905 589 885 587 882 600 861 584 849 573 851 578 841 566 847 556 846 547 839 536 841 526 832 531 841 526 845 510 823 507 835 487 837 484 825 476 824 472 813 466 823 459 817 453 824 444 812 434 810 429 814 423 805 412 816 403 803 395 812 388 799 378 803 379 813 365 819 361 807 350 809 355 796 350 791 344 794 347 800 344 805 337 798 325 798 321 805 303 808 297 798 294 812 290 812 270 798 263 807 263 819 251 809 248 821 242 822 242 806 222 820 213 814Z",
+    "color": "#9c3d2f",
+    "sortOrder": 9,
+    "municipalities": [
+      {
+        "name": "Ampére",
+        "mapX": 315,
+        "mapY": 899
+      },
+      {
+        "name": "Barracão",
+        "mapX": 304,
+        "mapY": 981
+      },
+      {
+        "name": "Bela Vista da Caroba",
+        "mapX": 281,
+        "mapY": 890
+      },
+      {
+        "name": "Boa Esperança do Iguaçu",
+        "mapX": 373,
+        "mapY": 831
+      },
+      {
+        "name": "Bom Jesus do Sul",
+        "mapX": 299,
+        "mapY": 960
+      },
+      {
+        "name": "Bom Sucesso do Sul",
+        "mapX": 460,
+        "mapY": 941
+      },
+      {
+        "name": "Capanema",
+        "mapX": 252,
+        "mapY": 824
+      },
+      {
+        "name": "Chopinzinho",
+        "mapX": 547,
+        "mapY": 873
+      },
+      {
+        "name": "Coronel Vivida",
+        "mapX": 521,
+        "mapY": 918
+      },
+      {
+        "name": "Cruzeiro do Iguaçu",
+        "mapX": 394,
+        "mapY": 820
+      },
+      {
+        "name": "Dois Vizinhos",
+        "mapX": 407,
+        "mapY": 858
+      },
+      {
+        "name": "Enéas Marques",
+        "mapX": 389,
+        "mapY": 897
+      },
+      {
+        "name": "Flor da Serra do Sul",
+        "mapX": 358,
+        "mapY": 978
+      },
+      {
+        "name": "Francisco Beltrão",
+        "mapX": 394,
+        "mapY": 932
+      },
+      {
+        "name": "Itapejara d'Oeste",
+        "mapX": 463,
+        "mapY": 916
+      },
+      {
+        "name": "Manfrinópolis",
+        "mapX": 346,
+        "mapY": 943
+      },
+      {
+        "name": "Mariópolis",
+        "mapX": 518,
+        "mapY": 1003
+      },
+      {
+        "name": "Marmeleiro",
+        "mapX": 403,
+        "mapY": 981
+      },
+      {
+        "name": "Nova Esperança do Sudoeste",
+        "mapX": 366,
+        "mapY": 895
+      },
+      {
+        "name": "Nova Prata do Iguaçu",
+        "mapX": 339,
+        "mapY": 819
+      },
+      {
+        "name": "Pato Branco",
+        "mapX": 499,
+        "mapY": 961
+      },
+      {
+        "name": "Pérola d'Oeste",
+        "mapX": 253,
+        "mapY": 883
+      },
+      {
+        "name": "Pinhal de São Bento",
+        "mapX": 316,
+        "mapY": 924
+      },
+      {
+        "name": "Planalto",
+        "mapX": 265,
+        "mapY": 855
+      },
+      {
+        "name": "Pranchita",
+        "mapX": 262,
+        "mapY": 911
+      },
+      {
+        "name": "Realeza",
+        "mapX": 302,
+        "mapY": 839
+      },
+      {
+        "name": "Renascença",
+        "mapX": 434,
+        "mapY": 975
+      },
+      {
+        "name": "Salgado Filho",
+        "mapX": 330,
+        "mapY": 954
+      },
+      {
+        "name": "Salto do Lontra",
+        "mapX": 359,
+        "mapY": 864
+      },
+      {
+        "name": "Santa Izabel do Oeste",
+        "mapX": 329,
+        "mapY": 866
+      },
+      {
+        "name": "Santo Antônio do Sudoeste",
+        "mapX": 281,
+        "mapY": 936
+      },
+      {
+        "name": "São João",
+        "mapX": 470,
+        "mapY": 864
+      },
+      {
+        "name": "São Jorge d'Oeste",
+        "mapX": 437,
+        "mapY": 835
+      },
+      {
+        "name": "Saudade do Iguaçu",
+        "mapX": 512,
+        "mapY": 849
+      },
+      {
+        "name": "Sulina",
+        "mapX": 487,
+        "mapY": 844
+      },
+      {
+        "name": "Verê",
+        "mapX": 433,
+        "mapY": 889
+      },
+      {
+        "name": "Vitorino",
+        "mapX": 467,
+        "mapY": 989
+      }
+    ]
+  },
+  {
+    "code": "centro-sul",
+    "name": "Centro-Sul",
+    "description": "Planalto alto, geada de verdade e mata de araucária.",
+    "outlinePath": "M389 795 395 812 403 803 412 816 423 805 429 814 434 810 444 812 453 824 459 817 466 823 472 813 476 824 484 825 487 837 507 835 510 823 526 845 531 841 526 832 536 841 547 839 556 846 566 847 578 841 573 851 584 849 600 860 592 879 586 882 589 885 569 905 562 906 562 920 566 928 562 932 567 936 555 946 534 941 530 947 519 948 527 962 523 972 527 971 538 991 530 1018 544 1028 578 1028 596 1035 606 1030 625 1039 630 1049 646 1060 670 1063 676 1068 721 1059 730 1065 757 1063 756 1037 748 1022 751 1017 744 1016 742 1001 736 1001 743 992 718 988 714 980 708 985 699 982 697 975 690 974 688 968 700 972 711 965 716 943 707 932 710 921 706 913 712 900 719 902 713 914 722 922 741 919 742 914 749 917 765 901 771 908 778 900 781 907 800 877 806 878 809 868 814 872 834 857 843 861 846 851 857 845 868 847 870 840 880 841 875 832 876 826 871 822 875 814 850 809 839 799 840 792 852 783 851 779 846 783 840 780 843 775 836 767 842 764 841 757 834 757 825 748 832 734 826 730 835 728 827 726 831 716 816 704 822 693 815 685 818 667 815 678 808 683 810 689 805 689 797 672 798 656 780 653 784 643 789 642 790 626 801 619 798 614 788 617 780 613 778 597 772 596 766 583 760 582 771 564 759 568 752 563 747 568 737 563 710 573 687 537 680 550 684 558 675 562 674 573 652 578 637 566 618 580 597 580 557 606 551 600 552 608 525 613 527 634 501 656 503 668 510 655 516 663 509 668 512 676 499 691 498 709 493 714 501 723 483 727 469 736 461 735 449 744 444 739 439 746 424 749 422 755 405 760 398 773 398 791 395 788Z",
+    "color": "#3e5f8a",
+    "sortOrder": 10,
+    "municipalities": [
+      {
+        "name": "Boa Ventura de São Roque",
+        "mapX": 745,
+        "mapY": 638
+      },
+      {
+        "name": "Campina do Simão",
+        "mapX": 697,
+        "mapY": 705
+      },
+      {
+        "name": "Candói",
+        "mapX": 643,
+        "mapY": 802
+      },
+      {
+        "name": "Cantagalo",
+        "mapX": 618,
+        "mapY": 744
+      },
+      {
+        "name": "Clevelândia",
+        "mapX": 567,
+        "mapY": 1005
+      },
+      {
+        "name": "Coronel Domingos Soares",
+        "mapX": 665,
+        "mapY": 965
+      },
+      {
+        "name": "Espigão Alto do Iguaçu",
+        "mapX": 471,
+        "mapY": 760
+      },
+      {
+        "name": "Foz do Jordão",
+        "mapX": 627,
+        "mapY": 846
+      },
+      {
+        "name": "Goioxim",
+        "mapX": 649,
+        "mapY": 705
+      },
+      {
+        "name": "Guarapuava",
+        "mapX": 762,
+        "mapY": 765
+      },
+      {
+        "name": "Honório Serpa",
+        "mapX": 564,
+        "mapY": 960
+      },
+      {
+        "name": "Inácio Martins",
+        "mapX": 828,
+        "mapY": 830
+      },
+      {
+        "name": "Laranjal",
+        "mapX": 538,
+        "mapY": 649
+      },
+      {
+        "name": "Laranjeiras do Sul",
+        "mapX": 562,
+        "mapY": 758
+      },
+      {
+        "name": "Mangueirinha",
+        "mapX": 601,
+        "mapY": 928
+      },
+      {
+        "name": "Marquinho",
+        "mapX": 591,
+        "mapY": 697
+      },
+      {
+        "name": "Mato Rico",
+        "mapX": 600,
+        "mapY": 599
+      },
+      {
+        "name": "Nova Laranjeiras",
+        "mapX": 519,
+        "mapY": 729
+      },
+      {
+        "name": "Palmas",
+        "mapX": 689,
+        "mapY": 1031
+      },
+      {
+        "name": "Palmital",
+        "mapX": 588,
+        "mapY": 642
+      },
+      {
+        "name": "Pinhão",
+        "mapX": 730,
+        "mapY": 867
+      },
+      {
+        "name": "Pitanga",
+        "mapX": 697,
+        "mapY": 597
+      },
+      {
+        "name": "Porto Barreiro",
+        "mapX": 562,
+        "mapY": 817
+      },
+      {
+        "name": "Quedas do Iguaçu",
+        "mapX": 434,
+        "mapY": 786
+      },
+      {
+        "name": "Reserva do Iguaçu",
+        "mapX": 656,
+        "mapY": 887
+      },
+      {
+        "name": "Rio Bonito do Iguaçu",
+        "mapX": 511,
+        "mapY": 808
+      },
+      {
+        "name": "Santa Maria do Oeste",
+        "mapX": 664,
+        "mapY": 651
+      },
+      {
+        "name": "Turvo",
+        "mapX": 764,
+        "mapY": 676
+      },
+      {
+        "name": "Virmond",
+        "mapX": 595,
+        "mapY": 773
+      }
+    ]
+  },
+  {
+    "code": "sudeste",
+    "name": "Sudeste",
+    "description": "Cascatas altas, colônia ucraniana e vinho de altitude.",
+    "outlinePath": "M688 968 699 982 708 985 716 980 718 988 742 992 736 1001 742 1001 744 1016 751 1017 757 1063 780 1097 784 1083 809 1081 819 1075 824 1061 811 1043 815 1034 805 1023 815 1013 817 1001 826 993 849 987 853 977 874 978 884 989 887 978 895 991 901 980 909 987 921 975 936 980 933 970 951 952 949 945 955 935 972 934 972 930 964 930 969 920 973 929 985 925 997 928 1000 935 1013 939 1022 953 1025 937 1040 932 1041 927 1057 939 1062 931 1057 927 1065 926 1063 933 1073 934 1079 926 1095 931 1094 923 1098 918 1104 921 1104 917 1094 903 1094 894 1088 890 1078 895 1064 892 1045 873 1049 868 1056 868 1054 862 1068 850 1063 841 1067 836 1075 837 1077 832 1058 817 1041 816 1035 807 1016 803 1017 780 1028 767 1034 766 1034 725 1038 722 1035 709 1014 699 1010 689 1005 691 1005 682 1000 683 994 676 1000 677 999 673 988 670 978 658 990 625 958 645 950 636 936 637 928 631 908 638 900 631 891 637 876 637 872 639 880 656 868 665 859 661 863 652 856 657 851 655 851 649 846 649 849 641 843 642 837 626 829 620 825 622 827 616 815 621 815 616 809 617 811 612 806 617 798 614 801 619 790 626 789 642 784 643 780 653 797 656 797 672 805 689 811 689 808 683 815 678 818 667 815 685 821 693 816 704 831 716 827 727 835 728 826 730 831 734 825 748 834 758 841 757 842 764 836 767 843 775 840 780 846 784 850 779 852 783 840 792 839 799 850 809 875 814 871 822 876 826 880 841 877 838 870 839 868 847 851 848 843 861 834 857 814 872 809 868 806 878 800 877 790 891 792 893 787 894 787 903 780 907 778 900 771 908 765 900 749 916 742 914 741 919 722 922 713 914 719 902 712 900 705 913 710 922 707 932 716 943 711 965 700 972Z",
+    "color": "#5d7f2e",
+    "sortOrder": 11,
+    "municipalities": [
+      {
+        "name": "Antônio Olinto",
+        "mapX": 1068,
+        "mapY": 910
+      },
+      {
+        "name": "Bituruna",
+        "mapX": 753,
+        "mapY": 962
+      },
+      {
+        "name": "Cruz Machado",
+        "mapX": 820,
+        "mapY": 901
+      },
+      {
+        "name": "Fernandes Pinheiro",
+        "mapX": 982,
+        "mapY": 800
+      },
+      {
+        "name": "General Carneiro",
+        "mapX": 784,
+        "mapY": 1036
+      },
+      {
+        "name": "Guamiranga",
+        "mapX": 908,
+        "mapY": 715
+      },
+      {
+        "name": "Imbituva",
+        "mapX": 949,
+        "mapY": 729
+      },
+      {
+        "name": "Ipiranga",
+        "mapX": 964,
+        "mapY": 671
+      },
+      {
+        "name": "Irati",
+        "mapX": 911,
+        "mapY": 794
+      },
+      {
+        "name": "Ivaí",
+        "mapX": 904,
+        "mapY": 670
+      },
+      {
+        "name": "Mallet",
+        "mapX": 904,
+        "mapY": 891
+      },
+      {
+        "name": "Paula Freitas",
+        "mapX": 903,
+        "mapY": 964
+      },
+      {
+        "name": "Paulo Frontin",
+        "mapX": 928,
+        "mapY": 935
+      },
+      {
+        "name": "Porto Vitória",
+        "mapX": 822,
+        "mapY": 976
+      },
+      {
+        "name": "Prudentópolis",
+        "mapX": 850,
+        "mapY": 705
+      },
+      {
+        "name": "Rebouças",
+        "mapX": 957,
+        "mapY": 835
+      },
+      {
+        "name": "Rio Azul",
+        "mapX": 919,
+        "mapY": 851
+      },
+      {
+        "name": "São João do Triunfo",
+        "mapX": 1032,
+        "mapY": 838
+      },
+      {
+        "name": "São Mateus do Sul",
+        "mapX": 997,
+        "mapY": 897
+      },
+      {
+        "name": "Teixeira Soares",
+        "mapX": 1005,
+        "mapY": 750
+      },
+      {
+        "name": "União da Vitória",
+        "mapX": 855,
+        "mapY": 947
+      }
+    ]
+  }
+]

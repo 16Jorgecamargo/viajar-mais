@@ -1,0 +1,61 @@
+{
+  "destination": [
+    {
+      "id": "waterfalls",
+      "label": "Cachoeiras",
+      "icon": "waterfall"
+    },
+    {
+      "id": "nature",
+      "label": "Natureza",
+      "icon": "tree"
+    },
+    {
+      "id": "culture",
+      "label": "Cultura",
+      "icon": "museum"
+    },
+    {
+      "id": "food",
+      "label": "Gastronomia",
+      "icon": "cutlery"
+    },
+    {
+      "id": "adventure",
+      "label": "Aventura",
+      "icon": "bike"
+    },
+    {
+      "id": "tours",
+      "label": "Passeios",
+      "icon": "camera"
+    }
+  ],
+  "accommodation": [
+    {
+      "id": "hotel",
+      "label": "Hotel",
+      "icon": "hotel"
+    },
+    {
+      "id": "inn",
+      "label": "Pousada",
+      "icon": "inn"
+    },
+    {
+      "id": "chalet",
+      "label": "Chalé",
+      "icon": "chalet"
+    },
+    {
+      "id": "resort",
+      "label": "Resort",
+      "icon": "resort"
+    },
+    {
+      "id": "home",
+      "label": "Casa de temporada",
+      "icon": "key"
+    }
+  ]
+}

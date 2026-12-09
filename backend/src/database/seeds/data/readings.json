@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Cataratas sem pressa",
+    "image": "/assets/images/card-foz.webp",
+    "alt": "Cataratas em papel entalhado",
+    "lead": "Como deixar o dia render no parque.",
+    "paragraphs": [
+      "As Cataratas do Iguaçu ficam dentro do Parque Nacional do Iguaçu, criado em 1939 e reconhecido pela Unesco como Patrimônio Mundial em 1986.",
+      "Do lado brasileiro, a trilha acompanha o rio por uma sequência de mirantes e termina na passarela diante da Garganta do Diabo. É ali que a névoa molha tudo.",
+      "Dica: leve capa de chuva leve e um saco para o celular, e confira horários e ingressos no site oficial do parque antes de sair."
+    ],
+    "destination": "foz-do-iguacu"
+  },
+  {
+    "title": "Barreado, o prato que espera",
+    "image": "/assets/images/journey/story-barreado.webp",
+    "alt": "Panela de barro no fogo, com banana e farinha ao lado",
+    "lead": "Muitas horas de fogo e uma panela lacrada.",
+    "paragraphs": [
+      "O barreado é carne bovina cozida por muitas horas em panela de barro. A tampa é lacrada com uma massa de farinha de mandioca, e desse gesto de barrear a panela vem o nome.",
+      "É o prato do litoral paranaense, servido em Morretes, Antonina e Paranaguá com farinha de mandioca, arroz e banana.",
+      "Dica: peça para ver o prato ser montado na mesa. A farinha escaldada precisa grudar no prato, e virar o prato de cabeça para baixo faz parte da festa."
+    ],
+    "destination": "morretes"
+  },
+  {
+    "title": "A serra vista do trilho",
+    "image": "/assets/images/journey/experience-train.webp",
+    "alt": "Trem atravessando um viaduto de arcos na serra",
+    "lead": "A ferrovia que desce até o litoral.",
+    "paragraphs": [
+      "A ferrovia entre Curitiba e Paranaguá foi inaugurada em 1885 e desce a Serra do Mar entre túneis, pontes e mata atlântica.",
+      "No caminho, o Viaduto do Carvalho passa colado na encosta e a Ponte São João cruza um vale fundo. Morretes recebe quem chega com rio, casario e cozinha.",
+      "Dica: a serra vive coberta de neblina. Leve casaco mesmo quando Curitiba amanhecer com sol."
+    ],
+    "destination": "morretes"
+  },
+  {
+    "title": "A gralha-azul e o pinhão",
+    "image": "/assets/images/journey/story-jay.webp",
+    "alt": "Gralha-azul com uma pinha no bico",
+    "lead": "A ave que planta sem querer.",
+    "paragraphs": [
+      "Conta a tradição paranaense que a gralha-azul enterra pinhões para comer depois e esquece alguns. Desses esquecidos nascem novas araucárias.",
+      "A ave virou símbolo do Paraná por lei estadual em 1984. A araucária, que ela ajuda a espalhar na história, tem um ramo na bandeira do estado.",
+      "Dica: no outono, procure pinhão assado na chapa. No fim desta página, veja o que aconteceu com o pinhão que a gralha carregava."
+    ],
+    "destination": "guarapuava"
+  }
+]

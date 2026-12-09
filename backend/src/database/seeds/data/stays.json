@@ -1,0 +1,277 @@
+[
+  {
+    "id": "hotel-pe-de-cafe",
+    "type": "hotel",
+    "name": "Hotel Pé de Café",
+    "destination": "londrina",
+    "image": "/assets/images/journey/stay-coffee-hotel.webp",
+    "alt": "Hotel de janelas acesas com pés de café na frente",
+    "amenities": [
+      "Café da manhã",
+      "Wi-Fi",
+      "Estacionamento"
+    ],
+    "refundDays": 2,
+    "rooms": [
+      {
+        "name": "Individual",
+        "capacity": 1,
+        "price": 180
+      },
+      {
+        "name": "Duplo",
+        "capacity": 2,
+        "price": 260
+      },
+      {
+        "name": "Suíte",
+        "capacity": 2,
+        "price": 340
+      },
+      {
+        "name": "Familiar",
+        "capacity": 4,
+        "price": 420
+      }
+    ]
+  },
+  {
+    "id": "hotel-dos-arenitos",
+    "type": "hotel",
+    "name": "Hotel dos Arenitos",
+    "destination": "vila-velha",
+    "image": "/assets/images/journey/stay-sandstone-hotel.webp",
+    "alt": "Hotel de pedra e madeira diante dos arenitos",
+    "amenities": [
+      "Café da manhã",
+      "Wi-Fi",
+      "Acessível"
+    ],
+    "refundDays": 2,
+    "rooms": [
+      {
+        "name": "Individual",
+        "capacity": 1,
+        "price": 170
+      },
+      {
+        "name": "Duplo",
+        "capacity": 2,
+        "price": 240
+      },
+      {
+        "name": "Familiar",
+        "capacity": 4,
+        "price": 390
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-lampiao",
+    "type": "inn",
+    "name": "Pousada do Lampião",
+    "destination": "morretes",
+    "image": "/assets/images/journey/stay-lantern-inn.webp",
+    "alt": "Pousada de dois andares com lampião aceso sobre a porta verde",
+    "amenities": [
+      "Café da manhã",
+      "Jardim",
+      "Aceita pets"
+    ],
+    "refundDays": 5,
+    "rooms": [
+      {
+        "name": "Duplo",
+        "capacity": 2,
+        "price": 230
+      },
+      {
+        "name": "Familiar",
+        "capacity": 4,
+        "price": 360
+      }
+    ]
+  },
+  {
+    "id": "pousada-das-cascatas",
+    "type": "inn",
+    "name": "Pousada das Cascatas",
+    "destination": "prudentopolis",
+    "image": "/assets/images/journey/stay-waterfall-inn.webp",
+    "alt": "Pousada de madeira com varanda de frente para a cachoeira",
+    "amenities": [
+      "Café da manhã",
+      "Trilha",
+      "Estacionamento"
+    ],
+    "refundDays": 5,
+    "rooms": [
+      {
+        "name": "Duplo",
+        "capacity": 2,
+        "price": 220
+      },
+      {
+        "name": "Suíte",
+        "capacity": 2,
+        "price": 300
+      },
+      {
+        "name": "Familiar",
+        "capacity": 5,
+        "price": 380
+      }
+    ]
+  },
+  {
+    "id": "chale-entre-araucarias",
+    "type": "chalet",
+    "name": "Chalé Entre Araucárias",
+    "destination": "guarapuava",
+    "image": "/assets/images/journey/stay-araucaria-chalet.webp",
+    "alt": "Chalé triangular iluminado entre araucárias, com fogueira",
+    "amenities": [
+      "Lareira",
+      "Cozinha",
+      "Aceita pets"
+    ],
+    "refundDays": 7,
+    "rooms": [
+      {
+        "name": "Chalé de casal",
+        "capacity": 2,
+        "price": 349
+      },
+      {
+        "name": "Chalé de família",
+        "capacity": 5,
+        "price": 520
+      }
+    ]
+  },
+  {
+    "id": "chale-da-geada",
+    "type": "chalet",
+    "name": "Chalé da Geada",
+    "destination": "palmas",
+    "image": "/assets/images/journey/stay-frost-chalet.webp",
+    "alt": "Chalé de troncos com chaminé entre araucárias",
+    "amenities": [
+      "Lareira",
+      "Vista do campo",
+      "Cozinha"
+    ],
+    "refundDays": 7,
+    "rooms": [
+      {
+        "name": "Chalé de casal",
+        "capacity": 2,
+        "price": 310
+      },
+      {
+        "name": "Chalé de família",
+        "capacity": 4,
+        "price": 460
+      }
+    ]
+  },
+  {
+    "id": "resort-beira-lago",
+    "type": "resort",
+    "name": "Resort Beira-Lago",
+    "destination": "santa-helena",
+    "image": "/assets/images/journey/stay-lake-resort.webp",
+    "alt": "Resort com piscina curva na beira do lago",
+    "amenities": [
+      "Piscina",
+      "Praia de água doce",
+      "Recreação"
+    ],
+    "refundDays": 7,
+    "rooms": [
+      {
+        "name": "Duplo",
+        "capacity": 2,
+        "price": 480
+      },
+      {
+        "name": "Suíte",
+        "capacity": 2,
+        "price": 640
+      },
+      {
+        "name": "Familiar",
+        "capacity": 5,
+        "price": 790
+      }
+    ]
+  },
+  {
+    "id": "resort-das-ilhotas",
+    "type": "resort",
+    "name": "Resort das Ilhotas",
+    "destination": "ribeirao-claro",
+    "image": "/assets/images/journey/stay-islets-resort.webp",
+    "alt": "Bangalôs de madeira sobre a água diante de uma ilhota verde",
+    "amenities": [
+      "Piscina",
+      "Caiaque",
+      "Acessível"
+    ],
+    "refundDays": 7,
+    "rooms": [
+      {
+        "name": "Duplo",
+        "capacity": 2,
+        "price": 520
+      },
+      {
+        "name": "Familiar",
+        "capacity": 5,
+        "price": 820
+      }
+    ]
+  },
+  {
+    "id": "casa-do-quintal",
+    "type": "home",
+    "name": "Casa do Quintal",
+    "destination": "colombo",
+    "image": "/assets/images/journey/stay-backyard-house.webp",
+    "alt": "Casa de telhado laranja com mesa debaixo da parreira iluminada",
+    "amenities": [
+      "Cozinha",
+      "Quintal",
+      "Aceita pets"
+    ],
+    "refundDays": 10,
+    "rooms": [
+      {
+        "name": "Casa inteira",
+        "capacity": 6,
+        "price": 290
+      }
+    ]
+  },
+  {
+    "id": "sobrado-da-baia",
+    "type": "home",
+    "name": "Sobrado da Baía",
+    "destination": "antonina",
+    "image": "/assets/images/journey/stay-bay-townhouse.webp",
+    "alt": "Sobrado amarelo de frente para a baía",
+    "amenities": [
+      "Cozinha",
+      "Wi-Fi",
+      "Vista da baía"
+    ],
+    "refundDays": 10,
+    "rooms": [
+      {
+        "name": "Casa inteira",
+        "capacity": 8,
+        "price": 340
+      }
+    ]
+  }
+]

@@ -1,0 +1,253 @@
+.serra-section {
+  --pin: 620vh;
+}
+
+.serra-stage {
+  background: var(--paper) var(--paper-texture) 0 0 / 60rem;
+}
+
+.serra-dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(238, 122, 34, .82), rgba(250, 190, 84, .7) 60%);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+.serra-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--night-tone, 4, 28, 34));
+  opacity: var(--night, 0);
+}
+
+.serra-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.serra-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  will-change: transform;
+}
+
+.serra-intro {
+  flex: none;
+  width: 74vw;
+  padding: calc(var(--u) * 16) 0 0 calc(var(--u) * 8);
+}
+
+.serra-intro .journey-title {
+  font-size: max(calc(var(--u) * 8.4), 38px);
+}
+
+.serra-intro .journey-lead {
+  max-width: 34ch;
+  font-size: max(calc(var(--u) * 2.3), 17px);
+}
+
+.serra-cards {
+  display: flex;
+  flex: none;
+  gap: calc(var(--u) * 16);
+  padding-right: calc(var(--u) * 18);
+}
+
+.serra-card {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 46);
+  margin-top: calc(var(--u) * 14);
+  transform-origin: 50% calc(var(--u) * -14);
+  rotate: calc(var(--swing, 0) * 1deg);
+  will-change: rotate;
+}
+
+.serra-card:nth-child(even) {
+  margin-top: calc(var(--u) * 18);
+}
+
+.serra-card::before,
+.serra-card::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - .4rem);
+  width: .35rem;
+  height: calc(var(--u) * 20);
+  background: #6d431b;
+}
+
+.serra-card::before {
+  left: 16%;
+}
+
+.serra-card::after {
+  right: 16%;
+}
+
+.serra-card-body {
+  position: relative;
+  padding: calc(var(--u) * 1.4);
+  background: var(--paper-light) var(--paper-texture) 0 0 / 40rem;
+  border-radius: calc(var(--u) * 2.4);
+  box-shadow: var(--bevel-paper), var(--shadow-high);
+}
+
+.serra-card-media {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 1.5);
+}
+
+.serra-card-media img {
+  width: 100%;
+  height: calc(var(--u) * 20);
+  object-fit: cover;
+  scale: 1.14;
+  translate: calc(var(--view, 0) * -5%) 0;
+}
+
+.serra-card h3 {
+  margin: calc(var(--u) * 1.4) 0 calc(var(--u) * .4);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: max(calc(var(--u) * 3.1), 22px);
+  line-height: 1.05;
+}
+
+.serra-card p {
+  margin-bottom: calc(var(--u) * .4);
+  font-size: max(calc(var(--u) * 2), 16px);
+  line-height: 1.28;
+}
+
+.serra-card-media {
+  position: relative;
+}
+
+.serra-card-region {
+  position: absolute;
+  bottom: calc(var(--u) * 1);
+  left: calc(var(--u) * 1);
+  padding: .4rem 1.2rem .5rem;
+  background: var(--paper-light) var(--paper-texture) 0 0 / 40rem;
+  border-radius: 1.4rem;
+  box-shadow: var(--bevel-paper), var(--shadow-low);
+  font-size: max(calc(var(--u) * 1.7), 14px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.serra-card .serra-card-facts {
+  color: #5a4526;
+  font-size: max(calc(var(--u) * 1.8), 15px);
+}
+
+.serra-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-top: calc(var(--u) * 1);
+}
+
+.serra-card-foot strong {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: max(calc(var(--u) * 3), 22px);
+  line-height: 1;
+}
+
+.serra-outro {
+  flex: none;
+  width: 96vw;
+  padding: calc(var(--u) * 38) 0 0 calc(var(--u) * 34);
+  color: var(--cream-text);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: max(calc(var(--u) * 6), 34px);
+  line-height: 1.05;
+}
+
+.is-flat .serra-track {
+  position: relative;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 12rem 4rem 470px;
+  height: auto;
+  transform: none !important;
+}
+
+.is-flat .serra-intro {
+  width: auto;
+  padding: 0;
+}
+
+.is-flat .serra-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+  gap: 2.4rem;
+  width: 100%;
+  padding: 0;
+}
+
+.is-flat .serra-card {
+  width: auto;
+  margin-top: 0 !important;
+}
+
+.is-flat .serra-card::before,
+.is-flat .serra-card::after,
+.is-flat .serra-outro {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .serra-intro {
+    width: 112vw;
+    padding: 11rem 0 0 2.4rem;
+  }
+
+  .serra-intro .journey-title {
+    font-size: clamp(3.8rem, 8vw, 6rem);
+  }
+
+  .serra-intro .journey-lead {
+    width: calc(100vw - 4.8rem);
+    font-size: 1.8rem;
+  }
+
+  .serra-cards {
+    gap: 9rem;
+    padding-right: 10rem;
+  }
+
+  .serra-card,
+  .serra-card:nth-child(even) {
+    width: min(30rem, 78vw);
+    margin-top: 11rem;
+  }
+
+  .serra-card-media img {
+    height: min(15rem, 22vh);
+  }
+
+  .serra-card p {
+    font-size: 1.6rem;
+  }
+
+  .serra-outro {
+    width: 108vw;
+    padding: 18rem 2.4rem 0 16vw;
+    font-size: clamp(3.4rem, 9vw, 6rem);
+  }
+}

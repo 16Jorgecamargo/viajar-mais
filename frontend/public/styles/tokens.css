@@ -1,0 +1,190 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-800-italic.woff2") format("woff2");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-700-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../assets/fonts/fira-sans-condensed-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../assets/fonts/fira-sans-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../assets/fonts/fira-sans-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b3023;
+  --ink-soft: #22392f;
+  --forest: #06281f;
+  --forest-line: #0f4234;
+  --paper: #f4e2c4;
+  --paper-light: #fbeed8;
+  --paper-edge: #d9bf97;
+  --clay: #cf4508;
+  --clay-dark: #a93405;
+  --clay-text: #b83a04;
+  --cream-text: #fdf3df;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+  --shadow-low: 0 .2rem .4rem rgba(84, 52, 14, .28);
+  --shadow-mid: 0 .5rem 1rem rgba(70, 43, 10, .32);
+  --shadow-high: 0 1rem 2.2rem rgba(48, 30, 8, .42);
+  --bevel-paper: inset 0 .2rem .1rem rgba(255, 255, 255, .85), inset 0 -.3rem .3rem rgba(170, 126, 68, .3);
+  --bevel-clay: inset 0 .2rem .1rem rgba(255, 190, 130, .5), inset 0 -.4rem .4rem rgba(110, 28, 0, .42);
+  --paper-texture: url("../assets/images/paper.webp");
+  --relief-texture: url("../assets/images/relief.webp");
+  --radius-field: 2.8rem;
+  --radius-bar: 4.4rem;
+  --radius-card: 2rem;
+  --radius-popover: 1.6rem;
+}
+
+html {
+  font-size: calc(100vw / 167.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper) var(--paper-texture) 0 0 / 60rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 2.1rem;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+button,
+input,
+output {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: .3rem solid var(--ink);
+  outline-offset: .3rem;
+}
+
+.sidebar :focus-visible {
+  outline-color: #ffc27a;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 90;
+  padding: 1rem 2rem;
+  background: var(--paper-light);
+  border-radius: 1rem;
+  transform: translate(-50%, -200%);
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}

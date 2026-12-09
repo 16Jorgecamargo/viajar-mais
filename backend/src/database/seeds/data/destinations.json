@@ -1,0 +1,507 @@
+[
+  {
+    "slug": "foz-do-iguacu",
+    "name": "Foz do Iguaçu",
+    "city": "Foz do Iguaçu",
+    "region": "oeste",
+    "spot": null,
+    "coverImage": "/assets/images/card-foz.webp",
+    "alt": "Cataratas em papel entalhado cercadas por mata",
+    "categories": [
+      "waterfalls",
+      "nature",
+      "tours"
+    ],
+    "stayTypes": [
+      "hotel",
+      "resort",
+      "inn"
+    ],
+    "summary": "As Cataratas do Iguaçu, dentro do Parque Nacional, vistas de passarelas sobre a mata."
+  },
+  {
+    "slug": "curitiba",
+    "name": "Curitiba",
+    "city": "Curitiba",
+    "region": "curitiba",
+    "spot": null,
+    "coverImage": "/assets/images/card-curitiba.webp",
+    "alt": "Estufa do Jardim Botânico com canteiro de flores",
+    "categories": [
+      "culture",
+      "food",
+      "tours"
+    ],
+    "stayTypes": [
+      "hotel",
+      "home"
+    ],
+    "summary": "A estufa do Jardim Botânico, museus, parques e o bairro gastronômico de Santa Felicidade."
+  },
+  {
+    "slug": "londrina",
+    "name": "Londrina",
+    "city": "Londrina",
+    "region": "norte",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-londrina.webp",
+    "alt": "Sol refletido no lago Igapó, com árvores na margem e prédios ao fundo",
+    "categories": [
+      "culture",
+      "food",
+      "tours"
+    ],
+    "stayTypes": [
+      "hotel",
+      "home"
+    ],
+    "summary": "O lago Igapó e o museu histórico que ocupa a antiga estação de trem."
+  },
+  {
+    "slug": "vila-velha",
+    "name": "Vila Velha",
+    "city": "Ponta Grossa",
+    "region": "campos-gerais",
+    "spot": [
+      1106,
+      722
+    ],
+    "coverImage": "/assets/images/card-vila-velha.webp",
+    "alt": "Arenitos de Vila Velha ao lado de uma araucária",
+    "categories": [
+      "nature",
+      "adventure",
+      "tours"
+    ],
+    "stayTypes": [
+      "hotel",
+      "inn"
+    ],
+    "summary": "Arenitos esculpidos pelo vento e pela chuva no parque estadual de Ponta Grossa."
+  },
+  {
+    "slug": "porto-rico",
+    "name": "Porto Rico",
+    "city": "Porto Rico",
+    "region": "noroeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-porto-rico.webp",
+    "alt": "Praia de areia de rio com barcos e mata na outra margem",
+    "categories": [
+      "nature",
+      "tours",
+      "adventure"
+    ],
+    "stayTypes": [
+      "resort",
+      "home",
+      "inn"
+    ],
+    "summary": "Praias e ilhas de água doce em quase trinta quilômetros de margem do rio Paraná."
+  },
+  {
+    "slug": "prudentopolis",
+    "name": "Prudentópolis",
+    "city": "Prudentópolis",
+    "region": "sudeste",
+    "spot": null,
+    "coverImage": "/assets/images/card-prudentopolis.webp",
+    "alt": "Queda d'água larga entre paredões verdes",
+    "categories": [
+      "waterfalls",
+      "adventure",
+      "nature"
+    ],
+    "stayTypes": [
+      "inn",
+      "chalet"
+    ],
+    "summary": "Cânions e quedas altas na serra, com forte herança ucraniana."
+  },
+  {
+    "slug": "morretes",
+    "name": "Morretes",
+    "city": "Morretes",
+    "region": "litoral",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-morretes-street.webp",
+    "alt": "Rua de casas brancas com telhado laranja, lampião e serra ao fundo",
+    "categories": [
+      "food",
+      "tours",
+      "nature"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "Cidade histórica ao pé da Serra do Mar, conhecida pelo barreado e pelo passeio de trem."
+  },
+  {
+    "slug": "guarapuava",
+    "name": "Guarapuava",
+    "city": "Guarapuava",
+    "region": "centro-sul",
+    "spot": null,
+    "coverImage": "/assets/images/card-guarapuava.webp",
+    "alt": "Araucárias sob o céu claro",
+    "categories": [
+      "nature",
+      "culture"
+    ],
+    "stayTypes": [
+      "hotel",
+      "chalet"
+    ],
+    "summary": "Terceiro planalto paranaense, campos abertos e matas de araucária."
+  },
+  {
+    "slug": "maringa",
+    "name": "Maringá",
+    "city": "Maringá",
+    "region": "norte",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-maringa.webp",
+    "alt": "Catedral branca em forma de cone diante do sol, entre copas redondas",
+    "categories": [
+      "culture",
+      "food"
+    ],
+    "stayTypes": [
+      "hotel",
+      "home"
+    ],
+    "summary": "Ruas arborizadas em volta da catedral em forma de cone, com 124 metros."
+  },
+  {
+    "slug": "ilha-do-mel",
+    "name": "Ilha do Mel",
+    "city": "Paranaguá",
+    "region": "litoral",
+    "spot": [
+      1466,
+      820
+    ],
+    "coverImage": "/assets/images/journey/card-ilha-do-mel.webp",
+    "alt": "Farol branco no alto do morro, acima da praia",
+    "categories": [
+      "nature",
+      "tours"
+    ],
+    "stayTypes": [
+      "inn"
+    ],
+    "summary": "Praias, trilhas e o Farol das Conchas em uma ilha sem carros no litoral do estado."
+  },
+  {
+    "slug": "tibagi",
+    "name": "Tibagi",
+    "city": "Tibagi",
+    "region": "campos-gerais",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-tibagi.webp",
+    "alt": "Cânion de arenito com rio no fundo",
+    "categories": [
+      "adventure",
+      "nature",
+      "waterfalls"
+    ],
+    "stayTypes": [
+      "inn",
+      "chalet"
+    ],
+    "summary": "O rio Iapó corre no fundo do Cânion Guartelá, protegido por parque estadual."
+  },
+  {
+    "slug": "ribeirao-claro",
+    "name": "Ribeirão Claro",
+    "city": "Ribeirão Claro",
+    "region": "norte-pioneiro",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-ribeirao-claro.webp",
+    "alt": "Represa com ilhotas verdes vista de um mirante de madeira",
+    "categories": [
+      "nature",
+      "adventure",
+      "tours"
+    ],
+    "stayTypes": [
+      "resort",
+      "chalet",
+      "home"
+    ],
+    "summary": "Ilhotas, água clara e mirantes na represa de Chavantes, a região da Angra Doce."
+  },
+  {
+    "slug": "campo-mourao",
+    "name": "Campo Mourão",
+    "city": "Campo Mourão",
+    "region": "centro-ocidental",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-campo-mourao.webp",
+    "alt": "Tacho de ferro sobre brasas em um buraco no chão, ao lado de um quiosque iluminado",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "stayTypes": [
+      "hotel",
+      "home"
+    ],
+    "summary": "Terra do carneiro no buraco, cozido em tacho fechado debaixo do chão."
+  },
+  {
+    "slug": "santa-helena",
+    "name": "Santa Helena",
+    "city": "Santa Helena",
+    "region": "oeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-santa-helena.webp",
+    "alt": "Praia de lago com guarda-sóis de palha e sol baixo",
+    "categories": [
+      "nature",
+      "tours"
+    ],
+    "stayTypes": [
+      "resort",
+      "home"
+    ],
+    "summary": "Balneário de areia e água doce no lago de Itaipu."
+  },
+  {
+    "slug": "lapa",
+    "name": "Lapa",
+    "city": "Lapa",
+    "region": "curitiba",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-lapa.webp",
+    "alt": "Casario colonial e igreja de pedra com torre ao redor da praça",
+    "categories": [
+      "culture",
+      "food"
+    ],
+    "stayTypes": [
+      "inn",
+      "hotel"
+    ],
+    "summary": "Centro histórico tombado, o Theatro São João e a memória do Cerco da Lapa, de 1894."
+  },
+  {
+    "slug": "faxinal",
+    "name": "Faxinal",
+    "city": "Faxinal",
+    "region": "norte",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-faxinal.webp",
+    "alt": "Cachoeira fina caindo em um poço verde na mata",
+    "categories": [
+      "waterfalls",
+      "adventure",
+      "nature"
+    ],
+    "stayTypes": [
+      "inn",
+      "chalet"
+    ],
+    "summary": "Cânions e cachoeiras do Vale do Ivaí, com rapel e tirolesa em algumas quedas."
+  },
+  {
+    "slug": "palmas",
+    "name": "Palmas",
+    "city": "Palmas",
+    "region": "centro-sul",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-palmas.webp",
+    "alt": "Araucárias em campo com geada e turbinas eólicas ao longe",
+    "categories": [
+      "nature",
+      "tours"
+    ],
+    "stayTypes": [
+      "inn",
+      "chalet"
+    ],
+    "summary": "Campos acima de mil metros, inverno de geada e a primeira usina eólica do Sul do país."
+  },
+  {
+    "slug": "capanema",
+    "name": "Capanema",
+    "city": "Capanema",
+    "region": "sudoeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-capanema.webp",
+    "alt": "Rio largo fazendo curva entre morros verdes, com um tucano na margem",
+    "categories": [
+      "food",
+      "nature"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "Na margem do Iguaçu, terra do melado com indicação geográfica."
+  },
+  {
+    "slug": "bituruna",
+    "name": "Bituruna",
+    "city": "Bituruna",
+    "region": "sudeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-bituruna.webp",
+    "alt": "Parreiral em colinas com uma cantina de pedra",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "stayTypes": [
+      "inn",
+      "chalet"
+    ],
+    "summary": "Vinhos com indicação de procedência, feitos por famílias da serra."
+  },
+  {
+    "slug": "antonina",
+    "name": "Antonina",
+    "city": "Antonina",
+    "region": "litoral",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-antonina.webp",
+    "alt": "Casario colorido de frente para a baía, com barcos",
+    "categories": [
+      "culture",
+      "food",
+      "tours"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "Casario histórico de frente para a baía, a poucos quilômetros de Morretes."
+  },
+  {
+    "slug": "tomazina",
+    "name": "Tomazina",
+    "city": "Tomazina",
+    "region": "norte-pioneiro",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-tomazina.webp",
+    "alt": "Queda larga e baixa sobre pedras, com uma ponte e o sol ao fundo",
+    "categories": [
+      "waterfalls",
+      "adventure"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "Corredeiras do rio das Cinzas, canoagem e o Salto Cavalcanti."
+  },
+  {
+    "slug": "marechal-candido-rondon",
+    "name": "Marechal Cândido Rondon",
+    "city": "Marechal Cândido Rondon",
+    "region": "oeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-marechal.webp",
+    "alt": "Casa em enxaimel com janelas acesas",
+    "categories": [
+      "culture",
+      "food"
+    ],
+    "stayTypes": [
+      "hotel",
+      "inn"
+    ],
+    "summary": "Herança alemã, Oktoberfest e parque de lazer na beira do lago de Itaipu."
+  },
+  {
+    "slug": "carambei",
+    "name": "Carambeí",
+    "city": "Carambeí",
+    "region": "campos-gerais",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-carambei.webp",
+    "alt": "Moinho de vento, casa de colônia, tulipas e vacas no pasto",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "Colônia holandesa de tortas e bolachas confeitadas, com parque histórico."
+  },
+  {
+    "slug": "altonia",
+    "name": "Altônia",
+    "city": "Altônia",
+    "region": "noroeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-altonia.webp",
+    "alt": "Lagoa com garças e uma canoa ao pôr do sol",
+    "categories": [
+      "nature",
+      "adventure"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "A Lagoa Xambrê e as ilhas do Parque Nacional de Ilha Grande."
+  },
+  {
+    "slug": "fenix",
+    "name": "Fênix",
+    "city": "Fênix",
+    "region": "centro-ocidental",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-fenix.webp",
+    "alt": "Ruínas de pedra cobertas de musgo em volta de uma árvore larga",
+    "categories": [
+      "culture",
+      "nature"
+    ],
+    "stayTypes": [
+      "inn"
+    ],
+    "summary": "Parque estadual que guarda as ruínas de Vila Rica do Espírito Santo, cidade espanhola abandonada em 1632."
+  },
+  {
+    "slug": "francisco-beltrao",
+    "name": "Francisco Beltrão",
+    "city": "Francisco Beltrão",
+    "region": "sudoeste",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-francisco-beltrao.webp",
+    "alt": "Morros de lavoura com uma casa vermelha e uma igreja branca",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "stayTypes": [
+      "hotel",
+      "inn"
+    ],
+    "summary": "Cidade-polo do Sudoeste, com cozinha de colônia e morros em volta."
+  },
+  {
+    "slug": "colombo",
+    "name": "Colombo",
+    "city": "Colombo",
+    "region": "curitiba",
+    "spot": null,
+    "coverImage": "/assets/images/journey/card-colombo.webp",
+    "alt": "Casa branca de colônia com parreira e barris",
+    "categories": [
+      "food",
+      "culture",
+      "nature"
+    ],
+    "stayTypes": [
+      "inn",
+      "home"
+    ],
+    "summary": "Circuito Italiano de Turismo Rural, com vinícolas e a Gruta do Bacaetava."
+  }
+]

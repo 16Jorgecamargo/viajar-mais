@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viajar+ | Hospedagens e experiências no Paraná</title>
+  <meta name="description" content="Hospedagens, experiências e roteiros nos 399 municípios do Paraná, em um só lugar.">
+  <meta name="theme-color" content="#06281f">
+  <link rel="preload" href="assets/images/layer-vista.webp" as="image" type="image/webp">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/hero.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/panels.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/entry.css">
+  <link rel="stylesheet" href="styles/waveMasks.css">
+  <link rel="stylesheet" href="styles/journey.css">
+  <link rel="stylesheet" href="styles/journeyMap.css">
+  <link rel="stylesheet" href="styles/journeyTrain.css">
+  <link rel="stylesheet" href="styles/journeyPlanner.css">
+  <link rel="stylesheet" href="styles/journeySeasons.css">
+  <link rel="stylesheet" href="styles/journeyPostcard.css">
+  <link rel="stylesheet" href="styles/journeyStays.css">
+  <link rel="stylesheet" href="styles/journeyBooking.css">
+  <link rel="stylesheet" href="styles/journeyLoyalty.css">
+  <link rel="stylesheet" href="styles/journeySuggestions.css">
+  <link rel="stylesheet" href="styles/journeyPartner.css">
+  <link rel="stylesheet" href="styles/journeyFarewell.css">
+  <link rel="stylesheet" href="styles/journeyCompact.css">
+  <link rel="stylesheet" href="styles/landingLive.css">
+  <script src="scripts/boot.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.1 2.6a1.4 1.4 0 0 1 1.8 0l9 7.7c.9.8.4 2.2-.8 2.2H20V20a1.6 1.6 0 0 1-1.6 1.6H15V16a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 9 16v5.600H5.600A1.600 1.600 0 0 1 4 20v-7.500H2.900c-1.200 0-1.700-1.400-.8-2.200z"/></symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24"><path d="M8 16l2-6l6-2l-2 6z"/><circle cx="12" cy="12" r="9.500"/></symbol>
+    <symbol id="icon-bed" viewBox="0 0 24 24"><path d="M2.500 5v15"/><path d="M2.500 17h19v3"/><path d="M21.500 17v-3.500a2.500 2.500 0 0 0-2.500-2.500H5"/><path d="M6.500 11V8.500A1.500 1.500 0 0 1 8 7h3a1.500 1.500 0 0 1 1.500 1.500V11"/><path d="M12.500 11V8.500A1.500 1.500 0 0 1 14 7h3a1.500 1.500 0 0 1 1.500 1.500V11"/><path d="M2.500 14h19"/></symbol>
+    <symbol id="icon-balloon" viewBox="0 0 24 24"><path d="M9.500 19h5v2a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1z"/><path d="M10 16.500C7.500 14.600 4.500 11.800 4.500 8.800a7.500 7.500 0 0 1 15 0c0 3-3 5.800-5.500 7.700z"/><path d="M10.500 16.300c-1.700-4.800-1.700-11.200 1.500-15"/><path d="M13.500 16.300c1.700-4.800 1.700-11.200-1.500-15"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="M3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3z"/><path d="M9 4v13"/><path d="M15 7v13"/></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24"><g transform="rotate(-24 12 12)"><path d="M4 6.500h16a1.500 1.500 0 0 1 1.500 1.500v1.800a2.300 2.300 0 0 0 0 4.400V16a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 16v-1.800a2.300 2.300 0 0 0 0-4.400V8A1.500 1.500 0 0 1 4 6.500"/><path d="M9 10h6v4H9z"/></g></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path class="heart-shape" d="M19.500 12.570L12 20l-7.500-7.430a5 5 0 1 1 7.500-6.560a5 5 0 1 1 7.500 6.570"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 17.750l-6.170 3.250l1.180-6.870l-5-4.870l6.900-1L12 2l3.090 6.260l6.900 1l-5 4.870l1.180 6.870z"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7"/><path d="M21 21l-5.300-5.300"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17.500v.5a3 3 0 0 0 6 0v-.5"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.200h3.200L12 5v14l-4.800-4.200H4z"/><path d="M15.600 9a4.400 4.400 0 0 1 0 6"/><path d="M18.200 6.400a8.200 8.200 0 0 1 0 11.200"/></symbol>
+    <symbol id="icon-sound-off" viewBox="0 0 24 24"><path fill="currentColor" d="M2.200 9.200h3.200L10.200 5v14l-4.800-4.200H2.200z"/><path d="M15.800 8.800l6.400 6.400"/><path d="M22.200 8.800l-6.400 6.400"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.800a5.200 5.200 0 1 1 0 10.400a5.200 5.200 0 0 1 0-10.400M10 13.500h4a7 7 0 0 1 7 7a1.700 1.700 0 0 1-1.700 1.700H4.700A1.700 1.700 0 0 1 3 20.500a7 7 0 0 1 7-7"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M5 8.500l7 7l7-7"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17.500"/><path d="M13.500 5l7 7l-7 7"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 12h16"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 1.500a8.200 8.200 0 0 1 8.200 8.200c0 4.700-4.200 9-7 12.200a1.600 1.600 0 0 1-2.400 0c-2.800-3.200-7-7.500-7-12.200A8.200 8.200 0 0 1 12 1.500m0 5a3.200 3.200 0 1 0 0 6.400a3.200 3.200 0 0 0 0-6.400"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M3.500 7A2.500 2.500 0 0 1 6 4.500h12A2.500 2.500 0 0 1 20.500 7v12a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 19z"/><path d="M16 2v5"/><path d="M8 2v5"/><path d="M3.500 10h17"/><path stroke-width="2.600" d="M8 13.800v.01M12 13.800v.01M16 13.800v.01M8 17.600v.01M12 17.600v.01M16 17.600v.01"/></symbol>
+    <symbol id="icon-waterfall" viewBox="0 0 40 32"><path fill="#0b3a2c" stroke="none" d="M2 31C3.500 20 4.500 11 8.500 5.500C12 1 28 1 31.500 5.500C35.500 11 36.500 20 38 31H27V11c0-2.500-14-2.500-14 0v20z"/><path fill="none" stroke="#5f9ea0" stroke-width="1.700" d="M15 13v15M18.300 11.500V30M21.700 11.500V30M25 13v15"/><path fill="none" stroke="#5f9ea0" stroke-width="1.500" d="M12 30.500c2-1.600 3.500-1.600 5.300 0c1.800-1.600 3.700-1.600 5.500 0c1.800-1.600 3.300-1.600 5.200 0"/></symbol>
+    <symbol id="icon-tree" viewBox="0 0 40 32"><path fill="#1d5a2c" stroke="none" d="M20 1c4 0 6.600 2 7.400 5c4.200-.3 7.600 2 7.600 5.600c2.700.9 4 2.800 4 5c0 3.200-2.800 5.400-6.400 5.400c-2.300 0-4.400-.6-5.900-2.200c-1.800 1.300-4 1.800-6.700 1.800s-4.900-.5-6.700-1.800c-1.500 1.600-3.600 2.200-5.900 2.200C3.800 22 1 19.800 1 16.600c0-2.200 1.300-4.100 4-5C5 8 8.400 5.700 12.600 6C13.400 3 16 1 20 1"/><path fill="#3a2a17" stroke="none" d="M18.400 31c.5-4 .5-7 .1-9.800l-5.300-4.600l1.400-1.300l4 3l.2-5.300h2.400l.2 5.300l4-3l1.400 1.300l-5.300 4.600c-.4 2.800-.4 5.800.1 9.800z"/></symbol>
+    <symbol id="icon-museum" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.500l10 5V9H2V6.500zM3.500 10.500h3V18h-3zm4.700 0h3V18h-3zm4.700 0h3V18h-3zm4.600 0h3V18h-3zM2.500 19h19v1.500h-19zM1 21.200h22v1.800H1z"/></symbol>
+    <symbol id="icon-cutlery" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 1h1.700v7h1.300V1h1.700v7H10V1h1.700v8.500c0 2-1.200 3.300-2.500 3.800l.4 8.200a1.750 1.750 0 0 1-3.500 0l.4-8.200C5.200 12.800 4 11.500 4 9.500zM18.600 1c.8 0 1.300.5 1.300 1.300v19.200a1.700 1.700 0 0 1-3.400 0v-7h-2V9c0-4.500 1.700-8 4.100-8"/></symbol>
+    <symbol id="icon-bike" viewBox="0 0 32 24"><circle cx="7" cy="16" r="5.500"/><circle cx="25" cy="16" r="5.500"/><path d="M7 16l5.500-9h9L25 16"/><path d="M12.500 7L16 16l5.500-9"/><path d="M7 16h9"/><path d="M11 4.500h3.500M12.500 7l-.8-2.500M21.500 7l-1-3.500H24"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M15.500 3c.8 0 1.400.4 1.800 1.100L18.200 6h2.300A2.500 2.500 0 0 1 23 8.500v10a2.500 2.500 0 0 1-2.500 2.500h-17A2.500 2.500 0 0 1 1 18.500v-10A2.500 2.500 0 0 1 3.500 6h2.300l.9-1.900C7.100 3.400 7.700 3 8.500 3zM12 7.700a5.500 5.500 0 1 0 0 11a5.500 5.500 0 0 0 0-11m0 2.200a3.300 3.300 0 1 1 0 6.600a3.300 3.300 0 0 1 0-6.600"/></symbol>
+    <symbol id="icon-hotel" viewBox="0 0 24 24"><path d="M5 21V4.500A1.500 1.500 0 0 1 6.500 3h7A1.500 1.500 0 0 1 15 4.500V21M15 9.500h3.500A1.500 1.500 0 0 1 20 11v10M3 21h18M8.500 7h3M8.500 11h3M8.500 15h3M10 21v-2.500"/></symbol>
+    <symbol id="icon-inn" viewBox="0 0 24 24"><path d="M3 11.500L12 4l9 7.500M5.500 9.700V20.500h13V9.700M9.500 20.500v-5a2.500 2.500 0 0 1 5 0v5M3 20.500h18"/></symbol>
+    <symbol id="icon-chalet" viewBox="0 0 24 24"><path d="M2.500 20.500L12 3.500l9.500 17zM9.500 20.500v-5.500h5v5.500M8.200 11.500h7.600"/></symbol>
+    <symbol id="icon-resort" viewBox="0 0 24 24"><path d="M12 12.500V19M3.500 12.500a8.500 8.500 0 0 1 17 0zM9 12.500c0-4 1.200-7 3-8.500 1.800 1.500 3 4.500 3 8.500M2.500 20.500c1.600 0 1.600-1.200 3.200-1.200s1.600 1.200 3.200 1.200 1.600-1.200 3.100-1.200 1.600 1.200 3.200 1.200 1.600-1.200 3.200-1.200 1.500 1.200 3.100 1.200"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><path d="M12.500 11.500L21 3M17.500 6.500l3 3M14.800 9.200l2 2M13 15.500a4.750 4.750 0 1 1-9.500 0a4.750 4.750 0 0 1 9.500 0z"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10.500l5 5l5-5"/><path d="M4 20.500h16"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5.500l10-12"/></symbol>
+  </svg>
+
+  <div class="entry" id="entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle" aria-describedby="entryText">
+    <div class="entry-sheet entry-sheet-sun" aria-hidden="true"><div class="entry-surface"></div></div>
+    <div class="entry-sheet entry-sheet-moss" aria-hidden="true"><div class="entry-surface"></div></div>
+    <div class="entry-sheet entry-sheet-leaf" aria-hidden="true"><div class="entry-surface"></div></div>
+    <div class="entry-sheet entry-sheet-forest">
+      <div class="entry-surface" aria-hidden="true"></div>
+      <div class="entry-content">
+        <img class="entry-tree" src="assets/images/brand-tree.webp" alt="" width="256" height="140">
+        <p class="entry-name" id="entryTitle">Viajar+</p>
+        <p class="entry-text" id="entryText">Ouça as cataratas e os pássaros enquanto explora o Paraná.</p>
+        <div class="entry-actions">
+          <button class="clay-button" type="button" id="entrySound"><svg class="icon" aria-hidden="true"><use href="#icon-sound"/></svg><span>Entrar com som</span></button>
+          <button class="entry-quiet" type="button" id="entryQuiet">Entrar sem som</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-surface" aria-hidden="true"></div>
+    <a class="brand" href="#main">
+      <img class="brand-tree" src="assets/images/brand-tree.webp" alt="" width="256" height="140">
+      <span class="brand-name">Viajar+</span>
+      <span class="brand-tagline">Hospedagens e Experiências</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav-list">
+        <li class="nav-highlight" role="presentation"></li>
+        <li><button class="nav-item is-active" type="button" data-action="home" data-nav="home" aria-current="page"><svg class="icon"><use href="#icon-home"/></svg><span>Início</span></button></li>
+        <li><a class="nav-item" href="/explorar" data-nav="explore"><svg class="icon"><use href="#icon-compass"/></svg><span>Explorar</span></a></li>
+        <li><a class="nav-item" href="/hospedagens" data-nav="stays"><svg class="icon"><use href="#icon-bed"/></svg><span>Hospedagens</span></a></li>
+        <li><a class="nav-item" href="/experiencias" data-nav="experiences"><svg class="icon"><use href="#icon-balloon"/></svg><span>Experiências</span></a></li>
+        <li><a class="nav-item" href="/conta/roteiros" data-nav="itineraries"><svg class="icon"><use href="#icon-map"/></svg><span>Meus Roteiros</span></a></li>
+        <li><a class="nav-item" href="/conta/reservas" data-nav="bookings"><svg class="icon"><use href="#icon-ticket"/></svg><span>Reservas</span></a></li>
+        <li><a class="nav-item" href="/conta/favoritos" data-nav="favorites"><svg class="icon"><use href="#icon-heart"/></svg><span>Favoritos</span></a></li>
+        <li><a class="nav-item" href="/conta/fidelidade" data-nav="loyalty"><svg class="icon"><use href="#icon-star"/></svg><span>Fidelidade</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-plants" aria-hidden="true">
+      <div class="sidebar-foliage-motion"><img class="sidebar-foliage" src="assets/images/foliage-left.webp" alt=""></div>
+      <div class="hydrangea-motion"><img class="hydrangea" src="assets/images/hydrangea.webp" alt=""></div>
+    </div>
+  </aside>
+  <header class="journey-nav" id="journeyNav">
+    <div class="journey-nav-sheet" aria-hidden="true"><i></i></div>
+    <a class="journey-nav-brand" href="#main" data-chapter-link="top"><img src="assets/images/brand-tree.webp" alt="" width="256" height="140"><span>Viajar+</span></a>
+    <nav class="journey-nav-chapters" aria-label="Seções da página">
+      <ul>
+        <li><a href="#explore-map" data-chapter="explore-map">Regiões</a></li>
+        <li><a href="#seasons" data-chapter="seasons">Temporadas</a></li>
+        <li><a href="#stays" data-chapter="stays">Hospedagens</a></li>
+        <li><a href="#serra" data-chapter="serra">Experiências</a></li>
+        <li><a href="#planner" data-chapter="planner">Roteiro</a></li>
+        <li><a href="#booking" data-chapter="booking">Reserva</a></li>
+        <li><a href="#loyalty" data-chapter="loyalty">Fidelidade</a></li>
+        <li><a href="#partner" data-chapter="partner">Parceiros</a></li>
+      </ul>
+      <div class="journey-trail" aria-hidden="true"><span class="journey-trail-done"></span><img class="journey-trail-pin" src="assets/images/journey/pin.webp" alt="" width="92" height="113"></div>
+    </nav>
+    <div class="nav-tools">
+      <button class="round-button round-button-flat" type="button" id="searchShortcut" aria-label="Buscar destino"><svg class="icon"><use href="#icon-search"/></svg></button>
+      <div class="popover-anchor">
+        <button class="round-button round-button-flat" type="button" id="soundToggle" aria-label="Som, ligado" aria-expanded="false" aria-controls="soundPopover"><svg class="icon"><use href="#icon-sound"/></svg></button>
+        <div class="popover popover-end sound-popover" id="soundPopover" hidden>
+          <h2 class="popover-title">Som</h2>
+          <label class="switch-row"><span>Efeitos ao clicar</span><input class="switch" type="checkbox" role="switch" id="soundEffects"></label>
+          <label class="switch-row"><span>Cataratas e pássaros</span><input class="switch" type="checkbox" role="switch" id="soundAmbience"></label>
+          <label class="volume-row"><span>Volume</span><output id="soundVolumeValue" for="soundVolume"></output><input class="volume" type="range" id="soundVolume" aria-label="Volume" min="0" max="100" step="5"></label>
+        </div>
+      </div>
+      <a class="round-button round-button-flat" id="notificationsLink" href="/conta/notificacoes" data-sound="notice" aria-label="Notificações" hidden><svg class="icon"><use href="#icon-bell"/></svg></a>
+      <a class="nav-account" id="accountLink" href="/entrar" aria-label="Entrar"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span id="accountLabel">Entrar</span></a>
+      <a class="clay-button clay-button-small nav-itinerary" href="/conta/roteiros"><span>Planejar roteiro</span></a>
+      <button class="round-button round-button-flat menu-toggle" type="button" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#icon-menu"/></svg></button>
+    </div>
+  </header>
+
+  <div class="stage" id="heroStage">
+    <div class="hero-sky" aria-hidden="true">
+      <div class="hero-sun-motion"><img class="hero-sun" src="assets/images/layer-sun.webp" alt="" width="480" height="480"></div>
+      <div class="hero-cloud hero-cloud-a"><img src="assets/images/journey/cloud.webp" alt="" width="472" height="184"></div>
+      <div class="hero-cloud hero-cloud-b"><img src="assets/images/journey/cloud.webp" alt="" width="472" height="184"></div>
+      <div class="hero-cloud hero-cloud-c"><img src="assets/images/layer-cloud2.webp" alt="" width="312" height="100"></div>
+      <img class="hero-range" src="assets/images/journey/dusk-range.webp" alt="" width="3000" height="376">
+      <div class="hero-grove">
+        <img class="hero-tree hero-tree-a" src="assets/images/layer-left.webp" alt="" width="320" height="208">
+        <img class="hero-tree hero-tree-b" src="assets/images/layer-right.webp" alt="" width="272" height="192">
+        <img class="hero-greenhouse" src="assets/images/layer-green.webp" alt="" width="544" height="296">
+      </div>
+      <div class="hero-hill hero-hill-back"></div>
+      <img class="hero-house" src="assets/images/journey/house-full.webp" alt="" width="982" height="408">
+      <div class="hero-hill hero-hill-middle"></div>
+      <div class="scene" id="scene">
+        <img class="scene-image" src="assets/images/layer-vista.webp" alt="" width="1500" height="655" fetchpriority="high">
+        <img class="scene-image scene-canopy" src="assets/images/layer-canopy.webp" alt="" width="900" height="464">
+        <canvas class="scene-canvas" id="sceneCanvas"></canvas>
+      </div>
+      <div class="hero-hill hero-hill-front"><i></i></div>
+      <svg class="hero-path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 4 C18 0 20 34 40 36 S62 22 74 52 S92 78 100 98"/></svg>
+      <div class="hero-foliage hero-foliage-right"><img src="assets/images/foliage-right.webp" alt="" width="1044" height="780"></div>
+      <div class="hero-foliage hero-foliage-left"><img src="assets/images/foliage-left.webp" alt="" width="720" height="620"></div>
+    </div>
+    <main class="main" id="main" tabindex="-1">
+      <aside class="promo-ribbon" id="promoBar" aria-label="Promoção da temporada" hidden>
+        <img class="promo-leaf" src="assets/images/journey/pin.webp" alt="" aria-hidden="true">
+        <p class="promo-copy"><strong id="promoTitle"></strong><span id="promoText"></span></p>
+        <p class="promo-coupon"><span class="visually-hidden">Cupom</span><code id="promoCode"></code><button class="promo-copy-button" type="button" id="promoCopy"><svg class="icon" aria-hidden="true"><use href="#icon-ticket"/></svg><span>Copiar</span></button></p>
+        <button class="promo-close" type="button" id="promoClose" aria-label="Fechar promoção"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </aside>
+      <h1 class="hero-title" id="heroTitle">Descubra o Paraná</h1>
+      <p class="hero-text">Hospedagens, experiências e roteiros nos 399 municípios do nosso estado.</p>
+      <section class="booking" aria-label="Buscar hospedagens e experiências">
+        <div class="tabs" role="tablist" aria-label="Tipo de busca">
+          <span class="tab-slab" role="presentation"></span>
+          <button class="tab is-selected" type="button" role="tab" id="tabStays" aria-selected="true" aria-controls="searchForm" data-tab="stays"><svg class="icon"><use href="#icon-bed"/></svg><span>Hospedagens</span></button>
+          <button class="tab" type="button" role="tab" id="tabExperiences" aria-selected="false" aria-controls="searchForm" data-tab="experiences" tabindex="-1"><svg class="icon"><use href="#icon-balloon"/></svg><span>Experiências</span></button>
+        </div>
+        <form class="search-bar" id="searchForm" role="tabpanel" aria-labelledby="tabStays" novalidate autocomplete="off">
+          <div class="field field-destination popover-anchor">
+            <svg class="icon"><use href="#icon-pin"/></svg>
+            <label class="visually-hidden" for="destinationInput">Cidade ou destino no Paraná</label>
+            <input class="field-input" id="destinationInput" type="text" placeholder="Cidade ou destino no Paraná" role="combobox" aria-expanded="false" aria-controls="destinationOptions" aria-autocomplete="list">
+            <ul class="popover options" id="destinationOptions" role="listbox" aria-label="Destinos" hidden></ul>
+          </div>
+          <div class="field field-dates popover-anchor">
+            <button class="field-button" type="button" id="datesToggle" aria-expanded="false" aria-controls="datesPopover"><svg class="icon"><use href="#icon-calendar"/></svg><span id="datesLabel">Entrada – Saída</span></button>
+            <div class="popover" id="datesPopover" hidden>
+              <div class="date-grid">
+                <label class="stacked-label"><span id="checkInLabel">Entrada</span><input type="date" id="checkInInput"></label>
+                <label class="stacked-label" id="checkOutField"><span>Saída</span><input type="date" id="checkOutInput"></label>
+              </div>
+              <p class="form-error" id="datesError" role="alert" hidden></p>
+              <button class="clay-button clay-button-small" type="button" id="datesApply">Aplicar datas</button>
+            </div>
+          </div>
+          <div class="field field-guests popover-anchor">
+            <button class="field-button" type="button" id="guestsToggle" aria-expanded="false" aria-controls="guestsPopover"><svg class="icon"><use href="#icon-user"/></svg><span id="guestsLabel">Hóspedes</span></button>
+            <div class="popover popover-end" id="guestsPopover" hidden>
+              <div class="stepper" data-guest="adults"><span>Adultos</span><button type="button" class="step-button" data-step="-1" aria-label="Remover adulto"><svg class="icon"><use href="#icon-minus"/></svg></button><output id="adultsCount">0</output><button type="button" class="step-button" data-step="1" aria-label="Adicionar adulto"><svg class="icon"><use href="#icon-plus"/></svg></button></div>
+              <div class="stepper" data-guest="children"><span>Crianças</span><button type="button" class="step-button" data-step="-1" aria-label="Remover criança"><svg class="icon"><use href="#icon-minus"/></svg></button><output id="childrenCount">0</output><button type="button" class="step-button" data-step="1" aria-label="Adicionar criança"><svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </div>
+          <button class="clay-button search-submit" type="submit"><span>Explorar</span><svg class="icon"><use href="#icon-arrow"/></svg></button>
+        </form>
+      </section>
+      <a class="hero-cue" href="#featured"><span>Siga a trilha</span><i class="hero-trail" aria-hidden="true"><img src="assets/images/journey/pin.webp" alt="" width="92" height="113"></i></a>
+    </main>
+  </div>
+
+  <div class="journey" id="journey">
+    <div class="journey-bird" id="journeyBird" aria-hidden="true">
+      <svg viewBox="-40 -230 700 880">
+        <image class="bird-body" href="assets/images/journey/bird-body.webp" x="0" y="-170" width="620" height="636"/>
+        <image class="bird-seed" href="assets/images/journey/bird-seed.webp" x="0" y="-170" width="620" height="636"/>
+        <image class="bird-wing bird-wing-up" href="assets/images/journey/bird-wing-up.webp" x="0" y="-170" width="620" height="636"/>
+        <image class="bird-wing bird-wing-down" href="assets/images/journey/bird-wing-down.webp" x="0" y="-170" width="620" height="636"/>
+      </svg>
+    </div>
+
+    <section class="journey-section section-paper featured has-waves" id="featured" aria-labelledby="destinationsTitle" data-scape="featured">
+      <div class="wave wave-sun" aria-hidden="true"></div>
+      <div class="wave wave-moss" aria-hidden="true"></div>
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="destinations" id="destinations">
+        <div class="section-header">
+          <svg class="icon section-pin"><use href="#icon-pin"/></svg>
+          <h2 class="section-title" id="destinationsTitle" tabindex="-1">Destinos em destaque</h2>
+          <button class="link-button" type="button" id="viewAllButton" aria-pressed="false"><span>Ver todos</span><svg class="icon"><use href="#icon-arrow"/></svg></button>
+        </div>
+        <div class="categories" id="categories" aria-label="Tipos de hospedagem">
+          <ul class="category-list" id="categoryList" data-slot="quiet" aria-busy="true"><li class="paper-skeleton skeleton-chip"></li><li class="paper-skeleton skeleton-chip"></li><li class="paper-skeleton skeleton-chip"></li><li class="paper-skeleton skeleton-chip"></li></ul>
+        </div>
+        <p class="result-status" id="resultStatus" role="status" hidden></p>
+        <div class="carousel" id="carousel">
+          <ul class="card-track" id="cardTrack" tabindex="-1" data-slot="main" aria-busy="true"><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li></ul>
+        </div>
+        <div class="dots" id="carouselDots" role="group" aria-label="Páginas de destinos"></div>
+      </div>
+      <aside class="luggage-tag" aria-labelledby="tagTitle">
+        <div class="tag-leaf-motion" aria-hidden="true"><img class="tag-leaf" src="assets/images/tag-leaf.webp" alt=""></div>
+        <div class="tag-drop"><div class="tag-swing">
+          <img class="tag-image" src="assets/images/tag.webp" alt="" aria-hidden="true">
+          <div class="tag-content">
+            <img class="tag-map" src="assets/images/tag-map.webp" alt="" aria-hidden="true">
+            <h2 class="tag-title" id="tagTitle">Meu Roteiro</h2>
+            <p class="tag-text">Planeje, organize e viva experiências únicas pelo Paraná.</p>
+            <a class="clay-button tag-button" href="/conta/roteiros" id="createItineraryButton"><span>Criar Roteiro</span><svg class="icon"><use href="#icon-plus"/></svg></a>
+          </div>
+        </div></div>
+        <img class="tag-peg" src="assets/images/journey/pin.webp" alt="" width="92" height="113">
+        <div class="tag-plants" aria-hidden="true">
+          <div class="tag-foliage-motion"><img class="tag-foliage" src="assets/images/foliage-right.webp" alt=""></div>
+          <div class="seed-back-motion"><img class="seed-back" src="assets/images/seed-back.webp" alt=""></div>
+          <div class="seed-front-motion"><img class="seed-front" src="assets/images/seed-front.webp" alt=""></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="journey-section section-paper benefits has-waves" id="benefits" aria-labelledby="benefitsTitle" data-scape="benefits">
+      <div class="wave wave-sun" data-layer="-.36" aria-hidden="true"></div>
+      <div class="wave wave-moss" data-layer="-.2" aria-hidden="true"></div>
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="hold" id="benefitsHold">
+      <h2 class="journey-title" id="benefitsTitle" data-words>Uma viagem inteira em um só lugar</h2>
+      <ul class="benefit-list" id="benefitList">
+        <li class="benefit"><a href="#explore-map"><span class="benefit-art"><img src="assets/images/journey/benefit-map.webp" alt="" width="358" height="151"></span><strong>399 municípios</strong><span>Das ilhas do Litoral às praias de rio do Noroeste.</span></a></li>
+        <li class="benefit"><a href="#stays"><span class="benefit-art"><img src="assets/images/journey/benefit-house.webp" alt="" width="376" height="184"></span><strong data-stat="stays">Cinco jeitos de dormir</strong><span>Hotel, pousada, chalé, resort ou casa de temporada.</span></a></li>
+        <li class="benefit"><a href="#serra"><span class="benefit-art"><img src="assets/images/journey/benefit-view.webp" alt="" width="231" height="132"></span><strong data-stat="experiences">Experiências locais</strong><span>Rapel, barco, trem, trilha e carneiro no buraco.</span></a></li>
+        <li class="benefit"><a href="#planner"><span class="benefit-art"><img src="assets/images/journey/benefit-trail.webp" alt="" width="386" height="181"></span><strong>Roteiro em um plano só</strong><span>Destino, período, hospedagem e passeio no mesmo papel.</span></a></li>
+        <li class="benefit"><a href="#loyalty"><span class="benefit-art"><img src="assets/images/journey/benefit-trees.webp" alt="" width="386" height="168"></span><strong>Pinhões de fidelidade</strong><span>Cada viagem concluída ajuda a pagar a próxima.</span></a></li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="journey-section section-paper map-section pin" id="explore-map" aria-labelledby="mapTitle" data-scape="map">
+      <div class="pin-stage map-stage" id="mapStage">
+        <div class="map-view">
+          <div class="map-board" id="mapBoard">
+            <img class="map-art" src="assets/images/journey/state-map.webp" alt="Mapa do Paraná em papel recortado, com onze regiões coloridas e as divisas dos 399 municípios" width="2400" height="1735">
+            <svg class="map-hits" id="mapHits" viewBox="0 0 1600 1157" aria-hidden="true"></svg>
+            <div class="map-pieces" id="mapPieces" aria-hidden="true"></div>
+            <svg class="map-route" viewBox="0 0 1600 1157" aria-hidden="true"><defs><mask id="mapRouteMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1157"><path id="mapRouteReveal"/></mask></defs><path class="map-route-shadow" mask="url(#mapRouteMask)"/><path class="map-route-dots" mask="url(#mapRouteMask)"/></svg>
+            <div class="map-landmarks" id="mapLandmarks" aria-hidden="true"></div>
+            <div class="map-flags" id="mapFlags"></div>
+          </div>
+        </div>
+        <img class="map-cloud map-cloud-a" src="assets/images/journey/cloud.webp" alt="" width="472" height="184">
+        <img class="map-cloud map-cloud-b" src="assets/images/layer-cloud2.webp" alt="" width="312" height="100">
+        <img class="map-cloud map-cloud-c" src="assets/images/layer-cloud3.webp" alt="" width="232" height="100">
+        <div class="map-sheet" aria-hidden="true"><i></i></div>
+        <div class="map-copy">
+          <h2 class="journey-title" id="mapTitle">O Paraná inteiro, região por região</h2>
+          <p class="journey-lead" id="mapLead">São 399 municípios, região por região. Role para passar por todas ou escolha uma.</p>
+          <ol class="map-stops" id="mapStops" data-slot="list" aria-busy="true"><li class="paper-skeleton skeleton-row"></li><li class="paper-skeleton skeleton-row"></li><li class="paper-skeleton skeleton-row"></li><li class="paper-skeleton skeleton-row"></li></ol>
+        </div>
+        <div class="map-card" id="mapCard">
+          <div class="map-card-media"><img class="map-card-image" id="mapCardBefore" src="assets/images/card-foz.webp" alt="" width="642" height="302"><img class="map-card-image" id="mapCardImage" src="assets/images/card-foz.webp" alt="" width="642" height="302"></div>
+          <div class="map-card-text" id="mapCardBody">
+            <h3 id="mapCardTitle"></h3>
+            <p id="mapCardText"></p>
+            <p class="map-card-counts" id="mapCardCounts"></p>
+            <ul class="map-card-places" id="mapCardPlaces" aria-label="Destinos da região"></ul>
+            <div class="map-card-actions">
+              <button class="clay-button clay-button-small" type="button" id="mapCardOpen"><span>Ver os municípios</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="visually-hidden" id="mapStatus" role="status"></p>
+      </div>
+    </section>
+
+    <section class="journey-section seasons-section pin" id="seasons" aria-labelledby="seasonsTitle" data-scape="seasons">
+      <div class="wave wave-summer" aria-hidden="true"></div>
+      <div class="pin-stage seasons-stage" id="seasonsStage">
+        <div class="seasons-scenery" id="seasonsScenery" aria-hidden="true">
+          <img class="seasons-sun" id="seasonsSun" src="assets/images/layer-sun.webp" alt="" width="480" height="480">
+          <img class="seasons-cloud seasons-cloud-a" src="assets/images/journey/cloud.webp" alt="" width="472" height="184">
+          <img class="seasons-cloud seasons-cloud-b" src="assets/images/layer-cloud2.webp" alt="" width="312" height="100">
+        </div>
+        <canvas class="seasons-canvas" id="seasonsCanvas" aria-hidden="true"></canvas>
+        <div class="seasons-copy">
+          <h2 class="seasons-title" id="seasonsTitle">Temporadas no Paraná</h2>
+          <div class="seasons-panels" id="seasonsPanels" data-slot="block" aria-busy="true"><div class="paper-skeleton skeleton-panel"><i></i><b></b><b></b></div></div>
+          <div class="seasons-tabs" id="seasonsTabs" role="group" aria-label="Escolher temporada"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section section-forest stays-section pin" id="stays" aria-labelledby="staysTitle" data-scape="stays">
+      <div class="wave wave-leaf" aria-hidden="true"></div>
+      <div class="wave wave-forest" aria-hidden="true"></div>
+      <div class="pin-stage stays-stage" id="staysStage">
+        <div class="stays-copy">
+          <h2 class="journey-title" id="staysTitle" data-words>Um lugar para cada jeito de dormir</h2>
+          <p class="journey-lead">Puxe uma etiqueta e veja as hospedagens mais bem avaliadas de cada tipo, com diária e avaliação de quem já foi.</p>
+        </div>
+        <div class="stays-rack" id="staysRack" role="group" aria-label="Tipo de hospedagem" data-slot="block" aria-busy="true"></div>
+        <div class="stay-place">
+          <article class="stay-sheet is-pending" id="staySheet" aria-live="polite">
+            <div class="stay-media"><img id="stayImageBefore" src="assets/images/journey/card-londrina.webp" alt="" width="704" height="332"><img id="stayImage" src="assets/images/journey/card-londrina.webp" alt="" width="704" height="332"></div>
+            <div class="stay-body">
+              <p class="stay-kind"><span id="stayType"></span><span class="stay-favorite" id="stayFavorite"></span></p>
+              <h3 id="stayName"></h3>
+              <p class="stay-where"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span id="stayPlace"></span></p>
+              <p class="stay-amenities" id="stayAmenities"></p>
+              <ul class="stay-rooms" id="stayRooms" aria-label="Acomodações e diárias"></ul>
+              <p class="stay-policy" id="stayPolicy"></p>
+              <div class="stay-actions">
+                <a class="clay-button clay-button-small" href="/hospedagens" id="stayBook"><span>Ver datas e reservar</span></a>
+                <a class="paper-button" href="/destinos" id="staySee"><span>Ver destino</span></a>
+                <button class="paper-button" type="button" id="stayOther"><span>Outro anúncio</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="stays-hill stays-hill-back" aria-hidden="true"></div>
+        <div class="stays-home" aria-hidden="true"><i class="stays-glow"></i><img src="assets/images/journey/chalet.webp" alt="" width="786" height="309"><img id="staysLight" src="assets/images/journey/chalet-light.webp" alt="" width="786" height="314"></div>
+        <div class="stays-hill stays-hill-front" aria-hidden="true"></div>
+        <img class="stays-leaves" src="assets/images/journey/leaves.webp" alt="" width="476" height="291">
+      </div>
+    </section>
+
+    <section class="journey-section serra-section pin" id="serra" aria-labelledby="serraTitle" data-scape="serra">
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="pin-stage serra-stage" id="serraStage">
+        <div class="serra-dusk" id="serraDusk" aria-hidden="true"></div>
+        <canvas class="serra-canvas" id="serraCanvas" role="img" aria-label="Trem laranja atravessando um viaduto de pedra na Serra do Mar"></canvas>
+        <div class="serra-track" id="serraTrack">
+          <div class="serra-intro">
+            <h2 class="journey-title" id="serraTitle" data-words>Experiências de uma ponta à outra</h2>
+            <p class="journey-lead" id="serraLead">O trem passa pelos passeios mais procurados, da Serra do Mar ao rio Iguaçu.</p>
+          </div>
+          <ul class="serra-cards" id="serraCards" data-slot="list" aria-busy="true"><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li></ul>
+          <p class="serra-outro">Próxima estação: o seu roteiro.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section section-forest planner-section pin" id="planner" aria-labelledby="plannerTitle" data-scape="planner">
+      <div class="wave wave-leaf" aria-hidden="true"></div>
+      <div class="wave wave-forest" aria-hidden="true"></div>
+      <div class="pin-stage planner-stage" id="plannerStage">
+        <div class="planner-ridge planner-ridge-a" aria-hidden="true"></div>
+        <div class="planner-ridge planner-ridge-b" aria-hidden="true"></div>
+        <div class="planner-copy">
+          <h2 class="journey-title" id="plannerTitle" data-words>Planeje sua viagem do seu jeito</h2>
+          <p class="journey-lead">Junte destino, dias, hospedagem e passeio em um roteiro na sua conta. Planejar não reserva vaga: o caderno só organiza.</p>
+          <ul class="planner-list" id="plannerList"></ul>
+          <div class="planner-actions">
+            <a class="clay-button" href="/conta/roteiros"><span>Criar meu roteiro</span></a>
+            <a class="line-button" href="/roteiros"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-map"/></svg><span>Ver roteiros de viajantes</span></a>
+          </div>
+        </div>
+        <div class="planner-desk" aria-hidden="true">
+          <div class="planner-book" id="plannerBook">
+            <img class="book-half" src="assets/images/journey/book-right.webp" alt="" width="1300" height="602">
+            <img class="book-half" src="assets/images/journey/book-left.webp" alt="" width="1300" height="602">
+            <svg class="book-route" viewBox="0 0 1300 629" preserveAspectRatio="none"><path id="plannerRoute" d="M610 250C560 300 600 330 660 300C760 250 800 330 830 400C850 450 900 440 930 400C960 360 1010 330 1050 260"/></svg>
+            <img class="book-pin" style="left:46.9%;top:39.7%" src="assets/images/journey/pin.webp" alt="" width="92" height="113">
+            <img class="book-pin" style="left:63.8%;top:63.6%" src="assets/images/journey/pin.webp" alt="" width="92" height="113">
+            <img class="book-pin" style="left:80.8%;top:41.3%" src="assets/images/journey/pin.webp" alt="" width="92" height="113">
+          </div>
+          <figure class="polaroid polaroid-a"><img src="assets/images/journey/photo-river.webp" alt="" width="640" height="480"></figure>
+          <figure class="polaroid polaroid-b"><img src="assets/images/journey/photo-sunset.webp" alt="" width="640" height="544"></figure>
+          <figure class="polaroid polaroid-c"><img src="assets/images/journey/photo-falls.webp" alt="" width="640" height="480"></figure>
+          <div class="compass" id="plannerCompass"><img src="assets/images/journey/compass.webp" alt="" width="420" height="498"><img class="compass-card" id="plannerNeedle" src="assets/images/journey/compass-card.webp" alt="" width="300" height="300"></div>
+          <img class="planner-flowers" src="assets/images/journey/flowers-clay.webp" alt="" width="703" height="338">
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section reserve-section pin" id="booking" aria-labelledby="bookingTitle" data-scape="booking">
+      <div class="wave wave-moss" aria-hidden="true"></div>
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="pin-stage reserve-stage" id="bookingStage">
+        <div class="reserve-copy">
+          <h2 class="journey-title" id="bookingTitle" data-words>Do plano à reserva</h2>
+          <p class="journey-lead">Toda reserva passa por quatro estados. Escolha um anúncio, confira o total e acompanhe cada etapa na sua conta.</p>
+          <div class="reserve-trail" id="reserveTrail"><ol class="reserve-steps" id="reserveSteps"></ol></div>
+        </div>
+        <div class="ticket is-pending" id="ticket">
+          <div class="ticket-main">
+            <p class="ticket-head"><strong>Viajar+</strong><span>Comece por aqui</span></p>
+            <div class="ticket-row ticket-row-live" id="ticketStayRow">
+              <div><h3 id="ticketStayName"></h3><p id="ticketStayPlace"></p></div>
+              <p class="ticket-sum"><span>Diária</span><span id="ticketStayPrice"></span></p>
+              <a class="paper-button ticket-link" href="/hospedagens" id="ticketStayLink"><span>Reservar hospedagem</span></a>
+            </div>
+            <div class="ticket-row ticket-row-live" id="ticketOutingRow">
+              <div><h3 id="ticketOutingName"></h3><p id="ticketOutingPlace"></p></div>
+              <p class="ticket-sum"><span>Por participante</span><span id="ticketOutingPrice"></span></p>
+              <a class="paper-button ticket-link" href="/experiencias" id="ticketOutingLink"><span>Escolher sessão</span></a>
+            </div>
+            <p class="ticket-total"><span>O total aparece antes do pagamento, com cupom e política de cancelamento.</span><span class="ticket-stamp" id="ticketStamp" hidden></span></p>
+            <p class="ticket-outcome">Pagamento simulado: aprova ou recusa, sem dados de cartão.</p>
+          </div>
+          <div class="ticket-stub" id="ticketStub">
+            <p class="ticket-stub-title">Comprovante</p>
+            <p class="ticket-stub-points">Fica em Minhas reservas, pronto para imprimir.</p>
+            <p class="ticket-stub-note">Não vale como nota fiscal.</p>
+            <a class="paper-button" href="/conta/reservas"><span>Minhas reservas</span></a>
+          </div>
+        </div>
+        <div class="reserve-phone-space" aria-hidden="true">
+          <img class="reserve-phone" id="reservePhone" src="assets/images/journey/phone.webp" alt="" width="716" height="996">
+          <div class="phone-slips" id="phoneSlips"><div class="phone-slip phone-slip-outcome" id="outcomeSlip" hidden><strong id="outcomeSlipTitle"></strong><span id="outcomeSlipText"></span></div></div>
+        </div>
+        <div class="reserve-hill reserve-hill-back" aria-hidden="true"></div>
+        <div class="reserve-hill reserve-hill-front" aria-hidden="true"></div>
+        <img class="reserve-flowers" src="assets/images/journey/flowers-clay.webp" alt="" width="703" height="338">
+        <p class="reserve-note">Os avisos ficam na central de notificações do site.</p>
+      </div>
+    </section>
+
+    <section class="journey-section section-paper postcard-section has-waves" id="postcard" aria-labelledby="postcardTitle" data-scape="postcard">
+      <div class="wave wave-leaf" data-layer="-.5" aria-hidden="true"></div>
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="postcard-layout hold" id="postcardHold">
+        <div class="postcard-copy">
+          <h2 class="journey-title" id="postcardTitle" data-words>Quem foi, conta</h2>
+          <p class="journey-lead">Depoimentos de avaliações reais. Só avalia quem concluiu a reserva, e o carimbo é a prova.</p>
+          <div class="postcard-form" id="postcardForm">
+            <fieldset class="postcard-images"><legend>Escolha um depoimento</legend><div class="postcard-choices" id="postcardChoices" data-slot="block" aria-busy="true"><span class="paper-skeleton skeleton-thumb"></span><span class="paper-skeleton skeleton-thumb"></span><span class="paper-skeleton skeleton-thumb"></span></div></fieldset>
+            <blockquote class="postcard-quote" id="postcardQuote" aria-live="polite"></blockquote>
+            <p class="postcard-empty" id="postcardEmpty" hidden>Ainda não há depoimentos publicados. Os primeiros chegam com as próximas viagens concluídas.</p>
+            <div class="postcard-actions">
+              <a class="clay-button" href="/hospedagens" id="postcardListing"><span>Ver a hospedagem</span></a>
+              <button class="paper-button" type="button" id="postcardFlip"><span>Virar cartão</span></button>
+              <a class="paper-button" href="/conta/avaliacoes"><span>Avaliar minha viagem</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="postcard-table">
+          <div class="postcard" id="postcardCard">
+            <div class="postcard-face postcard-front"><img id="postcardImage" src="assets/images/card-foz.webp" alt="" width="642" height="302"><div class="postcard-band" aria-hidden="true"></div><p class="postcard-greeting" id="postcardGreeting"></p></div>
+            <div class="postcard-face postcard-back">
+              <div class="postcard-note"><p class="postcard-stars" id="postcardStars"></p><p class="postcard-text" id="postcardText"></p></div>
+              <div class="postcard-side"><img class="postcard-mark" src="assets/images/journey/stamp.webp" alt="" width="460" height="479"><img class="postcard-seal is-pressed" id="postcardSeal" src="assets/images/journey/postmark.webp" alt="" width="600" height="316"><p class="postcard-line"><span>Em</span><strong id="postcardToText"></strong></p><p class="postcard-line"><span>De</span><strong id="postcardFromText"></strong></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section loyalty-section pin" id="loyalty" aria-labelledby="loyaltyTitle" data-scape="loyalty">
+      <div class="wave wave-sun" aria-hidden="true"></div>
+      <div class="wave wave-summer" aria-hidden="true"></div>
+      <div class="pin-stage loyalty-stage" id="loyaltyStage">
+        <img class="loyalty-sun" src="assets/images/layer-sun.webp" alt="" width="480" height="480">
+        <img class="loyalty-cloud loyalty-cloud-a" src="assets/images/journey/cloud.webp" alt="" width="472" height="184">
+        <img class="loyalty-cloud loyalty-cloud-b" src="assets/images/layer-cloud2.webp" alt="" width="312" height="100">
+        <img class="loyalty-range" src="assets/images/journey/dusk-range.webp" alt="" width="3000" height="376">
+        <div class="loyalty-hill loyalty-hill-back" aria-hidden="true"></div>
+        <div class="loyalty-plots" id="loyaltyPlots"></div>
+        <div class="loyalty-hill loyalty-hill-front" aria-hidden="true"></div>
+        <div class="loyalty-copy">
+          <h2 class="journey-title" id="loyaltyTitle" data-words>Pinhões que viram viagem</h2>
+          <p class="journey-lead">Cada reserva concluída rende pinhões. A gralha planta, e o nível cresce: Semente, Pinhão e Araucária.</p>
+          <div class="loyalty-count">
+            <p class="loyalty-total"><strong id="loyaltyPoints">0</strong><span>pinhões</span></p>
+            <label class="loyalty-slider"><span id="loyaltyTrips"></span><input class="volume" type="range" id="loyaltyRange" min="0" max="8" step="1" value="0" aria-label="Valor em reservas concluídas"></label>
+            <p class="loyalty-next" id="loyaltyNext"></p>
+            <p class="loyalty-rule">1 pinhão a cada R$ 10 pagos, creditado depois da viagem concluída. Na sua conta, os pinhões viram cupons de desconto.</p>
+            <p class="loyalty-mine" id="loyaltyMine" hidden></p>
+            <a class="clay-button clay-button-small loyalty-cta" href="/conta/fidelidade"><span>Ver meus pinhões</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section section-forest suggestions-section has-waves" id="suggestions" aria-labelledby="suggestionsTitle" data-scape="suggestions">
+      <div class="wave wave-leaf" data-layer="-.4" aria-hidden="true"></div>
+      <div class="wave wave-forest" aria-hidden="true"></div>
+      <div class="hold" id="suggestionsHold">
+        <div class="suggestions-head">
+          <h2 class="journey-title" id="suggestionsTitle" data-words>O que combina com você</h2>
+          <p class="journey-lead">Marque o que você gosta. Mostramos as hospedagens e experiências publicadas que combinam, das mais bem avaliadas para as outras.</p>
+        </div>
+        <div class="taste-row"><div class="taste-list" id="tasteList" role="group" aria-label="O que você gosta" data-slot="quiet" aria-busy="true"><span class="paper-skeleton skeleton-chip"></span><span class="paper-skeleton skeleton-chip"></span><span class="paper-skeleton skeleton-chip"></span></div><button class="line-button taste-clear" type="button" id="tasteClear" hidden><span>Limpar</span></button></div>
+        <ul class="suggestions-list" id="suggestionsList" data-slot="list" aria-busy="true"><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li></ul>
+        <p class="suggestions-empty" id="suggestionsEmpty" hidden>Nada publicado combina com essas escolhas ainda. Tente outra combinação ou limpe os filtros.</p>
+        <p class="visually-hidden" id="suggestionsStatus" role="status"></p>
+      </div>
+      <img class="suggestions-leaves" data-layer=".35" src="assets/images/journey/leaves.webp" alt="" width="476" height="291">
+    </section>
+
+    <section class="journey-section section-paper partner-section has-waves" id="partner" aria-labelledby="partnerTitle" data-scape="partner">
+      <div class="wave wave-sun" data-layer="-.7" aria-hidden="true"></div>
+      <div class="wave wave-moss" data-layer="-.5" aria-hidden="true"></div>
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="partner-row" id="pocketHouseRow">
+        <div class="partner-copy">
+          <h2 class="journey-title" id="partnerTitle" data-words>Abra sua porta no Viajar+</h2>
+          <p class="journey-lead">Da pousada de três quartos ao guia que conhece a trilha, em qualquer um dos 399 municípios.</p>
+          <div class="partner-actions">
+            <a class="clay-button" href="/seja-parceiro"><span>Anunciar hospedagem</span></a>
+            <a class="paper-button" href="/seja-parceiro"><span>Anunciar experiência</span></a>
+          </div>
+          <p class="partner-draft" id="partnerDraftNote" hidden></p>
+        </div>
+        <div class="house-space" aria-hidden="true">
+          <img class="house-sun" id="houseSun" src="assets/images/layer-sun.webp" alt="" width="480" height="480">
+          <img class="house-cloud" id="houseCloud" src="assets/images/journey/cloud.webp" alt="" width="472" height="184">
+          <img class="house-chalet" id="pocketChalet" src="assets/images/journey/chalet.webp" alt="" width="786" height="309">
+          <img class="house" id="pocketHouse" src="assets/images/journey/house-full.webp" alt="" width="982" height="408">
+        </div>
+      </div>
+      <ol class="partner-path" id="partnerPath"></ol>
+    </section>
+
+    <section class="journey-section section-forest stories-section has-waves" id="stories" aria-labelledby="storiesTitle" data-scape="stories">
+      <div class="wave wave-leaf" data-layer="-.4" aria-hidden="true"></div>
+      <div class="wave wave-forest" aria-hidden="true"></div>
+      <div class="stories-head">
+        <h2 class="journey-title" id="storiesTitle" data-words>Histórias para ler antes de ir</h2>
+        <p class="journey-lead">Dicas, receitas e lendas do Paraná, escritas pela equipe do Viajar+.</p>
+        <a class="line-button stories-all" href="/blog"><span>Ver todos os textos</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </div>
+      <ul class="story-list" id="storyList" data-slot="list" aria-busy="true"><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li><li class="paper-skeleton skeleton-card"><i></i><b></b></li></ul>
+      <p class="stories-empty" id="storiesEmpty" hidden>Os primeiros textos estão sendo escritos. Volte em breve.</p>
+      <img class="stories-leaves" data-layer=".3" src="assets/images/journey/leaves.webp" alt="" width="476" height="291">
+    </section>
+
+    <section class="journey-section letter-section has-waves" id="questions" aria-labelledby="questionsTitle" data-scape="letter">
+      <div class="wave wave-sun" data-layer="-.6" aria-hidden="true"></div>
+      <div class="wave wave-clay" aria-hidden="true"></div>
+      <div class="letter-copy">
+        <h2 class="journey-title" id="questionsTitle" data-words>Antes de fazer a mala</h2>
+        <ul class="question-list" id="questionList"></ul>
+      </div>
+      <div class="packing" id="packing" aria-hidden="true">
+        <svg class="packing-trail" viewBox="0 0 660 500"><defs><mask id="packingMask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="700" height="560"><path id="packingReveal" d="M6 330C60 250 30 170 96 118S250 60 330 96S520 40 590 110S640 250 560 300S380 250 300 330S190 420 250 470"/></mask></defs><path mask="url(#packingMask)" d="M6 330C60 250 30 170 96 118S250 60 330 96S520 40 590 110S640 250 560 300S380 250 300 330S190 420 250 470"/></svg>
+        <div class="pack pack-phone"><img src="assets/images/journey/phone.webp" alt="" width="716" height="996" loading="lazy"></div>
+        <div class="pack pack-map"><img src="assets/images/journey/map.webp" alt="" width="1600" height="879" loading="lazy"><img class="pack-pin" src="assets/images/journey/pin.webp" alt="" width="92" height="113" loading="lazy"></div>
+        <div class="pack pack-tag"><img src="assets/images/tag.webp" alt="" width="840" height="1046" loading="lazy"><img class="pack-tag-map" src="assets/images/tag-map.webp" alt="" width="252" height="170" loading="lazy"></div>
+        <div class="pack pack-photo"><img src="assets/images/journey/photo-sunset.webp" alt="" width="640" height="544" loading="lazy"></div>
+        <div class="pack pack-stamp"><img src="assets/images/journey/stamp.webp" alt="" width="460" height="479" loading="lazy"></div>
+        <div class="pack pack-compass"><img src="assets/images/journey/compass.webp" alt="" width="420" height="498" loading="lazy"></div>
+        <div class="pack pack-binoculars"><img src="assets/images/journey/benefit-view.webp" alt="" width="231" height="132" loading="lazy"></div>
+      </div>
+      <div class="capybara-space" id="capybaraSpace" aria-hidden="true">
+        <img class="capybara" id="capybara" src="assets/images/journey/capybara.webp" alt="" width="513" height="278">
+        <img class="capybara-leaves capybara-leaves-a" src="assets/images/journey/leaves.webp" alt="" width="476" height="291">
+        <img class="capybara-leaves capybara-leaves-b" src="assets/images/journey/leaves.webp" alt="" width="476" height="291">
+      </div>
+    </section>
+
+    <section class="journey-section section-paper newsletter-section has-waves" id="newsletter" aria-labelledby="newsletterTitle" data-scape="newsletter">
+      <div class="wave wave-sun" data-layer="-.5" aria-hidden="true"></div>
+      <div class="wave wave-paper" aria-hidden="true"></div>
+      <div class="letter-card">
+        <img class="letter-stamp" src="assets/images/journey/stamp.webp" alt="" width="460" height="479">
+        <img class="letter-seal" id="letterSeal" src="assets/images/journey/postmark.webp" alt="" width="600" height="316">
+        <div class="letter-body">
+          <h2 class="journey-title" id="newsletterTitle" data-words>Uma carta por temporada</h2>
+          <p class="journey-lead">Promoções, festas e o melhor de cada estação no Paraná, direto no seu e-mail. Sem spam, e você sai quando quiser.</p>
+          <form class="letter-form" id="newsletterForm" novalidate>
+            <label class="stacked-label"><span>Seu e-mail</span><input type="email" id="newsletterEmail" name="email" autocomplete="email" inputmode="email" maxlength="160" placeholder="nome@provedor.com" aria-describedby="newsletterError" required></label>
+            <button class="clay-button" type="submit"><span>Quero receber</span></button>
+            <p class="form-error" id="newsletterError" role="alert" hidden></p>
+          </form>
+          <div class="letter-success" id="newsletterSuccess" tabindex="-1" role="status" hidden>
+            <p class="letter-success-title">Falta só confirmar.</p>
+            <p>Enviamos um e-mail para <strong id="newsletterSentTo"></strong>. Abra a mensagem e toque em confirmar para começar a receber as cartas.</p>
+            <button class="line-button" type="button" id="newsletterAgain"><span>Usar outro e-mail</span></button>
+          </div>
+        </div>
+      </div>
+      <img class="letter-flowers" src="assets/images/journey/flowers-clay.webp" alt="" width="703" height="338">
+    </section>
+
+    <footer class="journey-section farewell has-waves" id="footer" data-scape="night" aria-labelledby="farewellTitle">
+      <div class="wave wave-sun" data-layer="-.6" aria-hidden="true"></div>
+      <div class="wave wave-amber" data-layer="-.35" aria-hidden="true"></div>
+      <div class="wave wave-sky" aria-hidden="true"></div>
+      <div class="farewell-scene" id="farewellScene">
+        <div class="farewell-dusk" id="farewellDusk" aria-hidden="true"></div>
+        <img class="farewell-sun" id="farewellSun" src="assets/images/layer-sun.webp" alt="" width="480" height="480">
+        <img class="farewell-cloud farewell-cloud-a" src="assets/images/journey/cloud.webp" alt="" width="472" height="184">
+        <img class="farewell-cloud farewell-cloud-b" src="assets/images/layer-cloud2.webp" alt="" width="312" height="100">
+        <h2 class="farewell-title" id="farewellTitle">Boa viagem</h2>
+        <img class="farewell-range" id="farewellRange" src="assets/images/journey/dusk-range.webp" alt="" width="3000" height="376">
+        <img class="farewell-tree" id="farewellTree" src="assets/images/layer-big.webp" alt="" width="944" height="560">
+        <div class="farewell-hill farewell-hill-back" id="farewellHillBack" aria-hidden="true"></div>
+        <div class="farewell-home" id="farewellHome" aria-hidden="true">
+          <div class="farewell-smoke"><img src="assets/images/layer-cloud3.webp" alt="" width="232" height="100"><img src="assets/images/layer-cloud3.webp" alt="" width="232" height="100"><img src="assets/images/layer-cloud3.webp" alt="" width="232" height="100"></div>
+          <img class="farewell-chalet" src="assets/images/journey/chalet.webp" alt="" width="786" height="314">
+        </div>
+        <div class="farewell-hill farewell-hill-front" id="farewellHillFront" aria-hidden="true"></div>
+        <div class="farewell-shade" id="farewellShade" aria-hidden="true"></div>
+        <div class="farewell-home farewell-lights" id="farewellLights" aria-hidden="true">
+          <i class="farewell-glow"></i>
+          <img class="farewell-chalet" src="assets/images/journey/chalet-light.webp" alt="" width="786" height="314">
+        </div>
+        <img class="farewell-foliage" src="assets/images/foliage-left.webp" alt="" width="720" height="620">
+        <img class="farewell-hydrangea" src="assets/images/hydrangea.webp" alt="" width="528" height="310">
+        <img class="farewell-gralha" id="farewellGralha" src="assets/images/journey/gralha.webp" alt="" width="385" height="372">
+      </div>
+      <div class="farewell-ground">
+        <div class="wave wave-forest" aria-hidden="true"></div>
+        <div class="farewell-brand">
+          <img src="assets/images/brand-tree.webp" alt="" width="256" height="140">
+          <p class="farewell-name">Viajar+</p>
+          <p class="farewell-line">Conta a tradição que a gralha-azul enterra pinhões e esquece alguns. Desses nascem as araucárias.</p>
+        </div>
+        <nav class="farewell-links" aria-label="Rodapé">
+          <div>
+            <h3>Explorar</h3>
+            <ul>
+              <li><a href="/explorar">Buscar viagem</a></li>
+              <li><a href="/destinos">Destinos</a></li>
+              <li><a href="/hospedagens">Hospedagens</a></li>
+              <li><a href="/experiencias">Experiências</a></li>
+              <li><a href="/roteiros">Roteiros de viajantes</a></li>
+              <li><a href="/blog">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Regiões</h3>
+            <ul class="footer-regions" id="footerRegions" data-slot="quiet"><li class="paper-skeleton skeleton-line"></li><li class="paper-skeleton skeleton-line"></li><li class="paper-skeleton skeleton-line"></li></ul>
+          </div>
+          <div>
+            <h3>Sua conta</h3>
+            <ul>
+              <li><a href="/entrar">Entrar</a></li>
+              <li><a href="/cadastro">Criar conta</a></li>
+              <li><a href="/seja-parceiro">Seja parceiro</a></li>
+              <li><a href="#questions">Perguntas frequentes</a></li>
+              <li><button type="button" data-action="toggleMotion">Pausar animações</button></li>
+            </ul>
+          </div>
+        </nav>
+        <button class="clay-button farewell-top" type="button" id="farewellTop"><span>Voltar ao topo</span></button>
+        <p class="farewell-credit">Projeto acadêmico UTFPR — CC6PDSW. Pagamentos simulados, sem cobrança real.</p>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="sheet" id="panelDialog" aria-labelledby="panelTitle">
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="panelTitle"></h2>
+      <button class="round-button round-button-flat" type="button" data-close-dialog aria-label="Fechar"><svg class="icon"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="sheet-body" id="panelBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <script src="scripts/paranaData.js" defer></script>
+  <script src="scripts/data.js" defer></script>
+  <script src="scripts/landingArt.js" defer></script>
+  <script src="scripts/storage.js" defer></script>
+  <script src="scripts/landingData.js" defer></script>
+  <script src="scripts/assets.js" defer></script>
+  <script src="scripts/sound.js" defer></script>
+  <script src="scripts/motion.js" defer></script>
+  <script src="scripts/wind.js" defer></script>
+  <script src="scripts/intro.js" defer></script>
+  <script src="scripts/interactions.js" defer></script>
+  <script src="scripts/ui.js" defer></script>
+  <script src="scripts/destinations.js" defer></script>
+  <script src="scripts/search.js" defer></script>
+  <script src="scripts/session.js" defer></script>
+  <script src="scripts/landingStates.js" defer></script>
+  <script src="scripts/promo.js" defer></script>
+  <script src="scripts/newsletter.js" defer></script>
+  <script src="scripts/panels.js" defer></script>
+  <script src="scripts/sceneShaders.js" defer></script>
+  <script src="scripts/scene.js" defer></script>
+  <script src="scripts/soundControls.js" defer></script>
+  <script src="scripts/entry.js" defer></script>
+  <script src="scripts/glide.js" defer></script>
+  <script src="scripts/scroll.js" defer></script>
+  <script src="scripts/soundscape.js" defer></script>
+  <script src="scripts/paperCanvas.js" defer></script>
+  <script src="scripts/journeyNav.js" defer></script>
+  <script src="scripts/journeyBird.js" defer></script>
+  <script src="scripts/journeyMap.js" defer></script>
+  <script src="scripts/journeyTrain.js" defer></script>
+  <script src="scripts/journeyPlanner.js" defer></script>
+  <script src="scripts/journeySeasons.js" defer></script>
+  <script src="scripts/journeyPostcard.js" defer></script>
+  <script src="scripts/journeyRope.js" defer></script>
+  <script src="scripts/journeyStays.js" defer></script>
+  <script src="scripts/journeyBooking.js" defer></script>
+  <script src="scripts/journeyLoyalty.js" defer></script>
+  <script src="scripts/journeySuggestions.js" defer></script>
+  <script src="scripts/journeyPartner.js" defer></script>
+  <script src="scripts/journeyQuestions.js" defer></script>
+  <script src="scripts/journeyStories.js" defer></script>
+  <script src="scripts/journeyBenefits.js" defer></script>
+  <script src="scripts/journeyFarewell.js" defer></script>
+  <script src="scripts/journey.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

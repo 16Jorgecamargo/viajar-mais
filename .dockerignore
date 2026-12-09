@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/dist
+backend/data
+backend/uploads
+**/*.log
+**/.env
+**/.DS_Store
+.git
+ref
+.playwright-mcp
+docs
+graphify-out
+frontend/test-results
+frontend/playwright-report
+**/coverage

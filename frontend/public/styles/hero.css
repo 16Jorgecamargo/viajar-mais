@@ -1,0 +1,573 @@
+.stage {
+  --u: min(1rem, 1.064vh);
+  --stage-height: max(100vh, 58rem);
+  --ground: calc(var(--u) * 17.4);
+  --land-width: min(55vw, calc(var(--u) * 92));
+  --crest: calc(var(--u) * 6);
+  --letter: min(6vw, calc(var(--u) * 10));
+  position: sticky;
+  top: min(0px, calc(100vh - var(--stage-height)));
+  height: var(--stage-height);
+  overflow: clip;
+  background: var(--paper-texture) 0 0 / 60rem, linear-gradient(#f9ebcb, #fbe2a8 34%, #f9c46e 62%, #ee9a48);
+  background-blend-mode: soft-light;
+}
+
+@supports (height: 100svh) {
+  .stage {
+    --stage-height: max(100svh, 58rem);
+    top: min(0px, calc(100svh - var(--stage-height)));
+  }
+}
+
+.is-flat .stage {
+  position: relative;
+  top: 0;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: var(--forest);
+  opacity: calc(var(--lift, 0) * .2);
+  pointer-events: none;
+}
+
+.stage.is-covered *,
+.stage.is-covered *::before,
+.stage.is-covered *::after {
+  animation-play-state: paused;
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-sky > * {
+  position: absolute;
+}
+
+.hero-sun-motion {
+  bottom: calc(var(--ground) + var(--u) * 12.5);
+  left: 34vw;
+  width: calc(var(--u) * 27);
+  translate: 0 calc(var(--lift, 0) * -12vh);
+}
+
+.hero-sun {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 .4rem 1rem rgba(150, 70, 4, .36));
+  animation: sunTurn 160s linear infinite;
+}
+
+.hero-cloud {
+  translate: 0 calc(var(--lift, 0) * -14vh);
+}
+
+.hero-cloud img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(-.2rem .4rem .4rem rgba(120, 70, 10, .3));
+  animation: cloudDrift 26s ease-in-out infinite alternate;
+}
+
+.hero-cloud-a {
+  top: calc(var(--u) * 15);
+  right: 5vw;
+  width: calc(var(--u) * 18);
+}
+
+.hero-cloud-b {
+  top: calc(var(--u) * 26);
+  left: 6vw;
+  width: calc(var(--u) * 14);
+  scale: -1 1;
+}
+
+.hero-cloud-b img {
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-cloud-c {
+  top: calc(var(--u) * 12);
+  left: 14vw;
+  width: calc(var(--u) * 9);
+}
+
+.hero-cloud-c img {
+  animation-duration: 30s;
+}
+
+.hero-range {
+  bottom: calc(var(--ground) + var(--u) * 6);
+  left: -8vw;
+  width: max(116vw, 150rem);
+  max-width: none;
+  height: auto;
+  transform: scaleX(-1);
+  translate: 0 calc(var(--lift, 0) * -5vh);
+}
+
+.hero-grove {
+  inset: 0;
+  translate: 0 calc(var(--lift, 0) * -8vh);
+}
+
+.hero-grove img {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(-.2rem .3rem .4rem rgba(30, 22, 4, .4));
+}
+
+.hero-tree-a {
+  bottom: calc(var(--ground) + var(--u) * 9);
+  left: 25vw;
+  width: calc(var(--u) * 13);
+}
+
+.hero-tree-b {
+  bottom: calc(var(--ground) + var(--u) * 9.5);
+  left: 2vw;
+  width: calc(var(--u) * 11);
+}
+
+.hero-greenhouse {
+  bottom: calc(var(--ground) + var(--u) * 6.2);
+  left: 9vw;
+  width: calc(var(--u) * 22);
+}
+
+.hero-hill {
+  right: -3vw;
+  left: -3vw;
+  height: calc(var(--ground) + var(--rise, 0px) + 30vh);
+  bottom: -30vh;
+  filter: drop-shadow(0 -.4rem .5rem rgba(0, 20, 12, .36));
+}
+
+.hero-hill::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--crest);
+  background: var(--hill-art) 0 0 / 100% 100% no-repeat;
+}
+
+.hero-hill::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--crest) - 1px) 0 0;
+  background: linear-gradient(var(--hill), transparent 5rem), var(--relief-texture) 0 0 / 40rem, var(--hill);
+  background-blend-mode: normal, soft-light;
+}
+
+.hero-hill-back {
+  --rise: calc(var(--u) * 11.4);
+  --hill-art: url("../assets/images/journey/wave-leaf.webp");
+  --hill: #2c6a39;
+  right: -36vw;
+  translate: 0 calc(var(--lift, 0) * -10vh);
+}
+
+.hero-house {
+  bottom: calc(var(--ground) + var(--u) * .4);
+  left: 23vw;
+  width: calc(var(--u) * 25);
+  height: auto;
+  filter: drop-shadow(-.2rem .4rem .5rem rgba(10, 20, 6, .45));
+  translate: 0 calc(var(--lift, 0) * -13vh);
+}
+
+.hero-hill-middle {
+  --rise: calc(var(--u) * 5.6);
+  --hill-art: url("../assets/images/journey/wave-moss.webp");
+  --hill: #7c8c22;
+  left: -30vw;
+  translate: 0 calc(var(--lift, 0) * -16vh);
+}
+
+.scene {
+  right: -1.5vw;
+  bottom: calc(var(--ground) - var(--u) * 5);
+  width: var(--land-width);
+  aspect-ratio: 1500 / 700;
+  translate: 0 calc(var(--lift, 0) * -18vh);
+  transition: opacity .5s ease;
+}
+
+.scene-image,
+.scene-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-image {
+  top: 6.43%;
+  height: 93.57%;
+}
+
+.scene-canopy {
+  top: .714%;
+  left: 40%;
+  width: 60%;
+  height: 66.286%;
+}
+
+.scene-canvas {
+  opacity: 0;
+}
+
+.scene-canvas.is-ready {
+  opacity: 1;
+}
+
+.scene:has(.scene-canvas.is-ready) .scene-image {
+  opacity: 0;
+}
+
+.hero-hill-front {
+  translate: 0 calc(var(--lift, 0) * -24vh);
+}
+
+.hero-hill-front::before,
+.hero-hill-front::after {
+  content: none;
+}
+
+.hero-hill-front i {
+  position: absolute;
+  inset: 0;
+  background: var(--relief-texture) 0 0 / 46rem, var(--deep);
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--mask-forest) 0 0 / 100% var(--crest) no-repeat, linear-gradient(#000, #000) 0 calc(var(--crest) - 1px) / 100% 100% no-repeat;
+  mask: var(--mask-forest) 0 0 / 100% var(--crest) no-repeat, linear-gradient(#000, #000) 0 calc(var(--crest) - 1px) / 100% 100% no-repeat;
+}
+
+.hero-path {
+  bottom: calc(var(--ground) - var(--u) * 3.6);
+  left: calc(23vw + var(--u) * 14);
+  width: calc(27vw - var(--u) * 14);
+  height: calc(var(--u) * 6.6);
+  overflow: visible;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: .5rem;
+  stroke-linecap: round;
+  stroke-dasharray: 0 1.15rem;
+  translate: 0 calc(var(--lift, 0) * -20vh);
+}
+
+.hero-path path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-foliage img {
+  width: 100%;
+  height: auto;
+  transform-origin: 20% 100%;
+  filter: drop-shadow(.2rem .4rem .6rem rgba(0, 14, 10, .5));
+}
+
+.hero-foliage-left {
+  bottom: calc(var(--u) * 4);
+  left: -1.8vw;
+  width: calc(var(--u) * 21);
+  translate: calc(var(--lift, 0) * -10vw) calc(var(--lift, 0) * -24vh);
+}
+
+.hero-foliage-right {
+  right: -3vw;
+  bottom: calc(var(--u) * 4);
+  width: calc(var(--u) * 28);
+  translate: calc(var(--lift, 0) * 10vw) calc(var(--lift, 0) * -24vh);
+}
+
+.hero-foliage-right img {
+  transform-origin: 80% 100%;
+}
+
+.main {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: calc(max(7.4rem, 60px) + var(--u) * 4.6);
+  outline: none;
+}
+
+.hero-title,
+.hero-text,
+.booking {
+  translate: 0 calc(var(--lift, 0) * -20vh);
+}
+
+.hero-title {
+  color: var(--deep);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: var(--letter);
+  line-height: 1.06;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+  text-shadow: .012em .014em 0 #fffaf0, .024em .03em 0 #ecd2a2, .02em .05em .06em rgba(90, 44, 0, .34);
+}
+
+.hero-text {
+  margin: calc(var(--u) * .9) 0 calc(var(--u) * 2.6);
+  font-size: max(calc(var(--u) * 2.15), 16px);
+  text-align: center;
+}
+
+.booking {
+  position: relative;
+  width: 88rem;
+}
+
+.hero-cue {
+  position: absolute;
+  bottom: calc(var(--u) * 3.4);
+  left: 50%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  min-width: 9rem;
+  min-height: 44px;
+  height: calc(var(--u) * 10);
+  color: var(--cream-text);
+  font-size: max(calc(var(--u) * 1.8), 15px);
+  font-weight: 500;
+  transform: translateX(-50%);
+  translate: 0 calc(var(--lift, 0) * -24vh);
+}
+
+.hero-cue:focus-visible {
+  outline-color: var(--amber);
+}
+
+.hero-trail {
+  position: relative;
+  width: 2.8rem;
+  height: 100%;
+  min-height: 2.4rem;
+  margin-top: calc(var(--u) * .4);
+  background: radial-gradient(circle at center, var(--amber) 46%, transparent 52%) 50% 0 / .45rem 1.1rem repeat-y;
+}
+
+.hero-trail img {
+  position: absolute;
+  top: .2rem;
+  left: 0;
+  width: 2.8rem;
+  height: auto;
+  filter: drop-shadow(0 .3rem .3rem rgba(0, 14, 8, .6));
+  opacity: 0;
+  animation: trailDrop 3.2s cubic-bezier(.5, 0, .3, 1) infinite;
+}
+
+.journey {
+  margin-top: 4rem;
+}
+
+.is-flat .journey {
+  margin-top: 0;
+}
+
+.featured {
+  padding: 5rem 0 13rem 8rem;
+}
+
+.is-flat .featured {
+  padding-bottom: 17rem;
+}
+
+.featured .destinations {
+  position: relative;
+  width: 114rem;
+}
+
+.featured .section-header {
+  height: auto;
+  min-height: 7rem;
+}
+
+.featured .section-pin {
+  width: 4.6rem;
+  height: 5rem;
+}
+
+.featured .section-title {
+  font-style: italic;
+  font-weight: 800;
+  font-size: max(5.6rem, 34px);
+}
+
+.featured .categories {
+  width: 100%;
+  margin: 2.2rem 0 2.6rem;
+}
+
+.featured .category-list {
+  justify-content: flex-start;
+  gap: 2.2rem;
+}
+
+.featured .result-status {
+  position: static;
+  min-height: 2.6rem;
+}
+
+.featured .card {
+  flex-basis: 36.8rem;
+  height: 27.4rem;
+}
+
+.featured .card-media {
+  height: 22.2rem;
+}
+
+.featured .card-footer {
+  height: 5.2rem;
+}
+
+.featured .dots {
+  margin-top: -1rem;
+}
+
+.featured .luggage-tag {
+  position: absolute;
+  top: 2.4rem;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 42rem;
+  pointer-events: none;
+}
+
+.featured .tag-plants {
+  bottom: -1rem;
+}
+
+.featured .seed-back-motion {
+  top: 20.4rem;
+  left: 39.4rem;
+}
+
+.featured .seed-front-motion {
+  top: 24.4rem;
+  left: 25.4rem;
+}
+
+.tag-peg {
+  position: absolute;
+  top: -1.6rem;
+  left: 27.6rem;
+  z-index: 1;
+  width: 4.4rem;
+  height: auto;
+  filter: drop-shadow(-.2rem .5rem .3rem rgba(40, 26, 6, .42));
+}
+
+@keyframes sunTurn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-2.4rem); }
+  to { transform: translateX(3.6rem); }
+}
+
+@keyframes trailDrop {
+  0% { opacity: 0; transform: translateY(0); }
+  14% { opacity: 1; }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(4.4rem); }
+}
+
+.motion-off .hero-trail img {
+  top: 1.4rem;
+  opacity: 1;
+}
+
+@media (min-width: 1181px) {
+  .stage .tabs {
+    height: 4.6rem;
+  }
+
+  .stage .tab {
+    height: 4.6rem;
+    padding: 0 2.2rem;
+    gap: 1.2rem;
+    font-size: max(1.9rem, 15px);
+  }
+
+  .stage .tab .icon {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .stage .tab-slab {
+    height: 4.7rem;
+  }
+
+  .stage .search-bar {
+    height: 7.8rem;
+    grid-template-columns: 29.4rem 21rem 15.8rem 15.7rem;
+    padding: 0 1.3rem;
+  }
+
+  .stage .field {
+    height: 5.2rem;
+  }
+
+  .stage .search-submit {
+    min-height: 5.2rem;
+  }
+
+  .stage .field-input,
+  .stage .field-button {
+    font-size: max(1.9rem, 15px);
+  }
+
+  .stage .field .icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .stage .field-destination > .icon {
+    left: 1.6rem;
+  }
+
+  .stage .field-input {
+    padding: 0 1rem 0 4.9rem;
+  }
+
+  .stage .field-button {
+    gap: 1rem;
+    padding: 0 1rem 0 1.6rem;
+  }
+
+  .stage .tab:not(.is-selected) {
+    filter: drop-shadow(0 .2rem .4rem rgba(120, 70, 10, .3));
+  }
+
+  .stage .search-submit {
+    font-size: max(1.95rem, 15px);
+  }
+
+  .sidebar,
+  .nav-tools .menu-toggle {
+    display: none;
+  }
+}
