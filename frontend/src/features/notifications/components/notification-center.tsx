@@ -14,6 +14,8 @@ import { pluralize } from "@/lib/format";
 import { useNotificationsStore } from "@/stores/notifications";
 import { useMarkAllNotificationsReadMutation, useMarkNotificationReadMutation, useNotificationsQuery } from "../hooks";
 import { NotificationRow } from "./notification-row";
+import { areaOf } from "@/lib/area";
+import { PushSettings } from "@/features/users/components/push-settings";
 
 const PAGE_SIZE = 10;
 type Filter = "todas" | "nao-lidas";
@@ -41,16 +43,24 @@ export function NotificationListSkeleton({ rows = 4 }: { rows?: number }) {
 }
 
 function PushHint() {
+  const pathname = usePathname();
   const pushEnabled = useNotificationsStore((state) => state.pushEnabled);
   const hydrated = useNotificationsStore((state) => state.pushHydrated);
   if (!hydrated || pushEnabled) return null;
+  const inAccount = areaOf(pathname) === "account";
   return (
     <div className="flex flex-col gap-3 rounded-card border border-dashed border-moss-600/45 bg-moss-100/50 px-5 py-4 sm:flex-row sm:items-center">
       <BellRing aria-hidden="true" className="size-6 shrink-0 text-moss-800" />
       <p className="flex-1 text-[0.98rem] text-moss-800">Receba avisos de reservas e pagamentos na hora, mesmo com a aba em segundo plano.</p>
-      <Link href="/conta/configuracoes#notificacoes-navegador" className={buttonVariants({ variant: "paper", size: "sm" })}>
-        Ativar avisos
-      </Link>
+      {inAccount ? (
+        <Link href="/conta/configuracoes#notificacoes-navegador" className={buttonVariants({ variant: "paper", size: "sm" })}>
+          Ativar avisos
+        </Link>
+      ) : (
+        <div className="sm:max-w-sm">
+          <PushSettings />
+        </div>
+      )}
     </div>
   );
 }

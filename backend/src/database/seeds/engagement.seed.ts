@@ -280,7 +280,7 @@ async function seedNotifications(manager: EntityManager, users: DemoUsers): Prom
       type: 'system',
       title: 'Recebemos sua solicitação de parceria',
       body: 'A equipe do Viajar+ vai analisar os dados do Recanto da Serra Hospedagem e avisar por aqui.',
-      link: '/conta/parceria',
+      link: '/seja-parceiro',
       read: false,
     },
   ];

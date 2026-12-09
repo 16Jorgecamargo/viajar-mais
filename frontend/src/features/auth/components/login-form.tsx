@@ -15,6 +15,7 @@ import { navigateTo } from "@/lib/navigation";
 import { homeForRoles, safeNextPath } from "@/lib/roles";
 import { useLoginMutation } from "../hooks";
 import { AuthCard } from "./auth-card";
+import { DEMO_PASSWORD, DemoAccounts } from "./demo-accounts";
 import { PasswordInput } from "./password-input";
 
 export function LoginForm({ nextParam }: { nextParam?: string | null }) {
@@ -29,13 +30,21 @@ export function LoginForm({ nextParam }: { nextParam?: string | null }) {
     formState: { errors },
   } = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "" } });
 
-  const onSubmit = handleSubmit((values) => {
+  const [demoEmail, setDemoEmail] = useState<string | null>(null);
+
+  const signIn = (values: LoginInput, demo: string | null) => {
     setFormError(null);
+    setDemoEmail(demo);
     login.mutate(values, {
       onSuccess: (user) => navigateTo(next ?? homeForRoles(user.roles), (href) => router.replace(href)),
-      onError: (error) => setFormError(applyApiError(error, setError, ["email", "password"])),
+      onError: (error) => {
+        setDemoEmail(null);
+        setFormError(applyApiError(error, setError, ["email", "password"]));
+      },
     });
-  });
+  };
+
+  const onSubmit = handleSubmit((values) => signIn(values, null));
 
   const signupHref = next ? `/cadastro?next=${encodeURIComponent(next)}` : "/cadastro";
 
@@ -71,10 +80,15 @@ export function LoginForm({ nextParam }: { nextParam?: string | null }) {
         >
           {(control) => <PasswordInput {...control} {...register("password")} autoComplete="current-password" />}
         </FormField>
-        <Button type="submit" size="lg" block loading={login.isPending} loadingText="Entrando…" className="mt-1">
+        <Button type="submit" size="lg" block loading={login.isPending && !demoEmail} disabled={login.isPending} loadingText="Entrando…" className="mt-1">
           Entrar
         </Button>
       </form>
+      <DemoAccounts
+        pendingEmail={login.isPending ? demoEmail : null}
+        disabled={login.isPending}
+        onSelect={(email) => signIn({ email, password: DEMO_PASSWORD }, email)}
+      />
     </AuthCard>
   );
 }

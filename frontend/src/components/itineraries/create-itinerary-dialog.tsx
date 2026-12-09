@@ -75,7 +75,12 @@ export function CreateItineraryDialog({ triggerLabel = "Novo roteiro" }: { trigg
             control={form.control}
             name="endDate"
             render={({ field }) => (
-              <FormField label="Ida e volta" required error={errors.startDate?.message ?? errors.endDate?.message} hint="Até 60 dias por roteiro.">
+              <FormField
+                label="Ida e volta"
+                required
+                error={(errors.startDate || errors.endDate) && !startDate ? "Escolha as datas de ida e volta." : (errors.startDate?.message ?? errors.endDate?.message)}
+                hint="Até 60 dias por roteiro."
+              >
                 {(control) => (
                   <DateRangePicker
                     {...control}

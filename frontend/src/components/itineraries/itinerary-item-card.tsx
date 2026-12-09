@@ -115,7 +115,8 @@ export function ItemCardBody({ item, dragging }: { item: ItineraryItem; dragging
 export function SortableItemCard({ item, days, index, count, disabled, onEdit, onDelete, onMoveToDay, onShift }: ItemCardProps) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: item.id, disabled });
   const style: CSSProperties = { transform: CSS.Translate.toString(transform), transition };
-  const name = item.kind === "note" ? "anotação" : (item.target?.name ?? "atividade");
+  const notePreview = item.note ? item.note.trim().slice(0, 60) : "";
+  const name = item.kind === "note" ? (notePreview ? `anotação “${notePreview}”` : "anotação") : (item.target?.name ?? "atividade");
   const otherDays = days.filter((day) => day.id !== item.dayId);
   return (
     <li

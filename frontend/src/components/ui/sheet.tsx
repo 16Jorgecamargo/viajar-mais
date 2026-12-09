@@ -48,7 +48,7 @@ export const SheetContent = forwardRef<ComponentRef<typeof SheetPrimitive.Conten
         {children}
         <SheetPrimitive.Close
           className={cn(
-            "absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-full transition-colors",
+            "absolute right-3 top-3 z-20 inline-flex size-11 items-center justify-center rounded-full transition-colors",
             tone === "forest" ? "text-cream-200 hover:bg-cream-200/12" : "text-ink-muted hover:bg-forest-900/8 hover:text-forest-900",
           )}
         >

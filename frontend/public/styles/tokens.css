@@ -72,6 +72,7 @@
 
 html {
   font-size: calc(100vw / 167.2);
+  overscroll-behavior: none;
 }
 
 *,
@@ -82,6 +83,7 @@ html {
 
 body {
   margin: 0;
+  overscroll-behavior: none;
   background: var(--paper) var(--paper-texture) 0 0 / 60rem;
   color: var(--ink);
   font-family: var(--sans);

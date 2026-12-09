@@ -198,6 +198,14 @@ describe('Reservations (e2e)', () => {
     const types = notifications.body.data.map((item: { type: string }) => item.type);
     expect(types).toEqual(expect.arrayContaining(['reservation_created', 'reservation_confirmed']));
 
+    const partnerAgent = await ctx.login(lodgingPartner.email);
+    const partnerNotifications = await partnerAgent.get(`${API}/notifications`).expect(200);
+    expect(partnerNotifications.body.data).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ type: 'reservation_confirmed', title: 'Nova reserva confirmada', link: '/parceiro/reservas' }),
+      ]),
+    );
+
     const payments = await tourist.get(`${API}/payments`).expect(200);
     expect(payments.body.data[0]).toMatchObject({ reservationCode: created.body.code, status: 'approved', amountCents: 50000 });
 
@@ -343,6 +351,22 @@ describe('Reservations (e2e)', () => {
         .expect(200);
       expect(cancelled.body).toMatchObject({ status: 'cancelled', refundCents: 0, payments: [] });
       expect(await reservedUnits(ctx, stay.unitId, dayFromToday(4))).toBe(0);
+      const partnerAgent = await ctx.login(lodgingPartner.email);
+      const partnerNotifications = await partnerAgent.get(`${API}/notifications`).expect(200);
+      expect(JSON.stringify(partnerNotifications.body.data)).not.toContain(created.body.code);
+    });
+
+    it('cancelling a confirmed reservation tells the partner', async () => {
+      const stay = await createStay(ctx, geo, lodgingPartner, { policy: 'flexible' });
+      const created = await createReservation(tourist, lodgingSelection(stay.unitId, 12, 1)).expect(201);
+      await tourist.post(`${API}/reservations/${created.body.code}/pay`).send(approvedCard).expect(200);
+      await tourist.post(`${API}/reservations/${created.body.code}/cancel`).send({ reason: 'Mudança de planos' }).expect(200);
+      const partnerAgent = await ctx.login(lodgingPartner.email);
+      const partnerNotifications = await partnerAgent.get(`${API}/notifications`).query({ pageSize: 50 }).expect(200);
+      const notice = partnerNotifications.body.data.find(
+        (item: { title: string; body: string }) => item.title === 'Reserva cancelada pelo viajante' && item.body.includes(created.body.code),
+      );
+      expect(notice).toMatchObject({ type: 'reservation_cancelled', link: '/parceiro/reservas' });
     });
   });
 

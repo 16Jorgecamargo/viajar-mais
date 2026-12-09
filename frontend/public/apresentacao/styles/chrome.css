@@ -1,0 +1,182 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain .hill {
+  --crest: 12vh;
+  right: -6vw;
+  left: -6vw;
+  top: 100%;
+  height: 140vh;
+}
+
+.curtain .hill-deep {
+  --crest: 12vh;
+}
+
+.controls {
+  position: fixed;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(6, 40, 31, .78);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity .35s ease, translate .35s var(--smooth);
+}
+
+.controls.is-visible,
+.controls:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--cream);
+  background: transparent;
+  transition: background .2s ease;
+}
+
+.control:hover {
+  background: rgba(253, 243, 223, .14);
+}
+
+.control svg {
+  width: 24px;
+  fill: currentColor;
+}
+
+.control .sound-off,
+.control[aria-pressed="false"] .sound-on {
+  display: none;
+}
+
+.control[aria-pressed="false"] .sound-off {
+  display: block;
+}
+
+.trail {
+  position: relative;
+  width: 380px;
+  height: 42px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.trail.is-dragging {
+  cursor: grabbing;
+}
+
+.trail:focus-visible {
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px var(--amber);
+}
+
+.trail-line {
+  position: absolute;
+  top: 60%;
+  right: 13px;
+  left: 13px;
+  height: 0;
+  border-top: 4px dotted rgba(255, 194, 122, .7);
+}
+
+.trail-pin {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 28px;
+  height: auto;
+  translate: calc(var(--progress, 0) * 352px) 0;
+  transition: translate .6s var(--spring), scale .2s var(--smooth);
+  pointer-events: none;
+  user-select: none;
+}
+
+.trail:hover .trail-pin,
+.trail.is-dragging .trail-pin {
+  scale: 1.25;
+}
+
+.trail.is-dragging .trail-pin {
+  transition: scale .2s var(--smooth);
+}
+
+.trail-tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  color: var(--deep);
+  background: var(--paper-light);
+  box-shadow: var(--shadow-mid);
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: calc(var(--progress, 0) * 352px - 50%) 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, translate .2s var(--smooth);
+}
+
+.trail.is-dragging .trail-tip {
+  opacity: 1;
+  translate: calc(var(--progress, 0) * 352px - 50%) 0;
+}
+
+.deck-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 60;
+  max-width: min(640px, calc(100vw - 32px));
+  padding: 12px 20px;
+  border-radius: 14px;
+  color: var(--deep);
+  background: var(--paper-light);
+  box-shadow: var(--shadow-high);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  translate: -50% -16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, translate .3s var(--smooth);
+}
+
+.deck-toast.is-visible {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.counter {
+  min-width: 64px;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

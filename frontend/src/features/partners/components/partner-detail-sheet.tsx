@@ -42,7 +42,7 @@ export function PartnerDetailSheet({ partner, onOpenChange, onReviewed }: Partne
     approve.mutate(partner.id, {
       onSuccess: (updated) => {
         setConfirmOpen(false);
-        toast.success(`${updated.tradeName} aprovado. ${updated.applicant.name} já pode publicar anúncios.`);
+        toast.success(`Parceria de ${updated.tradeName} aprovada. ${updated.applicant.name} já pode publicar anúncios.`);
         onReviewed(updated);
       },
       onError: (error) => {

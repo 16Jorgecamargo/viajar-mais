@@ -242,10 +242,14 @@ export class GeoService {
   }
 
   async removePhoto(id: string, photoId: string): Promise<void> {
-    await this.requireDestinationRecord(id);
+    const destination = await this.requireDestinationRecord(id);
     const photo = await this.geoRepository.findPhoto(id, photoId);
     if (!photo) throw notFound('Foto não encontrada.');
     await this.geoRepository.deletePhoto(photoId);
+    if (destination.coverImage === photo.url) {
+      const remaining = await this.geoRepository.listPhotos(id);
+      await this.geoRepository.saveDestination({ id, coverImage: remaining[0]?.url ?? null });
+    }
     await this.imageStorage.remove(photo.url);
   }
 

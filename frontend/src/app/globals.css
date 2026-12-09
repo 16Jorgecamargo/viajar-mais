@@ -210,9 +210,19 @@
   background-repeat: no-repeat;
 }
 
+html,
+body {
+  overscroll-behavior: none;
+}
+
 @utility scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--color-cream-500) transparent;
+}
+
+@utility scrollbar-on-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(251 230 200 / 0.18) transparent;
 }
 
 @keyframes menu-in {

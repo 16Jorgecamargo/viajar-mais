@@ -129,7 +129,7 @@ describe('Reviews and moderation (e2e)', () => {
     expect(empty.body.data).toEqual([]);
   });
 
-  it('lets only the listing owner reply, once', async () => {
+  it('lets only the listing owner reply and edit the reply', async () => {
     const outsider = await ctx.login(otherPartner.email);
     await outsider.post(`${API}/reviews/${reviewId}/reply`).send({ reply: 'Obrigado!' }).expect(404);
     await tourist.post(`${API}/reviews/${reviewId}/reply`).send({ reply: 'Eu mesmo respondo.' }).expect(404);
@@ -139,7 +139,8 @@ describe('Reviews and moderation (e2e)', () => {
       .expect(200);
     expect(replied.body.partnerReply).toBe('Obrigado pela visita, volte sempre!');
     expect(replied.body.partnerRepliedAt).not.toBeNull();
-    await partnerAgent.post(`${API}/reviews/${reviewId}/reply`).send({ reply: 'Outra resposta' }).expect(409);
+    const edited = await partnerAgent.post(`${API}/reviews/${reviewId}/reply`).send({ reply: 'Resposta revisada' }).expect(200);
+    expect(edited.body.partnerReply).toBe('Resposta revisada');
 
     const partnerReviews = await partnerAgent.get(`${API}/partner/reviews`).expect(200);
     expect(partnerReviews.body.data.map((item: { id: string }) => item.id)).toContain(reviewId);

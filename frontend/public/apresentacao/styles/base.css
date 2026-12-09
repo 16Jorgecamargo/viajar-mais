@@ -1,0 +1,377 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../../assets/fonts/source-serif-4-latin-800-italic.woff2") format("woff2");
+  font-weight: 800;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../../assets/fonts/source-serif-4-latin-700-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../../assets/fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../../assets/fonts/fira-sans-condensed-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../../assets/fonts/fira-sans-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Fira Sans Condensed";
+  src: url("../../assets/fonts/fira-sans-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: block;
+}
+
+:root {
+  --ink: #0b3023;
+  --ink-soft: #22392f;
+  --forest: #06281f;
+  --deep: #0a3a2c;
+  --leaf: #2c6a39;
+  --moss: #7c8c22;
+  --moss-dark: #4f6a12;
+  --paper: #f4e2c4;
+  --paper-light: #fbeed8;
+  --paper-edge: #d9bf97;
+  --clay: #cf4508;
+  --clay-dark: #a93405;
+  --clay-text: #b83a04;
+  --sun: #e8831f;
+  --amber: #ffc27a;
+  --petrol: #0f5a66;
+  --cream: #fdf3df;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+  --shadow-low: 0 3px 6px rgba(84, 52, 14, .28);
+  --shadow-mid: 0 8px 16px rgba(70, 43, 10, .32);
+  --shadow-high: 0 16px 36px rgba(48, 30, 8, .42);
+  --bevel-paper: inset 0 3px 2px rgba(255, 255, 255, .85), inset 0 -5px 5px rgba(170, 126, 68, .3);
+  --bevel-clay: inset 0 3px 2px rgba(255, 190, 130, .5), inset 0 -6px 6px rgba(110, 28, 0, .42);
+  --paper-texture: url("../../assets/images/paper.webp");
+  --relief-texture: url("../../assets/images/relief.webp");
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --smooth: cubic-bezier(.16, 1, .3, 1);
+  --scale: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--forest);
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 4px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--forest) var(--paper-texture) 0 0 / 900px;
+  background-blend-mode: soft-light;
+}
+
+.deck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1920px;
+  height: 1080px;
+  margin: -540px 0 0 -960px;
+  overflow: hidden;
+  scale: var(--scale);
+  border-radius: calc(4px / var(--scale));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.slide.is-active {
+  visibility: visible;
+}
+
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-texture) 0 0 / 900px;
+  mix-blend-mode: soft-light;
+  opacity: .9;
+  pointer-events: none;
+}
+
+.hill {
+  --crest: 96px;
+  --hill-art: url("../../assets/images/journey/wave-leaf.webp");
+  --hill: var(--leaf);
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 -6px 8px rgba(0, 20, 12, .36));
+}
+
+.hill::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--crest);
+  background: var(--hill-art) 0 0 / 100% 100% no-repeat;
+}
+
+.hill::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--crest) - 1px) 0 0;
+  background: linear-gradient(var(--hill), transparent 80px), var(--relief-texture) 0 0 / 640px, var(--hill);
+  background-blend-mode: normal, soft-light;
+}
+
+.hill-leaf {
+  --hill-art: url("../../assets/images/journey/wave-leaf.webp");
+  --hill: #2c6a39;
+}
+
+.hill-moss {
+  --hill-art: url("../../assets/images/journey/wave-moss.webp");
+  --hill: #7c8c22;
+}
+
+.hill-clay {
+  --hill-art: url("../../assets/images/journey/wave-clay.webp");
+  --hill: #c9470c;
+}
+
+.hill-paper {
+  --hill-art: url("../../assets/images/journey/wave-paper.webp");
+  --hill: #f4e2c4;
+}
+
+.hill-deep::before,
+.hill-deep::after {
+  content: none;
+}
+
+.hill-deep {
+  background: var(--relief-texture) 0 0 / 736px, var(--deep);
+  background-blend-mode: soft-light;
+  -webkit-mask: url("../../assets/images/journey/mask-forest.webp") 0 0 / 100% var(--crest) no-repeat, linear-gradient(#000, #000) 0 calc(var(--crest) - 1px) / 100% 100% no-repeat;
+  mask: url("../../assets/images/journey/mask-forest.webp") 0 0 / 100% var(--crest) no-repeat, linear-gradient(#000, #000) 0 calc(var(--crest) - 1px) / 100% 100% no-repeat;
+}
+
+.clay-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 72px;
+  padding: 0 40px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--cream);
+  background: var(--relief-texture) 0 0 / 400px, linear-gradient(var(--clay), var(--clay-dark));
+  background-blend-mode: soft-light, normal;
+  box-shadow: var(--bevel-clay), var(--shadow-mid), 0 0 0 4px var(--paper-light), 0 0 0 6px rgba(80, 30, 0, .3);
+  font-size: 26px;
+  font-weight: 600;
+  transition: translate .25s var(--smooth), box-shadow .25s var(--smooth);
+}
+
+.clay-button svg {
+  width: 30px;
+  fill: currentColor;
+}
+
+.clay-button:hover {
+  translate: 0 -3px;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font-size: 21px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.entry {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--deep) var(--paper-texture) 0 0 / 900px;
+  background-blend-mode: soft-light;
+  transition: opacity .6s ease .5s, visibility 0s linear 1.1s;
+}
+
+.entry.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.entry-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: 24px;
+  text-align: center;
+  transition: translate .7s var(--smooth), opacity .5s ease;
+}
+
+.entry.is-leaving .entry-card {
+  translate: 0 -60px;
+  opacity: 0;
+}
+
+.entry-tree {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35));
+}
+
+.entry-title {
+  margin-top: -18px;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 92px;
+  line-height: 1;
+  text-shadow: 2px 3px 0 #04170f, 0 6px 14px rgba(0, 0, 0, .4);
+}
+
+.entry-text {
+  max-width: 520px;
+  color: var(--cream);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.entry-hills {
+  position: absolute;
+  inset: auto 0 0;
+  height: 34vh;
+}
+
+.entry-hills .hill {
+  --crest: 9vh;
+  right: -4vw;
+  left: -4vw;
+  bottom: -20vh;
+  transition: translate 1s var(--smooth);
+}
+
+.entry-hills .hill-leaf {
+  height: calc(34vh + 20vh);
+}
+
+.entry-hills .hill-moss {
+  height: calc(24vh + 20vh);
+}
+
+.entry-hills .hill-clay {
+  height: calc(14vh + 20vh);
+}
+
+.entry.is-leaving .hill-leaf {
+  translate: 0 60vh;
+  transition-delay: .2s;
+}
+
+.entry.is-leaving .hill-moss {
+  translate: 0 60vh;
+  transition-delay: .1s;
+}
+
+.entry.is-leaving .hill-clay {
+  translate: 0 60vh;
+}
+
+.is-booting .deck {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

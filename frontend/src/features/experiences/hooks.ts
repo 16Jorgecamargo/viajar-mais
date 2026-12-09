@@ -10,6 +10,7 @@ export function useExperienceQuery(slug: string, initialData?: ExperienceDetail 
     queryKey: experienceKeys.detail(slug),
     queryFn: () => experiencesApi.getExperience(slug),
     initialData: initialData ?? undefined,
+    initialDataUpdatedAt: 0,
     staleTime: 30_000,
   });
 }

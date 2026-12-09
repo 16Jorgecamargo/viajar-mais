@@ -57,14 +57,14 @@ function RangeActions({ unit, selection, onClear }: { unit: PartnerUnit; selecti
         className="flex flex-col gap-2"
         onSubmit={(event) => {
           event.preventDefault();
-          if (price === null) return;
+          if (price === null || pendingAction) return;
           run("price", { priceCents: price }, "Diária especial aplicada:");
         }}
       >
         <Label htmlFor="range-price">Diária para estas datas</Label>
         <div className="flex gap-2">
           <MoneyInput id="range-price" value={price} onChange={setPrice} placeholder={formatCents(unit.basePriceCents).replace("R$", "").trim()} className="min-w-0" />
-          <Button type="submit" variant="secondary" disabled={price === null} loading={pendingAction === "price"} className="shrink-0">
+          <Button type="submit" variant="secondary" disabled={price === null || (Boolean(pendingAction) && pendingAction !== "price")} loading={pendingAction === "price"} className="shrink-0">
             <Tag aria-hidden="true" />
             Aplicar
           </Button>

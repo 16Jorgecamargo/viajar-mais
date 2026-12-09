@@ -1,13 +1,28 @@
 "use client";
 
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
+import { useSyncExternalStore } from "react";
 import { Toaster as SonnerToaster } from "sonner";
 import { Spinner } from "./spinner";
 
+const narrowQuery = "(max-width: 639px)";
+
+function subscribeNarrow(onChange: () => void) {
+  const media = window.matchMedia(narrowQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function useNarrowViewport() {
+  return useSyncExternalStore(subscribeNarrow, () => window.matchMedia(narrowQuery).matches, () => false);
+}
+
 export function Toaster() {
+  const narrow = useNarrowViewport();
   return (
     <SonnerToaster
-      position="bottom-right"
+      position={narrow ? "top-center" : "bottom-right"}
+      mobileOffset={{ top: 76, left: 16, right: 16 }}
       closeButton
       gap={10}
       icons={{

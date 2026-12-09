@@ -137,8 +137,35 @@
   text-decoration-thickness: .2rem;
 }
 
+.entry-deck {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: 2.4rem;
+  padding: .9rem 1.8rem;
+  border: .15rem solid rgba(253, 243, 223, .45);
+  border-radius: 3rem;
+  color: var(--cream-text);
+  font-size: max(1.6rem, 14px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.entry-deck svg {
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+.entry-deck:hover {
+  border-color: var(--cream-text);
+  background: rgba(253, 243, 223, .1);
+}
+
 .entry .clay-button:focus-visible,
-.entry-quiet:focus-visible {
+.entry-quiet:focus-visible,
+.entry-deck:focus-visible {
   outline: .25rem solid var(--cream-text);
   outline-offset: .4rem;
   border-radius: 3rem;

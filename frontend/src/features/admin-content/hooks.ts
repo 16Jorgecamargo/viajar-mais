@@ -35,7 +35,7 @@ export function useDeleteArticleMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => api.deleteArticle(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: adminContentKeys.articles() }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: [...adminContentKeys.articles(), "list"] }),
     meta: { successMessage: "Artigo excluído." },
   });
 }

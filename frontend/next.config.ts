@@ -5,6 +5,7 @@ const apiOrigin = process.env.API_INTERNAL_URL ?? "http://localhost:3333";
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
+  devIndicators: false,
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },
@@ -21,6 +22,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+    ];
+  },
+  async redirects() {
+    return [
+      { source: "/apresentacao", destination: "/apresentacao/index.html", permanent: false },
     ];
   },
   async rewrites() {

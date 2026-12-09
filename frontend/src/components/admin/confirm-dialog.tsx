@@ -76,6 +76,7 @@ export function ConfirmDialog({ open, onOpenChange, title, description, confirmL
           className="flex flex-col gap-5"
           onSubmit={(event) => {
             event.preventDefault();
+            event.stopPropagation();
             submit();
           }}
         >

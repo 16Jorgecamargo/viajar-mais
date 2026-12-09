@@ -62,7 +62,8 @@ export function AvailabilityCalendar({ slug, units }: AvailabilityCalendarProps)
   const wide = useMediaQuery("(min-width: 1280px)");
   const months = wide ? 2 : 1;
   const today = startOfToday();
-  const [unitId, setUnitId] = useState(units[0]?.id);
+  const [chosenUnitId, setUnitId] = useState(units[0]?.id);
+  const unitId = units.some((entry) => entry.id === chosenUnitId) ? chosenUnitId : units[0]?.id;
   const [month, setMonth] = useState(startOfMonth(today));
   const [picked, setPicked] = useState<Date | undefined>();
   const from = toIsoDate(month < today ? today : month);

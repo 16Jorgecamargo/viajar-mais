@@ -1,17 +1,13 @@
 "use client";
 
-import { ArrowLeft, LogOut, Menu } from "lucide-react";
+import { ArrowLeft, Menu } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { Avatar } from "@/components/ui/avatar";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useLogoutMutation } from "@/features/auth/hooks";
 import { cn } from "@/lib/cn";
-import { hardNavigate } from "@/lib/navigation";
 import { layoutSpring } from "@/lib/motion";
 import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { UnreadBadge } from "@/features/notifications/components/unread-badge";
@@ -19,7 +15,7 @@ import { useNotificationsStore } from "@/stores/notifications";
 import { useSessionStore } from "@/stores/session";
 import { AccountMenu } from "./account-menu";
 import { Brand } from "./brand";
-import { isNavItemActive, visibleSections, type NavSection } from "./nav-config";
+import { isMenuPage, isNavItemActive, visibleSections, type NavSection } from "./nav-config";
 
 export type DashboardArea = "account" | "partner" | "admin";
 
@@ -46,23 +42,23 @@ const themes: Record<DashboardArea, AreaTheme> = {
     topbar: "paper",
   },
   partner: {
-    sidebar: "paper-light border-r border-cream-500 text-ink",
-    dark: false,
-    sectionLabel: "text-ink-muted",
-    item: "text-ink-soft hover:bg-moss-100 hover:text-moss-800",
-    itemActive: "text-white",
-    indicator: "relief-moss shadow-[var(--shadow-bevel-moss),0_2px_4px_rgb(30_50_6/0.3)]",
-    main: "bg-cream-100/60",
-    topbar: "paper-light border-b border-cream-500",
+    sidebar: "text-cream-200",
+    dark: true,
+    sectionLabel: "text-moss-200/80",
+    item: "text-cream-200/90 hover:bg-cream-200/10 hover:text-cream-100",
+    itemActive: "text-forest-900",
+    indicator: "paper-light shadow-[var(--shadow-bevel-paper),0_2px_4px_rgb(0_0_0/0.25)]",
+    main: "",
+    topbar: "paper",
   },
   admin: {
-    sidebar: "relief-deep text-cream-200",
+    sidebar: "text-cream-200",
     dark: true,
-    sectionLabel: "text-cream-200/60",
-    item: "text-cream-200/85 hover:bg-cream-200/8 hover:text-cream-100",
-    itemActive: "text-cream-100",
-    indicator: "bg-forest-700 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
-    main: "bg-cream-100/70",
+    sectionLabel: "text-cream-200/65",
+    item: "text-cream-200/90 hover:bg-cream-200/10 hover:text-cream-100",
+    itemActive: "text-forest-900",
+    indicator: "paper-light shadow-[var(--shadow-bevel-paper),0_2px_4px_rgb(0_0_0/0.25)]",
+    main: "",
     topbar: "relief-deep text-cream-200",
   },
 };
@@ -74,14 +70,59 @@ interface DashboardShellProps {
   children: ReactNode;
 }
 
-function NavList({ area, sections, onNavigate, layoutKey }: { area: DashboardArea; sections: NavSection[]; onNavigate?: () => void; layoutKey: string }) {
+interface IndicatorBox {
+  top: number;
+  height: number;
+}
+
+function NavList({ area, sections, onNavigate }: { area: DashboardArea; sections: NavSection[]; onNavigate?: () => void }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const roles = useSessionStore((state) => state.user?.roles);
   const unreadCount = useNotificationsStore((state) => state.unreadCount);
   const theme = themes[area];
+  const listRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<IndicatorBox | null>(null);
+  const [placed, setPlaced] = useState(false);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (!active) {
+        setIndicator(null);
+        return;
+      }
+      const listBox = list.getBoundingClientRect();
+      const itemBox = active.getBoundingClientRect();
+      setIndicator({ top: itemBox.top - listBox.top, height: itemBox.height });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [pathname, roles]);
+
+  useEffect(() => {
+    if (!indicator || placed) return;
+    const frame = requestAnimationFrame(() => setPlaced(true));
+    return () => cancelAnimationFrame(frame);
+  }, [indicator, placed]);
+
+  const animateIndicator = placed && !reduceMotion;
+
   return (
-    <div className="flex flex-col gap-5">
+    <div ref={listRef} className="relative flex flex-col gap-5">
+      {indicator ? (
+        <motion.span
+          aria-hidden="true"
+          initial={false}
+          animate={{ y: indicator.top, height: indicator.height }}
+          transition={animateIndicator ? layoutSpring : { duration: 0 }}
+          className={cn("pointer-events-none absolute inset-x-0 top-0 rounded-pill", theme.indicator)}
+        />
+      ) : null}
       {visibleSections(sections, roles).map((section) => (
         <div key={section.id} className="flex flex-col gap-1">
           {section.label ? <p className={cn("px-4 pb-1 text-[0.85rem] font-semibold", theme.sectionLabel)}>{section.label}</p> : null}
@@ -97,14 +138,6 @@ function NavList({ area, sections, onNavigate, layoutKey }: { area: DashboardAre
                     aria-current={active ? "page" : undefined}
                     className={cn("relative flex h-11 items-center gap-3 rounded-pill px-4 text-[1.02rem] font-medium transition-colors", active ? theme.itemActive : theme.item)}
                   >
-                    {active ? (
-                      <motion.span
-                        layoutId={`${layoutKey}-active`}
-                        transition={reduceMotion ? { duration: 0 } : layoutSpring}
-                        aria-hidden="true"
-                        className={cn("absolute inset-0 rounded-pill", theme.indicator)}
-                      />
-                    ) : null}
                     <Icon aria-hidden="true" className="relative size-[1.15rem] shrink-0" />
                     <span className="relative">{item.label}</span>
                     {item.badge === "unreadNotifications" ? <UnreadBadge count={unreadCount} className="relative ml-auto" /> : null}
@@ -119,90 +152,128 @@ function NavList({ area, sections, onNavigate, layoutKey }: { area: DashboardAre
   );
 }
 
-function SidebarUser({ dark }: { dark: boolean }) {
-  const user = useSessionStore((state) => state.user);
-  const status = useSessionStore((state) => state.status);
-  const logout = useLogoutMutation();
-  if (status === "idle" || status === "loading") {
-    return <Skeleton className={cn("h-14 w-full rounded-field", dark && "bg-cream-200/15")} />;
-  }
-  if (!user) return null;
-  return (
-    <div className={cn("flex items-center gap-3 rounded-field p-2.5", dark ? "bg-forest-950/35" : "bg-cream-300/60")}>
-      <Avatar name={user.name} src={user.avatarUrl} size="md" />
-      <div className="min-w-0 flex-1">
-        <p className={cn("truncate font-semibold", dark ? "text-cream-100" : "text-forest-900")}>{user.name}</p>
-        <p className={cn("truncate text-[0.88rem]", dark ? "text-cream-200/75" : "text-ink-muted")}>{user.email}</p>
-      </div>
-      <IconButton
-        label="Sair"
-        size="sm"
-        variant={dark ? "onDark" : "ghost"}
-        loading={logout.isPending}
-        onClick={() => logout.mutate(undefined, { onSettled: () => hardNavigate("/") })}
-      >
-        <LogOut aria-hidden="true" />
-      </IconButton>
-    </div>
-  );
-}
-
-function SidebarBody({ area, areaLabel, sections, onNavigate, layoutKey }: Omit<DashboardShellProps, "children"> & { onNavigate?: () => void; layoutKey: string }) {
+function SidebarBody({ area, areaLabel, sections, onNavigate }: Omit<DashboardShellProps, "children"> & { onNavigate?: () => void }) {
   const theme = themes[area];
   return (
     <div className="relative z-10 flex h-full flex-col gap-6 px-3 pb-4 pt-6">
       <div className="flex flex-col gap-1 px-3">
-        <div className="flex items-center justify-between gap-2">
-          <Brand tone={theme.dark ? "dark" : "light"} />
-          {area === "account" ? null : <NotificationBell tone={theme.dark ? "dark" : "light"} className="-mr-2" />}
-        </div>
+        <Brand tone={theme.dark ? "dark" : "light"} />
         <p className={cn("pl-[4.35rem] text-[0.9rem] font-medium", theme.dark ? "text-cream-200/75" : "text-ink-muted")}>{areaLabel}</p>
       </div>
-      <nav aria-label={areaLabel} className="flex-1 overflow-y-auto scrollbar-thin">
-        <NavList area={area} sections={sections} onNavigate={onNavigate} layoutKey={layoutKey} />
+      <nav aria-label={areaLabel} className={cn("mr-6 flex-1 overflow-y-auto pr-1", theme.dark ? "scrollbar-on-dark" : "scrollbar-thin")}>
+        <NavList area={area} sections={sections} onNavigate={onNavigate} />
       </nav>
       <div className="flex flex-col gap-2">
         <a
           href="/"
           className={cn(
-            "inline-flex h-10 items-center gap-2 rounded-pill px-4 text-[0.95rem] font-medium transition-colors",
+            "mr-6 inline-flex h-10 items-center gap-2 rounded-pill px-4 text-[0.95rem] font-medium transition-colors",
             theme.dark ? "text-cream-200/85 hover:bg-cream-200/10" : "text-ink-soft hover:bg-forest-900/6",
           )}
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
           Voltar ao site
         </a>
-        <SidebarUser dark={theme.dark} />
       </div>
     </div>
   );
 }
 
-function AccountSidebarArt() {
+interface SidebarArt {
+  surface: string;
+  ornament: string;
+  ornamentClass: string;
+  sheet: string;
+}
+
+const sidebarArt: Record<DashboardArea, SidebarArt> = {
+  account: {
+    surface: "/assets/images/sidebar.webp",
+    ornament: "/assets/images/foliage-left.webp",
+    ornamentClass: "-bottom-6 -left-8 w-52 opacity-90",
+    sheet: "bg-[#06281f]",
+  },
+  partner: {
+    surface: "/assets/images/sidebar-partner.webp",
+    ornament: "/assets/images/journey/flowers-orange.webp",
+    ornamentClass: "-bottom-16 -left-12 w-48 opacity-90",
+    sheet: "bg-[#1a2a07]",
+  },
+  admin: {
+    surface: "/assets/images/sidebar-admin.webp",
+    ornament: "/assets/images/hydrangea.webp",
+    ornamentClass: "-bottom-14 -left-14 w-40 opacity-85",
+    sheet: "bg-[#04222b]",
+  },
+};
+
+function SidebarArtLayer({ area }: { area: DashboardArea }) {
+  const art = sidebarArt[area];
   return (
     <>
-      <div aria-hidden="true" className="absolute inset-0 bg-[url('/assets/images/sidebar.webp')] bg-[length:100%_100%] bg-no-repeat drop-shadow-[4px_0_6px_rgb(30_22_6/0.4)]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[length:100%_100%] bg-no-repeat drop-shadow-[4px_0_6px_rgb(30_22_6/0.4)]"
+        style={{ backgroundImage: `url('${art.surface}')` }}
+      />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-2 left-0 h-48 w-full overflow-hidden">
-        <img src="/assets/images/foliage-left.webp" alt="" className="absolute -bottom-6 -left-8 w-52 opacity-90" />
+        <img src={art.ornament} alt="" className={cn("absolute", art.ornamentClass)} />
       </div>
     </>
   );
 }
 
+const areaHome: Record<DashboardArea, string> = { account: "/conta", partner: "/parceiro", admin: "/admin" };
+
+const lastPageKey = (area: DashboardArea) => `viajar:last-page:${area}`;
+
+function BackButton({ area }: { area: DashboardArea }) {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        let target = areaHome[area];
+        try {
+          target = window.sessionStorage.getItem(lastPageKey(area)) ?? target;
+        } catch {
+          target = areaHome[area];
+        }
+        router.push(target);
+      }}
+      className="inline-flex h-10 items-center gap-2 rounded-pill pl-2 pr-4 text-[0.98rem] font-semibold text-forest-900 transition-colors hover:bg-forest-900/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-600"
+    >
+      <ArrowLeft aria-hidden="true" className="size-[1.15rem]" />
+      Voltar
+    </button>
+  );
+}
+
 export function DashboardShell({ area, areaLabel, sections, children }: DashboardShellProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const menuPage = isMenuPage(pathname);
+
+  useEffect(() => {
+    if (menuPage) return;
+    try {
+      window.sessionStorage.setItem(lastPageKey(area), `${pathname}${window.location.search}`);
+    } catch {
+      return;
+    }
+  }, [area, menuPage, pathname]);
   const theme = themes[area];
   return (
-    <div className={cn("min-h-dvh lg:grid lg:grid-cols-[18rem_1fr]", theme.main)}>
+    <div className={cn("min-h-dvh lg:pl-72", theme.main)}>
       <a href="#conteudo" className="sr-only z-50 rounded-pill bg-forest-900 px-4 py-2 text-cream-200 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Ir para o conteúdo
       </a>
       <aside
         data-surface={theme.dark ? "dark" : undefined}
-        className={cn("sticky top-0 hidden h-dvh overflow-hidden lg:block", theme.sidebar, area === "account" && "pr-3")}
+        className={cn("fixed inset-y-0 left-0 z-20 hidden w-72 overflow-hidden pr-3 lg:block", theme.sidebar)}
       >
-        {area === "account" ? <AccountSidebarArt /> : null}
-        <SidebarBody area={area} areaLabel={areaLabel} sections={sections} layoutKey={`${area}-desktop`} />
+        <SidebarArtLayer area={area} />
+        <SidebarBody area={area} areaLabel={areaLabel} sections={sections} />
       </aside>
       <div className="flex min-w-0 flex-col">
         <div data-surface={area === "admin" ? "dark" : undefined} className={cn("sticky top-0 z-30 flex h-16 items-center gap-3 px-4 shadow-[0_2px_6px_rgb(48_30_8/0.12)] lg:hidden", theme.topbar)}>
@@ -212,10 +283,10 @@ export function DashboardShell({ area, areaLabel, sections, children }: Dashboar
                 <Menu aria-hidden="true" />
               </IconButton>
             </SheetTrigger>
-            <SheetContent side="left" tone={theme.dark ? "forest" : "paper"} className={cn("overflow-hidden", area === "admin" && "relief-deep")}>
+            <SheetContent side="left" tone="forest" className={cn("overflow-hidden", sidebarArt[area].sheet)}>
               <SheetTitle className="sr-only">{areaLabel}</SheetTitle>
               <SheetDescription className="sr-only">Navegação da área</SheetDescription>
-              <SidebarBody area={area} areaLabel={areaLabel} sections={sections} onNavigate={() => setOpen(false)} layoutKey={`${area}-mobile`} />
+              <SidebarBody area={area} areaLabel={areaLabel} sections={sections} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
           <Brand tone={area === "admin" ? "dark" : "light"} />
@@ -224,7 +295,14 @@ export function DashboardShell({ area, areaLabel, sections, children }: Dashboar
             <AccountMenu tone={area === "admin" ? "dark" : "light"} compact />
           </div>
         </div>
-        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div className={cn("mx-auto w-full max-w-6xl items-center gap-1 px-4 pt-5 sm:px-8", menuPage ? "flex" : "hidden lg:flex")}>
+          {menuPage ? <BackButton area={area} /> : null}
+          <div className="ml-auto hidden items-center gap-1 lg:flex">
+            <NotificationBell />
+            <AccountMenu />
+          </div>
+        </div>
+        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8 sm:py-8 lg:pt-4">
           {children}
         </main>
       </div>

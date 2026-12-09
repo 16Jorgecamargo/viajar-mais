@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createAmenitySchema, type CreateAmenityInput } from "@viajar/contracts";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import type { z } from "zod";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FormAlert, FormField } from "@/components/ui/form-field";
@@ -29,7 +29,17 @@ interface CatalogItemDialogProps {
   onSubmit: (values: CatalogItemValues, handlers: { onError: (error: unknown) => void }) => void;
 }
 
-type FormInput = z.input<typeof createAmenitySchema>;
+const catalogItemSchema = createAmenitySchema.extend({
+  name: z.string().trim().min(2, "Informe o nome com pelo menos 2 caracteres").max(80, "Use no máximo 80 caracteres"),
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Informe o identificador com pelo menos 2 caracteres")
+    .max(120, "Use no máximo 120 caracteres")
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use apenas letras minúsculas, números e hífens"),
+});
+
+type FormInput = z.input<typeof catalogItemSchema>;
 
 const blank: FormInput = { name: "", slug: "", icon: null };
 
@@ -55,7 +65,7 @@ function CatalogItemForm({ title, description, submitLabel, initial, pending, on
     setError,
     setValue,
     formState: { errors },
-  } = useForm<FormInput, unknown, CreateAmenityInput>({ resolver: zodResolver(createAmenitySchema), defaultValues: initial ?? blank });
+  } = useForm<FormInput, unknown, CreateAmenityInput>({ resolver: zodResolver(catalogItemSchema), defaultValues: initial ?? blank });
 
   const submit = handleSubmit((values) => {
     setFormError(null);

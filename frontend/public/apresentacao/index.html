@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="is-booting">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viajar+ | Apresentação do trabalho final</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fira-sans-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/scenery.css">
+  <link rel="stylesheet" href="styles/slides.css">
+  <link rel="stylesheet" href="styles/chrome.css">
+  <link rel="stylesheet" href="styles/tech.css">
+</head>
+<body>
+  <div class="entry" id="entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="entry-hills" aria-hidden="true"><i class="hill hill-leaf"></i><i class="hill hill-moss"></i><i class="hill hill-clay"></i></div>
+    <div class="entry-card">
+      <img class="entry-tree" src="../assets/images/brand-tree.webp" alt="" width="272" height="146">
+      <h1 class="entry-title" id="entryTitle">Viajar+</h1>
+      <p class="entry-text">Apresentação do trabalho final. Use as setas do teclado para avançar.</p>
+      <button class="clay-button" type="button" id="entrySound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        Apresentar com som
+      </button>
+      <button class="link-button" type="button" id="entryMute">Apresentar sem som</button>
+    </div>
+  </div>
+
+  <div class="viewport" id="viewport">
+    <main class="deck" id="deck" aria-live="polite">
+
+      <section class="slide slide-cover" data-title="Abertura" data-bed="forest" aria-label="Abertura">
+        <div class="sky" aria-hidden="true">
+          <img class="cover-sun" data-fx="sunrise" data-at="0" src="../assets/images/layer-sun.webp" alt="" width="480" height="480">
+          <div class="cloud cloud-a" data-fx="cloud" data-at="500"><img src="../assets/images/journey/cloud.webp" alt="" width="472" height="184"></div>
+          <div class="cloud cloud-b" data-fx="cloud" data-at="650"><img src="../assets/images/journey/cloud.webp" alt="" width="472" height="184"></div>
+          <div class="cloud cloud-c" data-fx="cloud" data-at="800"><img src="../assets/images/layer-cloud2.webp" alt="" width="312" height="100"></div>
+          <img class="cover-range" data-fx="hill" data-at="120" src="../assets/images/journey/dusk-range.webp" alt="" width="3000" height="376">
+          <img class="cover-tree cover-tree-a" data-fx="hill" data-at="260" src="../assets/images/layer-left.webp" alt="" width="320" height="208">
+          <img class="cover-tree cover-tree-b" data-fx="hill" data-at="300" src="../assets/images/layer-right.webp" alt="" width="272" height="192">
+          <img class="cover-greenhouse" data-fx="hill" data-at="340" src="../assets/images/layer-green.webp" alt="" width="544" height="296">
+          <i class="hill hill-leaf cover-hill-back" data-fx="hill" data-at="200"></i>
+          <img class="cover-house" data-fx="hill" data-at="420" src="../assets/images/journey/house-full.webp" alt="" width="982" height="408">
+          <i class="hill hill-moss cover-hill-middle" data-fx="hill" data-at="320"></i>
+          <i class="hill hill-deep cover-hill-front" data-fx="hill" data-at="440"></i>
+          <div class="foliage foliage-left" data-fx="sprout" data-at="900"><img src="../assets/images/foliage-left.webp" alt="" width="720" height="620"></div>
+          <div class="foliage foliage-right" data-fx="sproutRight" data-at="1000"><img src="../assets/images/foliage-right.webp" alt="" width="1044" height="780"></div>
+          <div class="flyer cover-flyer" data-flight="cover"></div>
+        </div>
+        <div class="cover-copy">
+          <p class="kicker" data-fx="drop" data-at="700">Trabalho final · CC6PDSW · UTFPR</p>
+          <h2 class="cover-title" data-split data-at="520" data-cue="seed">Viajar+</h2>
+          <p class="cover-text" data-fx="rise" data-at="1250">Sistema de Reserva de Hospedagens e Turismo no Paraná</p>
+          <ul class="cover-tags">
+            <li data-fx="pop" data-at="1500" data-cue="tap">Tema 5</li>
+            <li data-fx="pop" data-at="1580">Hospedagens</li>
+            <li data-fx="pop" data-at="1660">Experiências</li>
+            <li data-fx="pop" data-at="1740">Roteiros</li>
+          </ul>
+          <p class="cover-team" data-fx="rise" data-at="2000">Jorge Daniel Ristow de Camargo · Pedro Luca · Felipe Fonseca</p>
+        </div>
+      </section>
+
+      <section class="slide slide-problem band-forest" data-title="O problema" data-bed="grove" aria-label="O problema">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <img class="problem-leaves" data-fx="sprout" data-at="200" src="../assets/images/journey/leaves.webp" alt="" width="476" height="291">
+        <header class="slide-head on-dark">
+          <p class="kicker" data-fx="drop" data-at="0">01 · O problema</p>
+          <h2 class="slide-title" data-split data-at="120">Viajar pelo Paraná ainda é um quebra-cabeça</h2>
+        </header>
+        <div class="problem-columns">
+          <div class="problem-side">
+            <h3 class="side-label" data-fx="rise" data-at="700">Quem viaja</h3>
+            <ul class="notes">
+              <li class="note note-a" data-fx="toss" data-at="900" data-cue="journey/sheet">Hospedagem procurada em um site</li>
+              <li class="note note-b" data-fx="toss" data-at="1150" data-cue="journey/sheet">Passeios em outro</li>
+              <li class="note note-c" data-fx="toss" data-at="1400" data-cue="journey/sheet">Roteiro em anotações soltas</li>
+            </ul>
+          </div>
+          <div class="problem-side">
+            <h3 class="side-label" data-fx="rise" data-at="1700">Quem recebe</h3>
+            <ul class="notes">
+              <li class="note note-d" data-fx="toss" data-at="1900" data-cue="journey/pencil">Calendário e preço controlados à mão</li>
+              <li class="note note-e" data-fx="toss" data-at="2150" data-cue="journey/sheet">Conflito de datas e overbooking</li>
+              <li class="note note-f" data-fx="toss" data-at="2400" data-cue="journey/sheet">Pouca visibilidade para o pequeno parceiro</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide slide-solution band-paper" data-title="A solução" data-bed="forest" aria-label="A solução">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="solution-map" data-fx="unfold" data-at="200">
+          <img src="../assets/images/journey/state-map.webp" alt="Mapa do Paraná em papel recortado, dividido por regiões" width="2400" height="1735">
+          <img class="map-pin" style="--x: 82%; --y: 52%" data-fx="pin" data-at="1100" data-cue="journey/pin" src="../assets/images/journey/pin.webp" alt="" width="92" height="113">
+          <img class="map-pin" style="--x: 9%; --y: 74%" data-fx="pin" data-at="1300" data-cue="journey/pin" src="../assets/images/journey/pin.webp" alt="" width="92" height="113">
+          <img class="map-pin" style="--x: 57%; --y: 42%" data-fx="pin" data-at="1500" data-cue="journey/pin" src="../assets/images/journey/pin.webp" alt="" width="92" height="113">
+          <img class="map-pin" style="--x: 50%; --y: 16%" data-fx="pin" data-at="1700" data-cue="journey/pin" src="../assets/images/journey/pin.webp" alt="" width="92" height="113">
+          <img class="map-pin" style="--x: 92%; --y: 60%" data-fx="pin" data-at="1900" data-cue="journey/pin" src="../assets/images/journey/pin.webp" alt="" width="92" height="113">
+        </div>
+        <div class="solution-copy">
+          <p class="kicker" data-fx="drop" data-at="0">02 · A solução</p>
+          <h2 class="slide-title" data-split data-at="120">Um só lugar para o Paraná inteiro</h2>
+          <p class="lead" data-fx="rise" data-at="800">Marketplace web e responsivo que junta hospedagens e experiências de parceiros locais, com roteiros, avaliações de quem realmente contratou e um programa simples de fidelidade.</p>
+          <ol class="verbs">
+            <li data-fx="stamp" data-at="1400" data-cue="stamp">Pesquisar</li>
+            <li data-fx="stamp" data-at="1650" data-cue="stamp">Comparar</li>
+            <li data-fx="stamp" data-at="1900" data-cue="stamp">Reservar</li>
+            <li data-fx="stamp" data-at="2150" data-cue="stamp">Organizar</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="slide slide-people band-sunset" data-title="Quem usa" data-bed="mountain" aria-label="Quem usa">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head centered">
+          <p class="kicker" data-fx="drop" data-at="0">03 · Quem usa</p>
+          <h2 class="slide-title" data-split data-at="120">Três áreas, um mesmo sistema</h2>
+        </header>
+        <div class="tag-rope" aria-hidden="true" data-fx="draw" data-at="300"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 30 Q800 130 1600 30"/></svg></div>
+        <ul class="tags">
+          <li class="tag tag-tourist" data-fx="hang" data-at="500" data-cue="buckle">
+            <span class="tag-role">Turista</span>
+            <span class="tag-lines">Reservas e cancelamentos<br>Roteiros por dia<br>Favoritos e avaliações<br>Pagamentos e fidelidade</span>
+          </li>
+          <li class="tag tag-partner" data-fx="hang" data-at="800" data-cue="buckle">
+            <span class="tag-role">Parceiro</span>
+            <span class="tag-lines">Hospedagens e experiências<br>Calendário de vagas<br>Reservas e avaliações<br>Relatórios do negócio</span>
+          </li>
+          <li class="tag tag-admin" data-fx="hang" data-at="1100" data-cue="buckle">
+            <span class="tag-role">Administração</span>
+            <span class="tag-lines">Usuários e parceiros<br>Moderação de anúncios<br>Transações e relatórios<br>Trilha de auditoria</span>
+          </li>
+        </ul>
+        <p class="people-foot" data-fx="rise" data-at="1700">E o visitante navega, pesquisa e monta a viagem sem precisar de conta.</p>
+      </section>
+
+      <section class="slide slide-search-flow band-paper" data-title="Como funciona" data-bed="forest" aria-label="Como funciona uma busca">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">04 · Como funciona</p>
+          <h2 class="slide-title" data-split data-at="120">Uma busca, do clique ao banco</h2>
+        </header>
+        <p class="lane-band lane-front" data-fx="rise" data-at="400">Front-end · Next.js</p>
+        <p class="lane-band lane-back" data-fx="rise" data-at="1700">Back-end · NestJS</p>
+        <svg class="links" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path data-fx="draw" data-at="800" d="M520 420 H580"/>
+          <path data-fx="draw" data-at="1100" d="M960 420 H1020"/>
+          <path data-fx="draw" data-at="1400" d="M1210 500 C1210 600 1210 620 1210 700"/>
+          <path data-fx="draw" data-at="2000" d="M1020 780 H960"/>
+          <path data-fx="draw" data-at="2300" d="M580 780 H520"/>
+          <path class="link-alt" data-fx="draw" data-at="2600" data-dur="1200" d="M1400 800 C1560 800 1610 700 1610 500"/>
+        </svg>
+        <div class="box flow-step search-step" style="left:140px;top:340px" data-fx="pop" data-at="600" data-cue="journey/plop"><i>1</i><b>Filtros na URL</b><small>Destino, datas e hóspedes ficam no endereço, então o link pode ser compartilhado</small></div>
+        <div class="box flow-step search-step" style="left:580px;top:340px" data-fx="pop" data-at="900" data-cue="journey/plop"><i>2</i><b>Hook de busca</b><small>TanStack Query guarda o cache por filtro e mantém a lista anterior enquanto carrega</small></div>
+        <div class="box flow-step search-step" style="left:1020px;top:340px" data-fx="pop" data-at="1200" data-cue="journey/plop"><i>3</i><b>api.ts</b><small>Axios chama GET /api/v1/search no mesmo domínio</small></div>
+        <div class="box flow-step search-step search-back" style="left:1020px;top:700px" data-fx="pop" data-at="1600" data-cue="journey/plop"><i>4</i><b>SearchController</b><small>searchQuerySchema valida tipo, datas, preço, hóspedes e comodidades</small></div>
+        <div class="box flow-step search-step search-back" style="left:580px;top:700px" data-fx="pop" data-at="1900" data-cue="journey/plop"><i>5</i><b>SearchService</b><small>Consulta hospedagens e experiências em paralelo com Promise.all</small></div>
+        <div class="box flow-step search-step search-back" style="left:140px;top:700px" data-fx="pop" data-at="2200" data-cue="journey/plop"><i>6</i><b>Repositórios</b><small>TypeORM filtra só o que tem vaga nas datas, ordena e pagina</small></div>
+        <div class="box flow-step search-step search-result" style="left:1440px;top:340px" data-fx="stamp" data-at="2900" data-cue="stamp"><i>7</i><b>Vitrine</b><small>Cartões com totais por tipo e estados de carregando, vazio e erro</small></div>
+        <p class="flow-note" style="left:1450px;top:830px;width:340px" data-fx="rise" data-at="3200">A resposta volta no formato do contrato e cai no cache do passo 2, que desenha a vitrine.</p>
+      </section>
+
+      <section class="slide slide-architecture band-paper" data-title="Arquitetura" data-bed="cafe" aria-label="Arquitetura">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">05 · Arquitetura</p>
+          <h2 class="slide-title" data-split data-at="120">Monorepo com contrato compartilhado</h2>
+        </header>
+        <div class="diagram">
+          <svg class="wires" viewBox="0 0 1700 640" aria-hidden="true">
+            <path data-fx="draw" data-at="900" data-cue="journey/pencil" d="M250 250 H520"/>
+            <path data-fx="draw" data-at="1300" data-cue="journey/pencil" d="M840 250 H1110"/>
+            <path data-fx="draw" data-at="1700" d="M680 400 V470 H1270 V400"/>
+            <path data-fx="draw" data-at="2000" d="M1270 400 V560"/>
+            <path data-fx="draw" data-at="2100" d="M1430 250 C1490 250 1480 115 1520 115"/>
+            <path data-fx="draw" data-at="2200" d="M1430 300 C1490 300 1480 425 1520 425"/>
+          </svg>
+          <div class="node node-browser" data-fx="pop" data-at="400" data-cue="journey/plop"><b>Navegador</b><small>Desktop e celular</small></div>
+          <div class="node node-front" data-fx="pop" data-at="700" data-cue="journey/plop"><b>Next.js 16</b><small>App Router · proxy /api · React 19</small></div>
+          <div class="node node-back" data-fx="pop" data-at="1100" data-cue="journey/plop"><b>NestJS 11</b><small>/api/v1 · Swagger · 22 módulos</small></div>
+          <div class="node node-contracts" data-fx="pop" data-at="1600" data-cue="journey/plop"><b>@viajar/contracts</b><small>Schemas Zod usados nas duas pontas</small></div>
+          <div class="node node-db" data-fx="pop" data-at="1950" data-cue="journey/plop"><b>SQLite</b><small>TypeORM · migrations · seed</small></div>
+          <div class="node node-mail" data-fx="pop" data-at="2150" data-cue="journey/plop"><b>Mailpit</b><small>E-mail local</small></div>
+          <div class="node node-push" data-fx="pop" data-at="2250" data-cue="journey/plop"><b>ntfy</b><small>Push local</small></div>
+        </div>
+        <p class="diagram-foot" data-fx="rise" data-at="2600">Tudo sobe com um comando: <code>docker compose up --build</code></p>
+      </section>
+
+      <section class="slide slide-stack band-moss" data-title="Tecnologias" data-bed="cafe" aria-label="Tecnologias">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head on-dark">
+          <p class="kicker" data-fx="drop" data-at="0">06 · Tecnologias</p>
+          <h2 class="slide-title" data-split data-at="120">Ferramentas escolhidas a dedo</h2>
+        </header>
+        <div class="shelves">
+          <div class="shelf">
+            <h3 data-fx="rise" data-at="500">Front-end</h3>
+            <ul>
+              <li data-fx="drop" data-at="650" data-cue="journey/plop">Next.js 16</li><li data-fx="drop" data-at="720">React 19</li><li data-fx="drop" data-at="790">TypeScript</li><li data-fx="drop" data-at="860">Tailwind CSS 4</li><li data-fx="drop" data-at="930">TanStack Query</li><li data-fx="drop" data-at="1000">Zustand</li><li data-fx="drop" data-at="1070">Motion</li>
+            </ul>
+          </div>
+          <div class="shelf">
+            <h3 data-fx="rise" data-at="1100">Back-end</h3>
+            <ul>
+              <li data-fx="drop" data-at="1250" data-cue="journey/plop">NestJS 11</li><li data-fx="drop" data-at="1320">TypeORM</li><li data-fx="drop" data-at="1390">SQLite</li><li data-fx="drop" data-at="1460">JWT + bcrypt</li><li data-fx="drop" data-at="1530">Swagger</li><li data-fx="drop" data-at="1600">Zod</li>
+            </ul>
+          </div>
+          <div class="shelf">
+            <h3 data-fx="rise" data-at="1650">Qualidade e entrega</h3>
+            <ul>
+              <li data-fx="drop" data-at="1800" data-cue="journey/plop">Jest</li><li data-fx="drop" data-at="1870">Supertest</li><li data-fx="drop" data-at="1940">Playwright</li><li data-fx="drop" data-at="2010">Docker Compose</li><li data-fx="drop" data-at="2080">Vercel</li>
+            </ul>
+          </div>
+        </div>
+        <i class="hill hill-deep slide-floor" aria-hidden="true"></i>
+      </section>
+
+      <section class="slide slide-contract band-sky" data-title="Contrato compartilhado" data-bed="cafe" aria-label="Contrato compartilhado">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">07 · Contrato compartilhado</p>
+          <h2 class="slide-title" data-split data-at="120">Um schema Zod, duas pontas</h2>
+        </header>
+        <figure class="code-card" style="left:500px;top:320px;width:920px" data-fx="unfold" data-at="500" data-cue="journey/page">
+          <figcaption>packages/contracts/src/auth.ts</figcaption>
+<pre><code><span class="k">export const</span> loginSchema = z.<span class="f">object</span>({
+  email: emailSchema,
+  password: z.<span class="f">string</span>().<span class="f">min</span>(1, <span class="s">'Informe sua senha'</span>).<span class="f">max</span>(72),
+});</code></pre>
+        </figure>
+        <svg class="links" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path data-fx="draw" data-at="1100" data-cue="journey/pencil" d="M800 568 C800 620 530 612 530 664"/>
+          <path data-fx="draw" data-at="1300" d="M1120 568 C1120 620 1390 612 1390 664"/>
+        </svg>
+        <figure class="code-card code-light" style="left:120px;top:670px;width:820px" data-fx="rise" data-at="1500">
+          <figcaption>Front-end · login-form.tsx</figcaption>
+<pre><code><span class="f">useForm</span>&lt;LoginInput&gt;({ resolver: <span class="f">zodResolver</span>(loginSchema) })</code></pre>
+          <p>Mostra o erro em português antes de enviar.</p>
+        </figure>
+        <figure class="code-card code-light" style="left:980px;top:670px;width:820px" data-fx="rise" data-at="1700">
+          <figcaption>Back-end · auth.dto.ts</figcaption>
+<pre><code><span class="k">class</span> LoginDto <span class="k">extends</span> <span class="f">createZodDto</span>(loginSchema) {}</code></pre>
+          <p>O ZodValidationPipe valida e o Swagger documenta sozinho.</p>
+        </figure>
+        <p class="slide-foot" data-fx="rise" data-at="2100">21 arquivos de contrato por domínio · o mesmo tipo TypeScript no formulário, na API e na documentação</p>
+      </section>
+
+      <section class="slide slide-request band-paper" data-title="Back-end: requisição" data-bed="cafe" aria-label="O caminho de uma requisição no back-end">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <img class="deck-art art-backend" data-fx="bloom" data-at="300" src="art/deck-backend.webp" alt="" width="1024" height="1024">
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">08 · Back-end</p>
+          <h2 class="slide-title" data-split data-at="120">O caminho de uma requisição</h2>
+        </header>
+        <svg class="links" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path data-fx="draw" data-at="600" data-dur="2600" data-cue="journey/pencil" d="M140 435 H1780"/>
+          <path data-fx="draw" data-at="3000" data-dur="1200" d="M1685 525 C1685 610 1640 700 1560 700"/>
+          <path data-fx="draw" data-at="3300" data-dur="1400" d="M1200 700 H380"/>
+        </svg>
+        <ol class="pipe">
+          <li class="box pipe-step" style="left:120px" data-fx="drop" data-at="700" data-cue="journey/plop"><b>Throttler</b><small>Limite de requisições por IP</small></li>
+          <li class="box pipe-step" style="left:330px" data-fx="drop" data-at="950"><b>Trava de escrita</b><small>POST, PATCH e DELETE em fila</small></li>
+          <li class="box pipe-step" style="left:540px" data-fx="drop" data-at="1200" data-cue="journey/plop"><b>JwtAuthGuard</b><small>Lê o cookie vj_access</small></li>
+          <li class="box pipe-step" style="left:750px" data-fx="drop" data-at="1450"><b>RolesGuard</b><small>Turista, parceiro ou admin</small></li>
+          <li class="box pipe-step" style="left:960px" data-fx="drop" data-at="1700" data-cue="journey/plop"><b>Zod Pipe</b><small>Valida corpo e query</small></li>
+          <li class="box pipe-step pipe-strong" style="left:1170px" data-fx="drop" data-at="1950"><b>Controller</b><small>Rota em /api/v1</small></li>
+          <li class="box pipe-step pipe-strong" style="left:1380px" data-fx="drop" data-at="2200" data-cue="journey/plop"><b>Service</b><small>Regras de negócio</small></li>
+          <li class="box pipe-step pipe-strong" style="left:1590px" data-fx="drop" data-at="2450"><b>Repository</b><small>TypeORM e SQLite</small></li>
+        </ol>
+        <ol class="pipe pipe-back">
+          <li class="box pipe-return" style="left:1200px" data-fx="rise" data-at="3100" data-cue="journey/plop"><b>Serializer</b><small>Resposta no formato do contrato</small></li>
+          <li class="box pipe-return" style="left:800px" data-fx="rise" data-at="3400"><b>Auditoria</b><small>Registra ações administrativas</small></li>
+          <li class="box pipe-return" style="left:400px" data-fx="rise" data-at="3700" data-cue="journey/plop"><b>Filtro de erros</b><small>Sempre { error: { code, message } }</small></li>
+        </ol>
+        <p class="pipe-label pipe-label-in" data-fx="rise" data-at="500">Ida</p>
+        <p class="pipe-label pipe-label-out" data-fx="rise" data-at="3000">Volta</p>
+        <ul class="modules" data-fx="rise" data-at="4000">
+          <li>auth</li><li>users</li><li>partners</li><li>geo</li><li>catalog</li><li>lodging</li><li>experiences</li><li>search</li><li>reservations</li><li>payments</li><li>reviews</li><li>favorites</li><li>itineraries</li><li>loyalty</li><li>recommendations</li><li>notifications</li><li>content</li><li>media</li><li>partner-dashboard</li><li>admin</li><li>audit</li><li>health</li>
+        </ul>
+      </section>
+
+      <section class="slide slide-booking band-sunset" data-title="Back-end: reserva" data-bed="mountain" aria-label="Fluxo da reserva no back-end">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">09 · Back-end</p>
+          <h2 class="slide-title" data-split data-at="120">O fluxo de uma reserva</h2>
+        </header>
+        <svg class="links" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path data-fx="draw" data-at="700" d="M400 400 H460"/>
+          <path data-fx="draw" data-at="1000" d="M760 400 H840"/>
+          <path data-fx="draw" data-at="1300" d="M1020 400 H1100"/>
+          <path data-fx="draw" data-at="1600" d="M1400 400 H1470"/>
+          <path data-fx="draw" data-at="1900" d="M1620 470 V640"/>
+          <path data-fx="draw" data-at="2300" d="M1530 730 H1400"/>
+          <path data-fx="draw" data-at="2600" d="M1100 730 H1030"/>
+          <path data-fx="draw" data-at="2900" d="M730 730 H660"/>
+          <path data-fx="draw" data-at="3200" d="M360 730 H300"/>
+          <path class="link-alt" data-fx="draw" data-at="1300" d="M930 490 V515"/>
+          <path class="link-alt" data-fx="draw" data-at="1700" d="M1250 470 V515"/>
+          <path class="link-alt" data-fx="draw" data-at="2300" d="M1620 820 V860"/>
+        </svg>
+        <div class="box flow-step" style="left:100px;top:330px;width:300px" data-fx="pop" data-at="500" data-cue="journey/plop"><b>Cotar</b><small>Preço do período, sem gravar nada</small></div>
+        <div class="box flow-step" style="left:460px;top:330px;width:300px" data-fx="pop" data-at="800" data-cue="journey/plop"><b>Criar reserva</b><small>Transação em série e chave de idempotência</small></div>
+        <div class="flow-decision" style="left:840px;top:310px" data-fx="pop" data-at="1100"><span>Há vaga? Cupom válido?</span></div>
+        <div class="box flow-step flow-wait" style="left:1100px;top:330px;width:300px" data-fx="pop" data-at="1400" data-cue="journey/tick"><b>Aguardando pagamento</b><small>Segura a vaga por 15 minutos</small></div>
+        <div class="box flow-step" style="left:1470px;top:330px;width:300px" data-fx="pop" data-at="1700" data-cue="journey/plop"><b>Pagar</b><small>Cartão de demonstração ou Pix simulado</small></div>
+        <div class="flow-decision" style="left:1530px;top:640px" data-fx="pop" data-at="2000"><span>Aprovado?</span></div>
+        <div class="box flow-step flow-ok" style="left:1100px;top:660px;width:300px" data-fx="stamp" data-at="2400" data-cue="stamp"><b>Confirmada</b><small>Comprovante digital gerado</small></div>
+        <div class="box flow-step" style="left:730px;top:660px;width:300px" data-fx="pop" data-at="2700" data-cue="journey/plop"><b>Avisos</b><small>Turista por e-mail e push, parceiro no painel</small></div>
+        <div class="box flow-step" style="left:360px;top:660px;width:300px" data-fx="pop" data-at="3000" data-cue="journey/plop"><b>Concluída</b><small>Job de hora em hora após a data</small></div>
+        <div class="box flow-step" style="left:20px;top:660px;width:280px" data-fx="pop" data-at="3300" data-cue="journey/grow"><b>Pontos e avaliação</b><small>Fidelidade e avaliação liberadas</small></div>
+        <p class="flow-note" style="left:800px;top:522px;width:260px" data-fx="rise" data-at="1500">Não: 409 ou 422 com o motivo</p>
+        <p class="flow-note" style="left:1120px;top:522px;width:260px" data-fx="rise" data-at="1800">Sem pagamento: expira e devolve a vaga (job a cada minuto)</p>
+        <p class="flow-note" style="left:1490px;top:870px;width:270px" data-fx="rise" data-at="2400">Não: recusado, tente outro cartão</p>
+        <p class="slide-foot" data-fx="rise" data-at="3700">Cancelamento devolve o valor conforme a política (flexível, moderada ou rígida) e libera as datas.</p>
+      </section>
+
+      <section class="slide slide-session band-forest" data-title="Sessão" data-bed="grove" aria-label="Sessão e autenticação">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head on-dark">
+          <p class="kicker" data-fx="drop" data-at="0">10 · Back-end</p>
+          <h2 class="slide-title" data-split data-at="120">Sessão com cookies e renovação</h2>
+        </header>
+        <div class="lanes">
+          <p class="lane-head" style="left:180px" data-fx="drop" data-at="400">Navegador</p>
+          <p class="lane-head" style="left:820px" data-fx="drop" data-at="500">Next.js · /api</p>
+          <p class="lane-head" style="left:1460px" data-fx="drop" data-at="600">NestJS e banco</p>
+          <i class="lane-line" style="left:320px" data-fx="grow" data-at="600"></i>
+          <i class="lane-line" style="left:960px" data-fx="grow" data-at="700"></i>
+          <i class="lane-line" style="left:1600px" data-fx="grow" data-at="800"></i>
+        </div>
+        <ol class="messages">
+          <li class="msg msg-right" style="top:420px" data-fx="msgRight" data-at="1000" data-cue="tab"><span>POST /auth/login com e-mail e senha</span></li>
+          <li class="msg msg-self" style="top:495px" data-fx="rise" data-at="1500"><span>bcrypt confere a senha · refresh salvo como hash</span></li>
+          <li class="msg msg-left" style="top:570px" data-fx="msgLeft" data-at="2000" data-cue="tab"><span>Cookies httpOnly: vj_access (JWT, 15 min) e vj_refresh (7 dias)</span></li>
+          <li class="msg msg-right" style="top:645px" data-fx="msgRight" data-at="2600"><span>GET /reservations → 200</span></li>
+          <li class="msg msg-left msg-warn" style="top:720px" data-fx="msgLeft" data-at="3100" data-cue="close"><span>Depois de 15 min → 401</span></li>
+          <li class="msg msg-right" style="top:795px" data-fx="msgRight" data-at="3600" data-cue="tab"><span>Axios chama /auth/refresh uma única vez</span></li>
+          <li class="msg msg-left" style="top:870px" data-fx="msgLeft" data-at="4100"><span>Refresh novo, o antigo é revogado</span></li>
+          <li class="msg msg-right msg-ok" style="top:945px" data-fx="msgRight" data-at="4600" data-cue="journey/plop"><span>Repete a chamada original → 200</span></li>
+        </ol>
+      </section>
+
+      <section class="slide slide-database band-paper" data-title="Banco de dados" data-bed="cafe" aria-label="Banco de dados">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <img class="deck-art art-database" data-fx="bloom" data-at="300" src="art/deck-database.webp" alt="" width="1024" height="1024">
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">11 · Banco de dados</p>
+          <h2 class="slide-title" data-split data-at="120">40 entidades em cinco grupos</h2>
+        </header>
+        <div class="clusters">
+          <section class="box cluster" data-fx="pop" data-at="700" data-cue="journey/plop"><h3>Pessoas e acesso</h3><p>User · UserProfile · Role · Permission · PartnerProfile · RefreshToken · PasswordResetToken · UserInterest</p></section>
+          <section class="box cluster" data-fx="pop" data-at="900" data-cue="journey/plop"><h3>Catálogo do Paraná</h3><p>Region · Destination · PointOfInterest · Category · Amenity · Accommodation · AccommodationUnit · Availability · Experience · ExperienceSession · fotos</p></section>
+          <section class="box cluster" data-fx="pop" data-at="1100" data-cue="journey/plop"><h3>Reservas e pagamentos</h3><p>Reservation · ReservationItem · PaymentTransaction · Receipt · Coupon · Promotion</p></section>
+          <section class="box cluster" data-fx="pop" data-at="1300" data-cue="journey/plop"><h3>Engajamento</h3><p>Review · ReviewReport · Favorite · TravelItinerary · ItineraryDay · ItineraryItem · LoyaltyAccount · LoyaltyTransaction · Benefit · Notification</p></section>
+          <section class="box cluster" data-fx="pop" data-at="1500" data-cue="journey/plop"><h3>Operação</h3><p>AuditLog · Article · NewsletterSubscription</p></section>
+        </div>
+        <p class="slide-foot" data-fx="rise" data-at="1900">TypeORM com migrations versionadas · SQLite em modo WAL · seed idempotente com regiões, destinos e anúncios do Paraná</p>
+      </section>
+
+      <section class="slide slide-frontend band-sky" data-title="Front-end" data-bed="forest" aria-label="Organização do front-end">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <img class="deck-art art-frontend" data-fx="bloom" data-at="300" src="art/deck-frontend.webp" alt="" width="1024" height="1024">
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">12 · Front-end</p>
+          <h2 class="slide-title" data-split data-at="120">Organizado por domínio</h2>
+        </header>
+        <figure class="code-card tree-card" style="left:120px;top:320px;width:780px" data-fx="unfold" data-at="500" data-cue="journey/page">
+          <figcaption>frontend/src</figcaption>
+<pre><code>app/              <span class="c">rotas do App Router</span>
+  (public) (auth) conta/ parceiro/ admin/
+features/         <span class="c">35 domínios</span>
+  reservations/
+    api.ts        <span class="c">chamadas Axios</span>
+    hooks.ts      <span class="c">TanStack Query</span>
+    components/
+components/       <span class="c">ui, shell e arte</span>
+stores/           <span class="c">Zustand: sessão</span>
+proxy.ts          <span class="c">guarda de rota por papel</span></code></pre>
+        </figure>
+        <svg class="links" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path data-fx="draw" data-at="1200" d="M1220 425 V455"/>
+          <path data-fx="draw" data-at="1500" d="M1220 555 V585"/>
+          <path data-fx="draw" data-at="1800" d="M1220 685 V715"/>
+          <path data-fx="draw" data-at="2100" d="M1220 815 V845"/>
+          <path class="link-alt" data-fx="draw" data-at="2600" d="M1440 900 C1560 900 1560 380 1440 380"/>
+        </svg>
+        <div class="box chain-step" style="left:1000px;top:325px" data-fx="pop" data-at="1000" data-cue="journey/plop"><b>Componente</b><small>Tela com estados de carregando, vazio e erro</small></div>
+        <div class="box chain-step" style="left:1000px;top:455px" data-fx="pop" data-at="1300" data-cue="journey/plop"><b>Hook</b><small>useQuery e useMutation com cache</small></div>
+        <div class="box chain-step" style="left:1000px;top:585px" data-fx="pop" data-at="1600" data-cue="journey/plop"><b>api.ts</b><small>Axios com renovação automática de sessão</small></div>
+        <div class="box chain-step" style="left:1000px;top:715px" data-fx="pop" data-at="1900" data-cue="journey/plop"><b>/api/v1</b><small>Rewrite do Next: mesmo domínio, cookies próprios</small></div>
+        <div class="box chain-step chain-dark" style="left:1000px;top:845px" data-fx="pop" data-at="2200" data-cue="journey/plop"><b>NestJS</b><small>Resposta validada pelo contrato</small></div>
+        <p class="flow-note" style="left:1590px;top:600px;width:210px" data-fx="rise" data-at="2800">Ao salvar, o cache é invalidado e a tela se atualiza</p>
+      </section>
+
+      <section class="slide slide-identity band-sky" data-title="Landing e aplicação" data-bed="forest" aria-label="Landing e aplicação">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="identity-copy">
+          <p class="kicker" data-fx="drop" data-at="0">13 · Front-end</p>
+          <h2 class="slide-title" data-split data-at="120">Landing e app, mesma identidade</h2>
+          <ul class="bullets">
+            <li data-fx="rise" data-at="800"><b>Landing:</b> HTML, CSS e JavaScript puros, 48 módulos, cena em WebGL e sons com Web Audio</li>
+            <li data-fx="rise" data-at="950"><b>Aplicação:</b> React 19 e Tailwind 4 com os mesmos tokens de cor, papel e tipografia</li>
+            <li data-fx="rise" data-at="1100"><b>Movimento:</b> motion/react e a gralha animada asa por asa</li>
+            <li data-fx="rise" data-at="1250"><b>Acessível:</b> respeita o movimento reduzido e o foco do teclado</li>
+          </ul>
+        </div>
+        <div class="seasons" data-fx="hill" data-at="300" data-cycle="2600">
+          <img class="is-current" src="../assets/images/journey/season-spring.webp" alt="Paisagem do Paraná na primavera" width="1900" height="717" data-cue="journey/grow">
+          <img src="../assets/images/journey/season-summer.webp" alt="Paisagem do Paraná no verão" width="1900" height="717" data-cue="journey/gust">
+          <img src="../assets/images/journey/season-autumn.webp" alt="Paisagem do Paraná no outono" width="1900" height="717" data-cue="journey/gust">
+          <img src="../assets/images/journey/season-winter.webp" alt="Paisagem do Paraná no inverno" width="1900" height="717" data-cue="journey/frost">
+        </div>
+        <div class="flyer identity-flyer" data-flight="identity"></div>
+      </section>
+
+      <section class="slide slide-showcase band-paper" data-title="A vitrine" data-bed="forest" aria-label="A vitrine pública">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">14 · A vitrine</p>
+          <h2 class="slide-title" data-split data-at="120">Landing ilustrada, busca de verdade</h2>
+        </header>
+        <figure class="screen screen-main" data-fx="unfold" data-at="500" data-cue="flick">
+          <img src="screens/landing.webp" alt="Landing do Viajar+ com a busca de hospedagens" width="1440" height="900">
+        </figure>
+        <figure class="screen screen-side" data-fx="unfold" data-at="800" data-cue="flick">
+          <img src="screens/search.webp" alt="Resultados de busca de hospedagens com filtros" width="1440" height="900">
+        </figure>
+        <ul class="callouts">
+          <li data-fx="rise" data-at="1300">Abertura em papel recortado, com som opcional</li>
+          <li data-fx="rise" data-at="1450">Destinos, hospedagens, experiências, roteiros e blog</li>
+          <li data-fx="rise" data-at="1600">Filtros por preço, avaliação, tipo, hóspedes e período</li>
+        </ul>
+      </section>
+
+      <section class="slide slide-panels band-forest" data-title="Os painéis" data-bed="grove" aria-label="Os três painéis">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head on-dark centered">
+          <p class="kicker" data-fx="drop" data-at="0">15 · Os painéis</p>
+          <h2 class="slide-title" data-split data-at="120">Cada perfil com a sua área</h2>
+        </header>
+        <div class="fan">
+          <figure class="fan-card fan-left" data-fx="deal" data-at="500" data-cue="flick">
+            <img src="screens/account.webp" alt="Painel do turista" width="1440" height="900">
+            <figcaption>Turista</figcaption>
+          </figure>
+          <figure class="fan-card fan-center" data-fx="deal" data-at="750" data-cue="flick">
+            <img src="screens/partner.webp" alt="Painel do parceiro" width="1440" height="900">
+            <figcaption>Parceiro</figcaption>
+          </figure>
+          <figure class="fan-card fan-right" data-fx="deal" data-at="1000" data-cue="flick">
+            <img src="screens/admin.webp" alt="Painel da administração" width="1440" height="900">
+            <figcaption>Administração</figcaption>
+          </figure>
+        </div>
+        <i class="hill hill-leaf slide-floor" aria-hidden="true"></i>
+      </section>
+
+      <section class="slide slide-security band-paper" data-title="Segurança" data-bed="mountain" aria-label="Segurança e regras">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <img class="security-compass" data-fx="spinIn" data-at="200" src="../assets/images/journey/compass.webp" alt="" width="420" height="498">
+        <div class="security-copy">
+          <header class="slide-head">
+            <p class="kicker" data-fx="drop" data-at="0">16 · Segurança e regras</p>
+            <h2 class="slide-title" data-split data-at="120">Confiança em cada passo</h2>
+          </header>
+          <ul class="seals">
+            <li data-fx="seal" data-at="700" data-cue="stamp"><b>Sessão protegida</b><span>Cookies httpOnly e refresh token rotativo</span></li>
+            <li data-fx="seal" data-at="950" data-cue="stamp"><b>Senhas com bcrypt</b><span>Nunca guardadas em texto</span></li>
+            <li data-fx="seal" data-at="1200" data-cue="stamp"><b>Permissões por perfil</b><span>Guards no back e rotas protegidas no front</span></li>
+            <li data-fx="seal" data-at="1450" data-cue="stamp"><b>Limite de tentativas</b><span>Login e cadastro com rate limit</span></li>
+            <li data-fx="seal" data-at="1700" data-cue="stamp"><b>Validação dupla</b><span>O mesmo schema Zod no formulário e na API</span></li>
+            <li data-fx="seal" data-at="1950" data-cue="stamp"><b>Auditoria</b><span>Ações administrativas registradas</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide slide-quality band-paper" data-title="Qualidade" data-bed="forest" aria-label="Qualidade e testes">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <img class="deck-art art-quality" data-fx="bloom" data-at="300" src="art/deck-quality.webp" alt="" width="1024" height="1024">
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">17 · Qualidade</p>
+          <h2 class="slide-title" data-split data-at="120">Testado em três camadas</h2>
+        </header>
+        <div class="pyramid">
+          <div class="tier tier-top" data-fx="drop" data-at="1300" data-cue="journey/plop"><b>82</b><span>execuções Playwright<br>41 cenários × desktop e celular</span></div>
+          <div class="tier tier-mid" data-fx="drop" data-at="1000" data-cue="journey/plop"><b>128</b><span>testes e2e da API com Supertest</span></div>
+          <div class="tier tier-base" data-fx="drop" data-at="700" data-cue="journey/plop"><b>87</b><span>testes unitários com Jest</span></div>
+        </div>
+        <ul class="quality-list">
+          <li data-fx="seal" data-at="1700" data-cue="stamp"><b>Todos os botões clicados</b><span>Três frentes de QA em 1440 e 375 px, uma por área</span></li>
+          <li data-fx="seal" data-at="1950" data-cue="stamp"><b>Bugs corrigidos com teste</b><span>Cada correção ganhou um teste de regressão</span></li>
+          <li data-fx="seal" data-at="2200" data-cue="stamp"><b>Build limpo</b><span>tsc, ESLint e next build sem erros</span></li>
+        </ul>
+      </section>
+
+      <section class="slide slide-delivery band-sky" data-title="Entrega" data-bed="mountain" aria-label="Entrega e implantação">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head">
+          <p class="kicker" data-fx="drop" data-at="0">18 · Entrega</p>
+          <h2 class="slide-title" data-split data-at="120">Roda com um comando ou no navegador</h2>
+        </header>
+        <section class="box deploy-panel" style="left:120px" data-fx="unfold" data-at="500" data-cue="journey/page">
+          <h3>Docker Compose</h3>
+          <code class="deploy-cmd">docker compose up --build</code>
+          <ul class="containers">
+            <li data-fx="pop" data-at="1000" data-cue="journey/plop"><b>frontend</b><small>Next.js · :3000</small></li>
+            <li data-fx="pop" data-at="1150"><b>backend</b><small>Migra e semeia ao subir · :3333</small></li>
+            <li data-fx="pop" data-at="1300"><b>mailpit</b><small>Caixa de e-mail · :8025</small></li>
+            <li data-fx="pop" data-at="1450"><b>ntfy</b><small>Push no navegador · :8080</small></li>
+          </ul>
+        </section>
+        <section class="box deploy-panel" style="left:990px" data-fx="unfold" data-at="800" data-cue="journey/page">
+          <h3>Vercel, modo demonstração</h3>
+          <ol class="deploy-chain">
+            <li data-fx="pop" data-at="1700" data-cue="journey/plop"><b>viajar-mais</b><small>Next.js com rewrite de /api</small></li>
+            <li data-fx="pop" data-at="1950"><b>viajar-mais-api</b><small>NestJS como função serverless</small></li>
+            <li data-fx="pop" data-at="2200"><b>SQLite semeado no build</b><small>Copiado para /tmp a cada partida</small></li>
+          </ol>
+        </section>
+        <img class="delivery-train" data-fx="trainIn" data-at="2600" data-cue="journey/horn" src="../assets/images/journey/train.webp" alt="" width="2876" height="416">
+        <i class="deploy-rail" aria-hidden="true"></i>
+      </section>
+
+      <section class="slide slide-numbers band-clay" data-title="Em números" data-bed="campfire" aria-label="Em números">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <header class="slide-head on-dark centered">
+          <p class="kicker" data-fx="drop" data-at="0">19 · Em números</p>
+          <h2 class="slide-title" data-split data-at="120">O tamanho do que foi construído</h2>
+        </header>
+        <ul class="counters">
+          <li data-fx="pop" data-at="500"><b data-count="64">0</b><span>telas</span></li>
+          <li data-fx="pop" data-at="700"><b data-count="190">0</b><span>endpoints documentados</span></li>
+          <li data-fx="pop" data-at="900"><b data-count="40">0</b><span>entidades no banco</span></li>
+          <li data-fx="pop" data-at="1100"><b data-count="22">0</b><span>módulos no back-end</span></li>
+          <li class="counter-wide" data-fx="pop" data-at="1300"><b data-count="256">0</b><span>testes automatizados: 87 unitários, 128 e2e da API e 41 cenários Playwright em desktop e celular</span></li>
+        </ul>
+        <i class="hill hill-deep slide-floor" aria-hidden="true"></i>
+      </section>
+
+      <section class="slide slide-demo band-paper" data-title="Demonstração" data-bed="waves" aria-label="Demonstração">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="postcard" data-fx="unfold" data-at="200" data-cue="journey/page">
+          <div class="postcard-left">
+            <p class="kicker">20 · Demonstração</p>
+            <h2 class="slide-title" data-split data-at="500">Experimente agora</h2>
+            <p class="postcard-text" data-fx="rise" data-at="1100">Na tela de entrada há botões para entrar direto com cada conta de demonstração. Todas usam a senha <b>Viajar@2026</b>.</p>
+            <ul class="demo-roles">
+              <li data-fx="pop" data-at="1400" data-cue="tap">Turista</li>
+              <li data-fx="pop" data-at="1480">Hospedagem</li>
+              <li data-fx="pop" data-at="1560">Experiências</li>
+              <li data-fx="pop" data-at="1640">Administração</li>
+            </ul>
+          </div>
+          <div class="postcard-right">
+            <img class="postcard-stamp" data-fx="stamp" data-at="1900" data-cue="stamp" src="../assets/images/journey/stamp.webp" alt="" width="460" height="479">
+            <dl class="address">
+              <div data-fx="write" data-at="2200" data-cue="journey/pencil"><dt>Site</dt><dd>viajar-mais.vercel.app</dd></div>
+              <div data-fx="write" data-at="2500"><dt>API e Swagger</dt><dd>viajar-mais-api.vercel.app/api/docs</dd></div>
+              <div data-fx="write" data-at="2800"><dt>Código</dt><dd>github.com/16Jorgecamargo/viajar-mais</dd></div>
+            </dl>
+            <img class="postcard-mark" data-fx="stamp" data-at="3200" data-cue="stamp" src="../assets/images/journey/postmark.webp" alt="" width="600" height="316">
+          </div>
+        </div>
+      </section>
+
+      <section class="slide slide-farewell band-dusk" data-title="Encerramento" data-bed="crickets" aria-label="Encerramento">
+        <div class="sky" aria-hidden="true">
+          <img class="farewell-sun" data-fx="sunset" data-at="0" src="../assets/images/layer-sun.webp" alt="" width="480" height="480">
+          <img class="farewell-range" data-fx="hill" data-at="150" src="../assets/images/journey/dusk-range.webp" alt="" width="3000" height="376">
+          <img class="farewell-araucaria" data-fx="hill" data-at="350" src="../assets/images/journey/landmark-araucaria.webp" alt="" width="474" height="287">
+          <i class="hill hill-leaf farewell-hill-back" data-fx="hill" data-at="250"></i>
+          <i class="hill hill-deep farewell-hill-front" data-fx="hill" data-at="400"></i>
+          <div class="foliage foliage-left" data-fx="sprout" data-at="800"><img src="../assets/images/foliage-left.webp" alt="" width="720" height="620"></div>
+          <div class="foliage foliage-right" data-fx="sproutRight" data-at="900"><img src="../assets/images/foliage-right.webp" alt="" width="1044" height="780"></div>
+          <div class="flyer farewell-flyer" data-flight="farewell"></div>
+        </div>
+        <div class="farewell-copy">
+          <h2 class="farewell-title" data-split data-at="600" data-cue="seed">Obrigado!</h2>
+          <p class="farewell-text" data-fx="rise" data-at="1400">Perguntas?</p>
+          <p class="farewell-sign" data-fx="rise" data-at="1700">Jorge Daniel Ristow de Camargo · Pedro Luca · Felipe Fonseca</p>
+          <p class="farewell-sign farewell-course" data-fx="rise" data-at="1850">Viajar+ · Tema 5 · CC6PDSW · UTFPR · 2026</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <i class="hill hill-clay"></i><i class="hill hill-moss"></i><i class="hill hill-leaf"></i><i class="hill hill-deep"></i>
+  </div>
+
+  <nav class="controls" id="controls" aria-label="Controles da apresentação">
+    <button type="button" class="control" id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+    <div class="trail" id="trail" role="slider" tabindex="0" aria-label="Arraste o pin para escolher o slide" aria-valuemin="1" aria-valuemax="22" aria-valuenow="1"><i class="trail-line"></i><span class="trail-tip" id="trailTip"></span><img class="trail-pin" id="trailPin" src="../assets/images/journey/pin.webp" alt="" width="92" height="113" draggable="false"></div>
+    <p class="counter" id="counter">1 / 22</p>
+    <button type="button" class="control" id="next" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>
+    <button type="button" class="control" id="sound" aria-label="Desligar som" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sound-on" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/><path class="sound-off" d="M4 9v6h4l5 4V5L8 9H4zm15.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z"/></svg></button>
+    <button type="button" class="control" id="fullscreen" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/></svg></button>
+  </nav>
+
+  <p class="deck-toast" id="toast" role="status"></p>
+  <script src="scripts/sound.js"></script>
+  <script src="scripts/effects.js"></script>
+  <script src="scripts/flight.js"></script>
+  <script src="scripts/deck.js"></script>
+</body>
+</html>

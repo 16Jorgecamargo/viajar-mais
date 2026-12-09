@@ -123,3 +123,27 @@ Verificado com Playwright MCP (navegador isolado) nesta sessão.
 - Estouro horizontal em 768 px: nenhum em 11 rotas públicas.
 - `docker compose up --build` do zero: quatro serviços `healthy`, seed automático, login e e-mail verificados.
 - Animação da gralha nas telas do app (`frontend/src/components/art/gralha-flight.tsx`): o pivô da asa estava em `64.45% 25.4%` por ignorar o deslocamento `y=-170` do SVG da landing; corrigido para `64.45% 52.12%` com a mesma rotação de eixo (20°) da landing.
+
+## Teste de todos os botões (09/12/2026, noite)
+
+Três frentes clicaram em cada botão, link, diálogo e menu em 1440 e 375 px, uma por área. Cada frente deixou um spec de regressão: `frontend/e2e/buttons-public-tourist.spec.ts`, `frontend/e2e/buttons-partner.spec.ts` e `frontend/e2e/buttons-admin.spec.ts`. Em nenhum clique o usuário ou a área mudaram sem querer: sino, menu lateral e menu do avatar mantêm a área atual.
+
+Corrigido no frontend:
+- busca da landing com parâmetros que `/explorar` não lia;
+- detalhes de hospedagem e experiência com quartos já removidos (cache de 30 s);
+- botão de fechar do menu móvel coberto pelo conteúdo;
+- diálogo de confirmação que reenviava o formulário de fora (artigo salvo de novo ao excluir);
+- toasts cobrindo os botões dos diálogos no celular;
+- definir a capa sem arrastar;
+- mensagens de validação em inglês;
+- destaque de destino em rascunho;
+- várias mensagens e nomes acessíveis.
+
+Corrigido no backend:
+- `common/database/write-lock.ts`: uma requisição de escrita que nunca terminava segurava a trava global e todo POST seguinte esperava indefinidamente. A trava por requisição agora tem limite de 30 s e registra método e URL quando o limite é atingido (`write-lock.spec.ts`).
+- O parceiro pode editar a resposta de uma avaliação; antes recebia 409.
+- O parceiro é avisado quando uma reserva é paga e quando o viajante cancela uma reserva confirmada.
+- Apagar a foto que era capa de um destino troca a capa pela próxima foto ou a remove.
+- O link da notificação de parceria recusada aponta para `/seja-parceiro`.
+
+Resultado: backend com unitários `87 passed, 87 total` e e2e `128 passed, 128 total`; frontend com `tsc` e `eslint` sem erros.

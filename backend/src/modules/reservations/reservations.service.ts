@@ -273,6 +273,7 @@ export class ReservationsService {
       const reservation = await this.findOwned(user.id, code, manager);
       const now = new Date();
       this.assertCancellable(reservation, now);
+      const wasConfirmed = reservation.status === 'confirmed';
       const paidCents = await this.reservationsRepository.paidCents(reservation.id, manager);
       const decision = refundDecision(
         reservation.cancellationPolicy as CancellationPolicy,
@@ -294,6 +295,19 @@ export class ReservationsService {
         },
         manager,
       );
+      const partnerUserId = listingOf(reservation).partnerUserId;
+      if (wasConfirmed && partnerUserId) {
+        await this.notificationsService.notify(
+          partnerUserId,
+          {
+            type: 'reservation_cancelled',
+            title: 'Reserva cancelada pelo viajante',
+            body: `O viajante cancelou a reserva ${reservation.code} em ${listingOf(reservation).name}. As datas voltaram a ficar livres.`,
+            link: '/parceiro/reservas',
+          },
+          manager,
+        );
+      }
     });
     return this.detail(user, code);
   }

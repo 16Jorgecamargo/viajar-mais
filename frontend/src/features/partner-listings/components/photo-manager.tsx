@@ -13,7 +13,7 @@ import {
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Photo } from "@viajar/contracts";
-import { CircleAlert, GripVertical, ImagePlus, Trash2 } from "lucide-react";
+import { CircleAlert, GripVertical, ImagePlus, Star, Trash2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useRef, useState, type DragEvent } from "react";
 import { toast } from "sonner";
@@ -39,7 +39,7 @@ interface UploadItem {
   error: string | null;
 }
 
-function SortablePhoto({ photo, index, onDelete }: { photo: Photo; index: number; onDelete: (photo: Photo) => void }) {
+function SortablePhoto({ photo, index, onDelete, onMakeCover, busy }: { photo: Photo; index: number; onDelete: (photo: Photo) => void; onMakeCover: (photo: Photo) => void; busy: boolean }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: photo.id });
   return (
     <li
@@ -53,9 +53,16 @@ function SortablePhoto({ photo, index, onDelete }: { photo: Photo; index: number
       <img src={photo.url} alt={photo.alt} className="aspect-[4/3] w-full object-cover" draggable={false} />
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2">
         {index === 0 ? <Badge tone="forest">Capa</Badge> : <span className="rounded-xs bg-cream-50/90 px-2 py-0.5 text-[0.85rem] font-semibold text-ink-soft">{index + 1}</span>}
-        <IconButton label={`Excluir foto ${index + 1}`} size="sm" variant="paper" onClick={() => onDelete(photo)}>
-          <Trash2 aria-hidden="true" />
-        </IconButton>
+        <div className="flex gap-1.5">
+          {index > 0 ? (
+            <IconButton label={`Usar foto ${index + 1} como capa`} size="sm" variant="paper" disabled={busy} onClick={() => onMakeCover(photo)}>
+              <Star aria-hidden="true" />
+            </IconButton>
+          ) : null}
+          <IconButton label={`Excluir foto ${index + 1}`} size="sm" variant="paper" onClick={() => onDelete(photo)}>
+            <Trash2 aria-hidden="true" />
+          </IconButton>
+        </div>
       </div>
       <button
         type="button"
@@ -131,16 +138,22 @@ export function PhotoManager({ kind, listingId }: { kind: ListingKind; listingId
     void handleFiles(event.dataTransfer.files);
   };
 
+  const saveOrder = (next: string[], coverChanged: boolean) => {
+    reorder.mutate(next, {
+      onSuccess: () => toast.success(coverChanged ? "Nova foto de capa definida." : "Ordem das fotos salva."),
+      onError: (error) => toast.error(`${errorMessage(error)} A ordem anterior foi mantida.`),
+    });
+  };
+
+  const makeCover = (photo: Photo) => saveOrder([photo.id, ...photos.filter((item) => item.id !== photo.id).map((item) => item.id)], true);
+
   const onDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
     const from = photos.findIndex((photo) => photo.id === active.id);
     const to = photos.findIndex((photo) => photo.id === over.id);
     if (from < 0 || to < 0) return;
-    const next = arrayMove(photos, from, to).map((photo) => photo.id);
-    reorder.mutate(next, {
-      onSuccess: () => toast.success(to === 0 ? "Nova foto de capa definida." : "Ordem das fotos salva."),
-    });
+    saveOrder(arrayMove(photos, from, to).map((photo) => photo.id), to === 0);
   };
 
   if (query.isPending) {
@@ -228,12 +241,12 @@ export function PhotoManager({ kind, listingId }: { kind: ListingKind; listingId
         <EmptyState compact title="Nenhuma foto ainda" description="Anúncios com pelo menos cinco fotos claras recebem mais reservas. A primeira foto vira a capa." />
       ) : (
         <>
-          <p className="text-[0.95rem] text-ink-muted">Arraste para mudar a ordem. A primeira foto é a capa do anúncio.</p>
+          <p className="text-[0.95rem] text-ink-muted">Arraste para mudar a ordem ou use a estrela para escolher a capa. A primeira foto é a capa do anúncio.</p>
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext items={photos.map((photo) => photo.id)} strategy={rectSortingStrategy}>
               <ul className="grid grid-cols-2 gap-3 md:grid-cols-3" aria-busy={reorder.isPending || undefined}>
                 {photos.map((photo, index) => (
-                  <SortablePhoto key={photo.id} photo={photo} index={index} onDelete={setToDelete} />
+                  <SortablePhoto key={photo.id} photo={photo} index={index} onDelete={setToDelete} onMakeCover={makeCover} busy={reorder.isPending} />
                 ))}
               </ul>
             </SortableContext>

@@ -103,6 +103,19 @@ export class PaymentsService {
         },
         manager,
       );
+      const partnerUserId = listingOf(confirmed).partnerUserId;
+      if (firstConfirmation && partnerUserId) {
+        await this.notificationsService.notify(
+          partnerUserId,
+          {
+            type: 'reservation_confirmed',
+            title: 'Nova reserva confirmada',
+            body: `A reserva ${reservation.code} em ${listingOf(confirmed).name} foi paga e está confirmada.`,
+            link: '/parceiro/reservas',
+          },
+          manager,
+        );
+      }
       return { declined: false, transaction };
     });
     if (outcome.declined) {

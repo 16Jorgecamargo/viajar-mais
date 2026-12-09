@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { GralhaLoader } from "@/components/ui/gralha-loader";
 import { StateIllustration } from "@/components/ui/state-illustration";
+import { useRefreshSessionMutation } from "@/features/auth/hooks";
 import { useMyPartnerQuery } from "@/features/partners/hooks";
 import { partnerStatusMeta } from "@/features/partners/partner-format";
+import { hardNavigate } from "@/lib/navigation";
 import { usePartnerAccess } from "./use-partner-access";
 
 function StatusCard({ children }: { children: ReactNode }) {
@@ -17,6 +19,21 @@ function StatusCard({ children }: { children: ReactNode }) {
     <div className="paper-light mx-auto flex max-w-2xl flex-col items-center gap-5 rounded-sheet border border-cream-500/80 px-6 py-10 text-center shadow-[var(--shadow-paper)] sm:px-10">
       {children}
     </div>
+  );
+}
+
+function RefreshAccessButton() {
+  const pathname = usePathname();
+  const refresh = useRefreshSessionMutation();
+  return (
+    <Button
+      variant="paper"
+      loading={refresh.isPending}
+      loadingText="Atualizando…"
+      onClick={() => refresh.mutate(undefined, { onError: () => hardNavigate(`/entrar?next=${encodeURIComponent(pathname)}`) })}
+    >
+      Atualizar acesso
+    </Button>
   );
 }
 
@@ -59,7 +76,7 @@ function NotPartnerYet() {
     },
     approved: {
       title: "Sua parceria foi aprovada",
-      body: "Entre de novo para atualizar as permissões da sua conta e abrir a área do parceiro.",
+      body: "Atualize o acesso da sua conta para abrir a área do parceiro.",
       cta: "Ver detalhes da parceria",
     },
   }[partner.status];
@@ -81,11 +98,7 @@ function NotPartnerYet() {
         <Link href="/seja-parceiro" className={buttonVariants({ variant: "primary" })}>
           {copy.cta}
         </Link>
-        {partner.status === "approved" ? (
-          <Link href="/entrar?next=/parceiro" className={buttonVariants({ variant: "paper" })}>
-            Entrar de novo
-          </Link>
-        ) : null}
+        {partner.status === "approved" ? <RefreshAccessButton /> : null}
       </div>
     </StatusCard>
   );

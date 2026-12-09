@@ -2,6 +2,8 @@
 
 import { Bell } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { notificationsHrefFor } from "@/lib/area";
 import { cn } from "@/lib/cn";
 import { useNotificationsStore } from "@/stores/notifications";
 import { useSessionStore } from "@/stores/session";
@@ -13,13 +15,14 @@ interface NotificationBellProps {
 }
 
 export function NotificationBell({ tone = "light", className }: NotificationBellProps) {
+  const pathname = usePathname();
   const authenticated = useSessionStore((state) => state.status === "authenticated");
   const unread = useNotificationsStore((state) => state.unreadCount);
   if (!authenticated) return null;
   const label = unread > 0 ? `Notificações, ${unread} não ${unread === 1 ? "lida" : "lidas"}` : "Notificações";
   return (
     <Link
-      href="/conta/notificacoes"
+      href={notificationsHrefFor(pathname)}
       aria-label={label}
       title={label}
       className={cn(

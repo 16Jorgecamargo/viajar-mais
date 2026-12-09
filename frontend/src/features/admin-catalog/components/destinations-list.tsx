@@ -41,7 +41,8 @@ function FeatureSwitch({ destination }: { destination: DestinationCard }) {
   return (
     <Switch
       checked={checked}
-      disabled={feature.isPending}
+      disabled={feature.isPending || (destination.status !== "published" && !checked)}
+      title={destination.status !== "published" && !checked ? "Publique o destino antes de colocá-lo em destaque." : undefined}
       aria-label={`Destacar ${destination.name} na página inicial`}
       onCheckedChange={(next) => {
         setOptimistic(next);

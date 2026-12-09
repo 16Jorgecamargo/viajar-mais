@@ -1,11 +1,14 @@
 "use client";
 
-import { Building2, LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { Building2, LogOut, Luggage, Settings, ShieldCheck, Store, UserRound, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { areaOf, type AppArea } from "@/lib/area";
 import { useLogoutMutation } from "@/features/auth/hooks";
 import { cn } from "@/lib/cn";
 import { hardNavigate } from "@/lib/navigation";
 import { isAdmin, isPartner } from "@/lib/roles";
+import type { RoleCode } from "@viajar/contracts";
 import { useSessionStore } from "@/stores/session";
 import { Avatar } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
@@ -24,7 +27,37 @@ interface AccountMenuProps {
   compact?: boolean;
 }
 
+interface MenuLink {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}
+
+const areaShortcuts: Record<AppArea, MenuLink[]> = {
+  account: [
+    { href: "/conta/perfil", label: "Perfil", icon: UserRound },
+    { href: "/conta/configuracoes", label: "Configurações", icon: Settings },
+  ],
+  partner: [
+    { href: "/parceiro/perfil", label: "Perfil comercial", icon: Store },
+  ],
+  admin: [],
+  public: [
+    { href: "/conta", label: "Minhas viagens", icon: Luggage },
+    { href: "/conta/perfil", label: "Perfil", icon: UserRound },
+  ],
+};
+
+function otherAreas(current: AppArea, roles: readonly RoleCode[]): MenuLink[] {
+  const links: MenuLink[] = [];
+  if (current !== "account" && current !== "public") links.push({ href: "/conta", label: "Minhas viagens", icon: Luggage });
+  if (current !== "partner" && isPartner(roles)) links.push({ href: "/parceiro", label: "Área do parceiro", icon: Building2 });
+  if (current !== "admin" && isAdmin(roles)) links.push({ href: "/admin", label: "Administração", icon: ShieldCheck });
+  return links;
+}
+
 export function AccountMenu({ tone = "light", compact }: AccountMenuProps) {
+  const pathname = usePathname();
   const user = useSessionStore((state) => state.user);
   const status = useSessionStore((state) => state.status);
   const logout = useLogoutMutation();
@@ -49,6 +82,9 @@ export function AccountMenu({ tone = "light", compact }: AccountMenuProps) {
   }
 
   const firstName = user.name.split(" ")[0] ?? user.name;
+  const area = areaOf(pathname);
+  const shortcuts = areaShortcuts[area];
+  const switches = otherAreas(area, user.roles);
 
   return (
     <DropdownMenu>
@@ -67,34 +103,28 @@ export function AccountMenu({ tone = "light", compact }: AccountMenuProps) {
           <span className="truncate text-base text-forest-900">{user.name}</span>
           <span className="truncate font-normal">{user.email}</span>
         </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/conta">
-            <LayoutDashboard aria-hidden="true" />
-            Minha conta
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/conta/perfil">
-            <UserRound aria-hidden="true" />
-            Perfil
-          </Link>
-        </DropdownMenuItem>
-        {isPartner(user.roles) ? (
-          <DropdownMenuItem asChild>
-            <Link href="/parceiro">
-              <Building2 aria-hidden="true" />
-              Área do parceiro
+        {shortcuts.length > 0 ? <DropdownMenuSeparator /> : null}
+        {shortcuts.map((link) => (
+          <DropdownMenuItem key={link.href} asChild>
+            <Link href={link.href}>
+              <link.icon aria-hidden="true" />
+              {link.label}
             </Link>
           </DropdownMenuItem>
-        ) : null}
-        {isAdmin(user.roles) ? (
-          <DropdownMenuItem asChild>
-            <Link href="/admin">
-              <ShieldCheck aria-hidden="true" />
-              Administração
-            </Link>
-          </DropdownMenuItem>
+        ))}
+        {switches.length > 0 ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="pb-1 pt-1.5 text-[0.82rem]">Ir para</DropdownMenuLabel>
+            {switches.map((link) => (
+              <DropdownMenuItem key={link.href} asChild>
+                <Link href={link.href}>
+                  <link.icon aria-hidden="true" />
+                  {link.label}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+          </>
         ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem

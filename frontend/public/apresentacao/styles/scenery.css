@@ -1,0 +1,284 @@
+.band-paper {
+  background: linear-gradient(#fbeed8, #f4e2c4 60%, #ecd2a2);
+}
+
+.band-forest {
+  color: var(--cream);
+  background: radial-gradient(120% 90% at 30% 0%, #0f4a37, var(--forest) 70%);
+}
+
+.band-moss {
+  color: var(--cream);
+  background: radial-gradient(120% 90% at 70% 0%, #5c7a1a, #2f4a0c 75%);
+}
+
+.band-clay {
+  color: var(--cream);
+  background: radial-gradient(110% 90% at 50% 0%, #e2621a, #a93405 72%);
+}
+
+.band-sunset {
+  background: linear-gradient(#f9ebcb, #fbe2a8 40%, #f9c46e 75%, #ee9a48);
+}
+
+.band-sky {
+  background: linear-gradient(#cfe7e0, #f4ecd2 55%, #fbe2a8);
+}
+
+.band-dusk {
+  color: var(--cream);
+  background: linear-gradient(#2a2a52, #6b3b5a 38%, #d0643a 72%, #f1a24c);
+}
+
+.slide-cover {
+  background: linear-gradient(#f9ebcb, #fbe2a8 34%, #f9c46e 62%, #ee9a48);
+}
+
+.slide-cover::before,
+.slide-farewell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--paper-texture) 0 0 / 900px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky > * {
+  position: absolute;
+}
+
+.cover-sun {
+  bottom: 430px;
+  left: 640px;
+  width: 300px;
+  height: auto;
+  filter: drop-shadow(0 6px 16px rgba(150, 70, 4, .36));
+  animation: sunTurn 160s linear infinite;
+}
+
+.cloud img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(-3px 6px 6px rgba(120, 70, 10, .3));
+  animation: cloudDrift 26s ease-in-out infinite alternate;
+}
+
+.cloud-a {
+  top: 150px;
+  right: 110px;
+  width: 300px;
+}
+
+.cloud-b {
+  top: 270px;
+  left: 120px;
+  width: 230px;
+  scale: -1 1;
+}
+
+.cloud-b img {
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+
+.cloud-c {
+  top: 110px;
+  left: 330px;
+  width: 150px;
+}
+
+.cover-range {
+  bottom: 250px;
+  left: -160px;
+  width: 2400px;
+  height: auto;
+  transform: scaleX(-1);
+}
+
+.cover-tree {
+  height: auto;
+  filter: drop-shadow(-3px 5px 6px rgba(30, 22, 4, .4));
+}
+
+.cover-tree-a {
+  bottom: 320px;
+  left: 470px;
+  width: 210px;
+}
+
+.cover-tree-b {
+  bottom: 330px;
+  left: 40px;
+  width: 180px;
+}
+
+.cover-greenhouse {
+  bottom: 280px;
+  left: 170px;
+  width: 360px;
+  height: auto;
+  filter: drop-shadow(-3px 5px 6px rgba(30, 22, 4, .4));
+}
+
+.cover-hill-back {
+  --crest: 100px;
+  right: -700px;
+  left: -60px;
+  bottom: -300px;
+  height: 640px;
+}
+
+.cover-house {
+  bottom: 190px;
+  left: 420px;
+  width: 420px;
+  height: auto;
+  filter: drop-shadow(-3px 6px 8px rgba(10, 20, 6, .45));
+}
+
+.cover-hill-middle {
+  --crest: 100px;
+  right: -60px;
+  left: -560px;
+  bottom: -300px;
+  height: 540px;
+}
+
+.cover-hill-front {
+  --crest: 110px;
+  right: -60px;
+  left: -60px;
+  bottom: -300px;
+  height: 450px;
+}
+
+.foliage img {
+  width: 100%;
+  height: auto;
+  transform-origin: 20% 100%;
+  filter: drop-shadow(3px 6px 10px rgba(0, 14, 10, .5));
+  animation: breeze 9s ease-in-out infinite alternate;
+}
+
+.foliage-left {
+  bottom: 50px;
+  left: -40px;
+  width: 360px;
+}
+
+.foliage-right {
+  right: -60px;
+  bottom: 50px;
+  width: 470px;
+}
+
+.foliage-right img {
+  transform-origin: 80% 100%;
+  animation-duration: 11s;
+}
+
+.slide-floor {
+  --crest: 90px;
+  right: -40px;
+  bottom: -40px;
+  left: -40px;
+  height: 190px;
+}
+
+.flyer {
+  position: absolute;
+  z-index: 6;
+  width: 150px;
+  aspect-ratio: 620 / 636;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.flyer-body {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(-4px 10px 6px rgba(20, 14, 2, .3));
+}
+
+.flyer-body img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flyer-wing {
+  transform-origin: 64.45% 52.12%;
+}
+
+.farewell-sun {
+  bottom: 300px;
+  left: 50%;
+  width: 360px;
+  height: auto;
+  margin-left: -180px;
+  filter: drop-shadow(0 0 60px rgba(255, 170, 60, .7));
+}
+
+.farewell-range {
+  bottom: 200px;
+  left: -300px;
+  width: 2600px;
+  height: auto;
+  filter: brightness(.7) saturate(1.1);
+}
+
+.farewell-araucaria {
+  bottom: 300px;
+  left: 1250px;
+  width: 360px;
+  height: auto;
+  filter: brightness(.55) saturate(1.2) drop-shadow(0 6px 10px rgba(0, 0, 0, .3));
+}
+
+.farewell-hill-back {
+  --crest: 100px;
+  right: -500px;
+  left: -60px;
+  bottom: -300px;
+  height: 590px;
+  filter: brightness(.7) drop-shadow(0 -6px 8px rgba(0, 20, 12, .36));
+}
+
+.farewell-hill-front {
+  --crest: 110px;
+  right: -60px;
+  left: -60px;
+  bottom: -300px;
+  height: 470px;
+}
+
+@keyframes sunTurn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes cloudDrift {
+  to {
+    translate: 60px 0;
+  }
+}
+
+@keyframes breeze {
+  from {
+    rotate: -1.2deg;
+  }
+
+  to {
+    rotate: 1.4deg;
+  }
+}

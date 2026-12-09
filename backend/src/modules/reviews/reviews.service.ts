@@ -178,9 +178,6 @@ export class ReviewsService {
     await this.reviewsRepository.transaction(async (manager) => {
       const review = await this.reviewsRepository.findReview(reviewId, manager);
       if (!review || partnerUserOf(review) !== userId) throw notFound('Avaliação não encontrada.');
-      if (review.partnerReply) {
-        throw new DomainException('CONFLICT', 'Esta avaliação já tem uma resposta.', HttpStatus.CONFLICT);
-      }
       await this.reviewsRepository.saveReview(
         { id: review.id, partnerReply: input.reply, partnerRepliedAt: new Date() },
         manager,

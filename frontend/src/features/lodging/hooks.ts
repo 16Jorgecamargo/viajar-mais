@@ -10,6 +10,7 @@ export function useAccommodationQuery(slug: string, stay: StayParams, initialDat
     queryKey: lodgingKeys.detail(slug, stay),
     queryFn: () => lodgingApi.getAccommodation(slug, stay),
     initialData: initialData ?? undefined,
+    initialDataUpdatedAt: 0,
     placeholderData: keepPreviousData,
     staleTime: 30_000,
   });

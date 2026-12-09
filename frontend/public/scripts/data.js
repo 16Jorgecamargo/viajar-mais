@@ -93,7 +93,20 @@ Viajar.routes = (function () {
 
   return {
     query: query,
-    explore: (params) => "/explorar" + query(params),
+    explore: function (params) {
+      const source = params || {};
+      const isExperience = source.type === "experience";
+      return "/explorar" + query({
+        tipo: source.type === "accommodation" ? "hospedagens" : isExperience ? "experiencias" : "",
+        q: source.q,
+        destino: source.destination,
+        regiao: source.region,
+        checkIn: isExperience ? "" : source.checkIn,
+        checkOut: isExperience ? "" : source.checkOut,
+        data: isExperience ? source.date : "",
+        hospedes: isExperience ? "" : source.guests
+      });
+    },
     destinations: () => "/destinos",
     destination: (slug) => "/destinos/" + encodeURIComponent(slug),
     stays: () => "/hospedagens",

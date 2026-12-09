@@ -1,7 +1,6 @@
 import type { RoleCode } from "@viajar/contracts";
 import {
   BedDouble,
-  Bell,
   BookOpen,
   Building2,
   CalendarRange,
@@ -20,15 +19,12 @@ import {
   Receipt,
   Route,
   ScrollText,
-  Settings,
   ShieldCheck,
   Sprout,
   Star,
-  Store,
   Tags,
   Tent,
   Ticket,
-  UserRound,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -78,16 +74,9 @@ export const accountNav: NavSection[] = [
       { href: "/conta/fidelidade", label: "Fidelidade", icon: Sprout },
     ],
   },
-  {
-    id: "profile",
-    label: "Conta",
-    items: [
-      { href: "/conta/notificacoes", label: "Notificações", icon: Bell, badge: "unreadNotifications" },
-      { href: "/conta/perfil", label: "Perfil", icon: UserRound },
-      { href: "/conta/configuracoes", label: "Configurações", icon: Settings },
-    ],
-  },
 ];
+
+const partnerRoles: readonly RoleCode[] = ["lodging_owner", "experience_provider"];
 
 export const partnerNav: NavSection[] = [
   {
@@ -107,10 +96,9 @@ export const partnerNav: NavSection[] = [
     id: "operation",
     label: "Operação",
     items: [
-      { href: "/parceiro/reservas", label: "Reservas", icon: ClipboardList },
-      { href: "/parceiro/avaliacoes", label: "Avaliações", icon: MessageSquareText },
-      { href: "/parceiro/relatorios", label: "Relatórios", icon: ChartColumn },
-      { href: "/parceiro/perfil", label: "Perfil comercial", icon: Store },
+      { href: "/parceiro/reservas", label: "Reservas", icon: ClipboardList, roles: partnerRoles },
+      { href: "/parceiro/avaliacoes", label: "Avaliações", icon: MessageSquareText, roles: partnerRoles },
+      { href: "/parceiro/relatorios", label: "Relatórios", icon: ChartColumn, roles: partnerRoles },
     ],
   },
 ];
@@ -150,6 +138,19 @@ export const adminNav: NavSection[] = [
     ],
   },
 ];
+
+export const menuPages: readonly string[] = [
+  "/conta/notificacoes",
+  "/conta/perfil",
+  "/conta/configuracoes",
+  "/parceiro/notificacoes",
+  "/parceiro/perfil",
+  "/admin/notificacoes",
+];
+
+export function isMenuPage(pathname: string): boolean {
+  return menuPages.includes(pathname);
+}
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
   if (item.exact) return pathname === item.href;

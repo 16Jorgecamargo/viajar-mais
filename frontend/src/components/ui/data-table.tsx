@@ -49,7 +49,7 @@ export function DataTable<Row>({
   const showEmpty = !loading && rows.length === 0;
   return (
     <div className={cn("overflow-hidden rounded-card border border-cream-500/80 bg-cream-50 shadow-[var(--shadow-paper)]", className)}>
-      <div className="overflow-x-auto scrollbar-thin" tabIndex={0} role="region" aria-label={caption}>
+      <div className="relative overflow-x-auto scrollbar-thin" tabIndex={0} role="region" aria-label={caption}>
         <table className="w-full min-w-[40rem] border-collapse text-[0.98rem]">
           <caption className={cn("px-5 pt-4 text-left font-serif text-lg font-bold text-forest-900", !showCaption && "sr-only")}>{caption}</caption>
           <thead>

@@ -203,7 +203,10 @@ describe('Catalog and geography (e2e)', () => {
       expect(publicDetail.body.pointsOfInterest[0]).toMatchObject({ name: 'Morro do Cristo', kind: 'natureza' });
 
       await admin.delete(`${API}/admin/destinations/${id}/points/${point.body.id}`).expect(204);
+      await admin.patch(`${API}/admin/destinations/${id}`).send({ coverImage: photo.body.url }).expect(200);
       await admin.delete(`${API}/admin/destinations/${id}/photos/${photo.body.id}`).expect(204);
+      const withoutCover = await admin.get(`${API}/admin/destinations/${id}`).expect(200);
+      expect(withoutCover.body.coverImage).toBeNull();
       const unpublished = await admin.post(`${API}/admin/destinations/${id}/unpublish`).expect(200);
       expect(unpublished.body).toMatchObject({ status: 'draft', isFeatured: false });
       await anonymous().get(`${API}/destinations/guaratuba`).expect(404);

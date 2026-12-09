@@ -136,7 +136,7 @@ export class PartnersService {
       type: 'partner_rejected',
       title: 'Solicitação de parceria recusada',
       body: `Sua solicitação não foi aprovada. Motivo: ${input.reason} Você pode corrigir os dados e enviar de novo.`,
-      link: '/conta/parceria',
+      link: '/seja-parceiro',
     });
     return toAdminPartner(rejected);
   }

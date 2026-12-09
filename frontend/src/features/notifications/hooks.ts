@@ -10,6 +10,7 @@ import { useSessionStore } from "@/stores/session";
 import * as notificationsApi from "./api";
 import { notificationKeys, type NotificationListParams } from "./keys";
 import { showNativeNotification, subscribeToPushTopic, toAppPath } from "./push";
+import { notificationsHrefFor } from "@/lib/area";
 
 const UNREAD_POLL_MS = 30_000;
 
@@ -105,7 +106,7 @@ export function usePushSubscription() {
     return subscribeToPushTopic(topic, (payload) => {
       void queryClient.invalidateQueries({ queryKey: notificationKeys.all });
       const path = toAppPath(payload.click);
-      const open = (target: string | null) => router.push(target ?? "/conta/notificacoes");
+      const open = (target: string | null) => router.push(target ?? notificationsHrefFor(window.location.pathname));
       if (document.visibilityState !== "visible") {
         showNativeNotification(payload, open);
         return;

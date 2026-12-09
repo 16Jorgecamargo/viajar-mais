@@ -34,18 +34,14 @@ async function login(page: Page, email: string, next: string) {
   await page.waitForURL(`**${next}`);
 }
 
-async function logout(page: Page, isMobile: boolean) {
-  if (isMobile) {
-    await page.getByRole("button", { name: /Menu da conta de/ }).click();
-    await page.getByRole("menuitem", { name: "Sair" }).click();
-  } else {
-    await page.getByRole("complementary").getByRole("button", { name: "Sair" }).click();
-  }
+async function logout(page: Page) {
+  await page.getByRole("button", { name: /Menu da conta de/ }).click();
+  await page.getByRole("menuitem", { name: "Sair" }).click();
   await page.waitForURL((url) => url.pathname === "/" || url.pathname === "/landing.html");
 }
 
 test.describe("conta do turista", () => {
-  test("login, edição de perfil, notificações e saída", async ({ page, isMobile }) => {
+  test("login, edição de perfil, notificações e saída", async ({ page }) => {
     await login(page, "turista@viajar.local", "/conta");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Marina");
     await expect(page.getByRole("heading", { name: "Avisos não lidos" })).toBeVisible();
@@ -72,7 +68,7 @@ test.describe("conta do turista", () => {
       await expect(page.getByRole("heading", { name: "Tudo lido por aqui" })).toBeVisible();
     }
 
-    await logout(page, isMobile);
+    await logout(page);
     await page.goto("/conta");
     await expect(page).toHaveURL(/\/entrar\?next=%2Fconta/);
   });
@@ -119,7 +115,7 @@ test.describe("parceria", () => {
     await expect(drawer).toBeVisible();
     await drawer.getByRole("button", { name: "Aprovar parceria" }).click();
     await admin.getByRole("button", { name: "Confirmar aprovação" }).click();
-    await expect(admin.getByText(`${tradeName} aprovado.`, { exact: false })).toBeVisible();
+    await expect(admin.getByText(`Parceria de ${tradeName} aprovada.`, { exact: false })).toBeVisible();
     await expect(drawer.getByText("Aprovada")).toBeVisible();
     await admin.keyboard.press("Escape");
     await admin.getByRole("tab", { name: "Aprovadas" }).click();

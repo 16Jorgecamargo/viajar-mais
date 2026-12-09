@@ -75,6 +75,15 @@ Viajar.entry = (function () {
         enter(index === 0, onEnter);
       }, { once: true });
     });
+    function onKey(event) {
+      if (event.key !== "Escape" || buttons[1].disabled) return;
+      document.removeEventListener("keydown", onKey);
+      buttons[1].click();
+    }
+    document.addEventListener("keydown", onKey);
+    buttons.forEach(function (button) {
+      button.addEventListener("click", () => document.removeEventListener("keydown", onKey), { once: true });
+    });
     buttons[0].focus({ preventScroll: true });
   }
 

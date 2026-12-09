@@ -50,7 +50,7 @@ export function ReportsScreen() {
   const download = useDownloadReportMutation();
 
   const setRange = (patch: { de?: string; ate?: string }) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     for (const [key, value] of Object.entries(patch)) {
       if (value) params.set(key, value);
       else params.delete(key);

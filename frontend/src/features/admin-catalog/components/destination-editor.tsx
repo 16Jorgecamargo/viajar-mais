@@ -59,7 +59,8 @@ function StatusActions({ destination }: { destination: AdminDestination }) {
       <label className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-cream-200">
         <Switch
           checked={destination.isFeatured}
-          disabled={feature.isPending}
+          disabled={feature.isPending || (!published && !destination.isFeatured)}
+          title={!published && !destination.isFeatured ? "Publique o destino antes de colocá-lo em destaque." : undefined}
           onCheckedChange={(next) =>
             feature.mutate(
               { id: destination.id, featured: next },
