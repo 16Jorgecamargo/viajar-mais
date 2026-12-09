@@ -1,0 +1,11 @@
+ref
+.playwright-mcp
+graphify-out
+backend/data
+backend/uploads
+backend/dist
+backend/public
+frontend/.next
+frontend/test-results
+frontend/playwright-report
+packages/contracts/dist

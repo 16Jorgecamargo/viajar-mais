@@ -16,3 +16,4 @@ frontend/playwright-report/
 .DS_Store
 *.log
 .claude/settings.local.json
+.vercel

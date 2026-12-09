@@ -96,6 +96,13 @@ npm run test:e2e -w frontend
 └── .env.example          Variáveis do Compose
 ```
 
+## Demonstração online (Vercel)
+
+- Site: https://viajar-mais.vercel.app
+- API e Swagger: https://viajar-mais-api.vercel.app/api/docs
+
+Modo demonstração: a API roda como função serverless (`backend/src/serverless.ts`, `backend/vercel.json`). O banco SQLite já semeado é gerado no build (`npm run build:vercel -w backend`) e copiado para `/tmp` a cada partida a frio, então os dados criados somem de tempos em tempos. E-mail (Mailpit) e push (ntfy) não existem nesse ambiente; para a aplicação completa, use o Docker.
+
 ## Documentação
 
 - [Visão e escopo](docs/vision_and_scope.md)
