@@ -17,7 +17,7 @@
     "test:e2e": "jest --config test/jest-e2e.json --runInBand",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "seed:dev": "ts-node src/database/seeds/run-seeds.ts",
-    "build:vercel": "nest build && rm -f dist/demo.sqlite && DATABASE_PATH=dist/demo.sqlite node dist/database/run-migrations.js && DATABASE_PATH=dist/demo.sqlite node dist/database/seeds/run-seeds.js > /dev/null && mkdir -p public && cp ../frontend/public/assets/images/favicon.png public/favicon.png"
+    "build:vercel": "nest build && rm -f dist/demo.sqlite && DATABASE_PATH=dist/demo.sqlite node dist/database/run-migrations.js && DATABASE_PATH=dist/demo.sqlite node dist/database/seeds/run-seeds.js > /dev/null && mkdir -p public && cp ../frontend/public/assets/images/favicon.png public/favicon.png && mkdir -p public/api/docs && cp ../node_modules/swagger-ui-dist/swagger-ui.css ../node_modules/swagger-ui-dist/swagger-ui-bundle.js ../node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js ../node_modules/swagger-ui-dist/favicon-32x32.png ../node_modules/swagger-ui-dist/favicon-16x16.png public/api/docs/"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",
