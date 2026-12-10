@@ -18,5 +18,10 @@
     "test": "npm test -w backend",
     "db:migrate": "npm run migration:run -w backend",
     "db:seed": "npm run seed -w backend"
+  },
+  "overrides": {
+    "typeorm": {
+      "glob": "^14.0.9"
+    }
   }
 }

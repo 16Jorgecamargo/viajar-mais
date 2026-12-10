@@ -3,7 +3,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { BenefitInput, BenefitUpdateInput } from "@viajar/contracts";
 import * as api from "./api";
-import { adminLoyaltyKeys, type AdminBenefitListParams } from "./keys";
+import { adminLoyaltyKeys, type AdminBenefitListParams, type CouponAnalyticsPeriod } from "./keys";
 
 export function useAdminBenefitsQuery(params: AdminBenefitListParams) {
   return useQuery({ queryKey: adminLoyaltyKeys.benefitList(params), queryFn: () => api.listBenefits(params), placeholderData: keepPreviousData });
@@ -27,3 +27,7 @@ export function useToggleBenefitMutation() {
   });
 }
 
+
+export function useCouponAnalyticsQuery(period: CouponAnalyticsPeriod) {
+  return useQuery({ queryKey: adminLoyaltyKeys.couponAnalyticsPeriod(period), queryFn: () => api.getCouponAnalytics(period), placeholderData: keepPreviousData });
+}

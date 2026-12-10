@@ -83,7 +83,7 @@ describe('Simulated payments (e2e)', () => {
     const card = await reserve(8, 1);
     await tourist.post(`${API}/reservations/${card.code}/pay`).send(approvedCard).expect(200);
     const pix = await reserve(9, 1);
-    await tourist.post(`${API}/reservations/${pix.code}/pay`).send({ method: 'demo_pix', cardLastDigits: '1234', cardHolder: 'X Y' }).expect(200);
+    await tourist.post(`${API}/reservations/${pix.code}/pay`).send({ method: 'demo_pix' }).expect(200);
     const rows = await ctx.dataSource.manager.getRepository(PaymentTransaction).find();
     for (const row of rows) expect(row.cardLastDigits === null || /^\d{4}$/.test(row.cardLastDigits)).toBe(true);
     const pixRow = rows.find((row) => row.reservationId === pix.id);
@@ -149,5 +149,70 @@ describe('Simulated payments (e2e)', () => {
     expect(report.body.data[0]).toMatchObject({ type: 'charge', status: 'approved', customer: { email: 'carla@viajar.test' } });
     const future = await admin.get(`${API}/admin/transactions`).query({ from: '2099-01-01' }).expect(200);
     expect(future.body.meta.total).toBe(0);
+  });
+
+  it('rejects card numbers that fail the Luhn check or are expired', async () => {
+    const reservation = await reserve(14, 1);
+    const luhn = await tourist
+      .post(`${API}/reservations/${reservation.code}/pay`)
+      .send({ method: 'demo_card', card: { ...approvedCard.card, number: '4242424242424241' } })
+      .expect(400);
+    expect(luhn.body.error.details).toEqual(
+      expect.arrayContaining([expect.objectContaining({ field: 'card.number', message: 'Número de cartão inválido. Confira os dígitos.' })]),
+    );
+    const expired = await tourist
+      .post(`${API}/reservations/${reservation.code}/pay`)
+      .send({ method: 'demo_card', card: { ...approvedCard.card, expMonth: 1, expYear: 2020 } })
+      .expect(400);
+    expect(expired.body.error.details).toEqual(
+      expect.arrayContaining([expect.objectContaining({ message: 'Este cartão está vencido' })]),
+    );
+    await tourist
+      .post(`${API}/reservations/${reservation.code}/pay`)
+      .send({ method: 'demo_pix', card: approvedCard.card })
+      .expect(400);
+  });
+
+  it('saves a masked card on approval, charges it later and keeps it private to its owner', async () => {
+    const first = await reserve(15, 1);
+    const paid = await tourist
+      .post(`${API}/reservations/${first.code}/pay`)
+      .send({ ...approvedCard, card: { ...approvedCard.card, number: '5555 5555 5555 4444' }, saveCard: true, nickname: 'Cartão da viagem' })
+      .expect(200);
+    expect(paid.body.transaction).toMatchObject({ cardLastDigits: '4444', cardBrand: 'mastercard' });
+
+    const list = await tourist.get(`${API}/users/me/cards`).expect(200);
+    expect(list.body.items).toEqual([
+      expect.objectContaining({ brand: 'mastercard', lastDigits: '4444', holder: 'Ana Souza', nickname: 'Cartão da viagem', expired: false }),
+    ]);
+    const stored = await ctx.dataSource.query(`SELECT * FROM "saved_card"`);
+    expect(JSON.stringify(stored)).not.toContain('5555555555554444');
+    const cardId = list.body.items[0].id as string;
+
+    await tourist
+      .post(`${API}/users/me/cards`)
+      .send({ holder: 'Ana Souza', number: '5555555555554444', expMonth: 12, expYear: new Date().getUTCFullYear() + 4, nickname: null })
+      .expect(201);
+    const deduplicated = await tourist.get(`${API}/users/me/cards`).expect(200);
+    expect(deduplicated.body.items).toHaveLength(1);
+
+    const second = await reserve(16, 1);
+    const charged = await tourist
+      .post(`${API}/reservations/${second.code}/pay`)
+      .send({ method: 'demo_card', savedCardId: cardId })
+      .expect(200);
+    expect(charged.body.transaction).toMatchObject({ cardLastDigits: '4444', cardBrand: 'mastercard' });
+
+    await ctx.createUser('outra-pessoa@viajar.test', ['tourist']);
+    const stranger = await ctx.login('outra-pessoa@viajar.test');
+    await stranger.get(`${API}/users/me/cards`).expect(200).expect(({ body }) => expect(body.items).toEqual([]));
+    await stranger.patch(`${API}/users/me/cards/${cardId}`).send({ nickname: 'Meu' }).expect(404);
+    await stranger.delete(`${API}/users/me/cards/${cardId}`).expect(404);
+
+    const renamed = await tourist.patch(`${API}/users/me/cards/${cardId}`).send({ nickname: 'Pessoal' }).expect(200);
+    expect(renamed.body.nickname).toBe('Pessoal');
+    await tourist.delete(`${API}/users/me/cards/${cardId}`).expect(204);
+    const third = await reserve(17, 1);
+    await tourist.post(`${API}/reservations/${third.code}/pay`).send({ method: 'demo_card', savedCardId: cardId }).expect(404);
   });
 });

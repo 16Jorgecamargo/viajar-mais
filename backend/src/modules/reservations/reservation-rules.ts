@@ -29,6 +29,7 @@ export interface CouponRules {
   validFrom: Date | null;
   validUntil: Date | null;
   maxUses: number | null;
+  maxUsesPerUser: number | null;
   usedCount: number;
   userId: string | null;
 }
@@ -115,12 +116,25 @@ export function sumLines(lines: PricedLine[]): number {
   return lines.reduce((total, line) => total + line.lineTotalCents, 0);
 }
 
-export function couponError(coupon: CouponRules | null, userId: string, subtotalCents: number, now: Date): string | null {
+export function couponError(
+  coupon: CouponRules | null,
+  userId: string,
+  subtotalCents: number,
+  now: Date,
+  options: { alreadyHeld?: boolean; userUses?: number } = {},
+): string | null {
   if (!coupon || !coupon.active) return 'Cupom inválido ou inativo.';
   if (coupon.userId && coupon.userId !== userId) return 'Este cupom não está disponível para a sua conta.';
   if (coupon.validFrom && new Date(coupon.validFrom).getTime() > now.getTime()) return 'Este cupom ainda não está valendo.';
   if (coupon.validUntil && new Date(coupon.validUntil).getTime() < now.getTime()) return 'Este cupom expirou.';
-  if (coupon.maxUses !== null && coupon.usedCount >= coupon.maxUses) return 'Este cupom já atingiu o limite de usos.';
+  if (!options.alreadyHeld && coupon.maxUses !== null && coupon.usedCount >= coupon.maxUses) {
+    return 'Este cupom já atingiu o limite de usos.';
+  }
+  if (!options.alreadyHeld && coupon.maxUsesPerUser !== null && (options.userUses ?? 0) >= coupon.maxUsesPerUser) {
+    return coupon.maxUsesPerUser === 1
+      ? 'Você já usou este cupom. Ele vale uma vez por pessoa.'
+      : `Você já usou este cupom ${coupon.maxUsesPerUser} vezes, o limite por pessoa.`;
+  }
   if (subtotalCents < coupon.minTotalCents) {
     return `Este cupom vale para compras a partir de ${formatCents(coupon.minTotalCents)}.`;
   }

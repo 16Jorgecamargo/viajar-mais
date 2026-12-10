@@ -87,7 +87,7 @@ Poderá:
 - Pesquisar hospedagens e experiências.
 - Aplicar filtros de pesquisa.
 - Consultar detalhes, fotografias, preços e disponibilidade.
-- Comparar diferentes opções.
+- Comparar opções pela lista de resultados, ordenada por preço, nota ou popularidade.
 - Adicionar serviços aos favoritos.
 - Organizar viagens em um planejamento pessoal.
 - Realizar reservas.
@@ -111,7 +111,7 @@ Poderá:
 - Gerenciar disponibilidade por calendário.
 - Definir quantidade de unidades disponíveis.
 - Consultar reservas recebidas.
-- Aprovar ou administrar solicitações conforme as regras do estabelecimento.
+- Administrar as reservas recebidas: concluir a estadia ou cancelar com reembolso integral ao turista.
 - Consultar histórico de hospedagens.
 - Visualizar avaliações.
 - Acompanhar indicadores de ocupação e faturamento simulado.
@@ -144,7 +144,7 @@ Poderá:
 - Moderar avaliações e comentários.
 - Consultar reservas realizadas.
 - Consultar registros de pagamentos simulados.
-- Gerenciar denúncias e reclamações.
+- Gerenciar denúncias de avaliações.
 - Consultar indicadores financeiros e operacionais.
 - Consultar registros de atividades administrativas.
 
@@ -162,7 +162,7 @@ Funcionalidades:
 - Alteração de senha.
 - Gerenciamento de permissões.
 - Associação de usuários aos respectivos perfis.
-- Histórico básico de atividades.
+- Histórico básico de atividades administrativas (trilha de auditoria).
 
 ### Módulo 2 — Catálogo de hospedagens e experiências
 
@@ -304,7 +304,7 @@ Responsável por incentivar o engajamento e a utilização recorrente da platafo
 
 Funcionalidades:
 - Recomendar serviços com base nas categorias de interesse.
-- Considerar o histórico de pesquisas e reservas.
+- Considerar o histórico de reservas e favoritos.
 - Destacar serviços populares.
 - Apresentar recomendações de destinos.
 - Acumular pontos após reservas concluídas.
@@ -471,17 +471,23 @@ Os requisitos funcionais descrevem os comportamentos e serviços que o sistema d
 
 **RN10 — Cancelamento:** O cancelamento deverá respeitar a política informada no momento da contratação.
 
-**RN11 — Alteração:** Alterações de datas, horários ou quantidade de participantes deverão passar por nova validação de disponibilidade e preço.
+**RN11 — Alteração:** Alterações de datas, horários ou quantidade de participantes deverão passar por nova validação de disponibilidade, preço e regras do cupom aplicado. Quando a alteração reduzir o valor, a diferença será devolvida conforme a mesma política de cancelamento da RN10.
 
 **RN12 — Preços:** Alterações de preços feitas pelos parceiros não deverão modificar retroativamente o valor de reservas já confirmadas.
 
 **RN13 — Avaliações:** Somente reservas concluídas poderão gerar avaliações.
 
-**RN14 — Fidelidade:** Pontos serão concedidos somente após a conclusão de contratações elegíveis.
+**RN14 — Fidelidade:** Pontos serão concedidos somente após a conclusão de contratações elegíveis. O saldo vence após 12 meses sem reserva concluída ou resgate; o nível acumulado não muda.
 
 **RN15 — Planejamento:** Incluir um serviço nos favoritos ou em um planejamento não representa uma reserva efetiva.
 
 **RN16 — Auditoria:** Operações administrativas relevantes deverão ser registradas no histórico do sistema.
+
+**RN18 — Confirmação de e-mail:** A conta criada pelo cadastro só poderá entrar depois de confirmar o e-mail com um código de 6 números, válido por 15 minutos, com até 5 tentativas e reenvio limitado a um a cada 60 segundos e cinco por hora.
+
+**RN19 — Cartões:** O número do cartão deverá passar pela verificação de Luhn e a validade não poderá estar no passado. O sistema guardará apenas bandeira, quatro últimos dígitos, validade, titular e apelido; o CVV nunca é enviado ao servidor. Um cartão salvo só pode ser usado pela conta dona.
+
+**RN20 — Limites de cupom:** Um cupom pode ter limite total de usos e limite por pessoa. O código não pode ser alterado depois do primeiro uso.
 
 **RN17 — Comprovantes:** O comprovante gerado representará o registro da reserva na plataforma, não uma nota fiscal ou comprovante bancário real.
 
@@ -595,7 +601,7 @@ O domínio do sistema deverá considerar, no mínimo, as seguintes entidades:
 | Item da viagem | Associar serviços e reservas aos planejamentos |
 | Notificação | Registrar avisos internos |
 | Pontuação | Controlar pontos e benefícios de fidelidade |
-| Denúncia | Registrar ocorrências relacionadas aos anúncios e avaliações |
+| Denúncia | Registrar ocorrências relacionadas às avaliações |
 
 As entidades deverão possuir relacionamentos compatíveis com as regras de negócio e permitir rastrear as operações realizadas.
 

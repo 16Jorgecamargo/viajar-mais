@@ -1,6 +1,6 @@
-import type { BenefitInput, BenefitUpdateInput, BenefitView, Paginated } from "@viajar/contracts";
+import type { BenefitInput, BenefitUpdateInput, BenefitView, CouponAnalytics, Paginated } from "@viajar/contracts";
 import { http } from "@/lib/http";
-import type { AdminBenefitListParams } from "./keys";
+import type { AdminBenefitListParams, CouponAnalyticsPeriod } from "./keys";
 
 export async function listBenefits(params: AdminBenefitListParams): Promise<Paginated<BenefitView>> {
   const { data } = await http.get<Paginated<BenefitView>>("/admin/benefits", {
@@ -19,3 +19,10 @@ export async function updateBenefit(id: string, input: BenefitUpdateInput): Prom
   return data;
 }
 
+
+export async function getCouponAnalytics(period: CouponAnalyticsPeriod): Promise<CouponAnalytics> {
+  const { data } = await http.get<CouponAnalytics>("/admin/coupons/analytics", {
+    params: { ...(period.from ? { from: period.from } : {}), ...(period.to ? { to: period.to } : {}) },
+  });
+  return data;
+}

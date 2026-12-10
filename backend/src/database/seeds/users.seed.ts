@@ -123,6 +123,7 @@ async function upsertDemoAccount(
       status: 'active',
       passwordHash: existing?.passwordHash ?? passwordHash,
       pushTopic: existing?.pushTopic ?? generatePushTopic(),
+      emailVerifiedAt: existing?.emailVerifiedAt ?? new Date(),
       deletedAt: null,
     },
   );

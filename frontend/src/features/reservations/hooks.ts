@@ -5,6 +5,7 @@ import type { CancelReservationInput, ChangeReservationInput, PayReservationInpu
 import { loyaltyKeys } from "@/features/loyalty/keys";
 import { notificationKeys } from "@/features/notifications/keys";
 import { paymentKeys } from "@/features/payments/keys";
+import { savedCardKeys } from "@/features/saved-cards/keys";
 import { useSessionStore } from "@/stores/session";
 import * as reservationsApi from "./api";
 import { listingBookingKeys, reservationKeys, type AvailabilityParams, type ReservationListParams } from "./keys";
@@ -98,7 +99,10 @@ export function usePayReservationMutation(code: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: PayReservationInput) => reservationsApi.payReservation(code, input),
-    onSuccess: (result) => invalidateAfterReservationChange(queryClient, result.reservation),
+    onSuccess: (result, input) => {
+      if (input.saveCard) void queryClient.invalidateQueries({ queryKey: savedCardKeys.all });
+      return invalidateAfterReservationChange(queryClient, result.reservation);
+    },
     onError: () => {
       void queryClient.invalidateQueries({ queryKey: reservationKeys.detail(code) });
       void queryClient.invalidateQueries({ queryKey: notificationKeys.all });

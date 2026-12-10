@@ -26,7 +26,7 @@ Trabalho final web/
 │   ├── serve.py       servidor estático de desenvolvimento
 │   └── build_local_assets.py  gera localAssets.js para abrir via file://
 ├── backend/           vazio
-├── docs/              requirements.md (requisitos do grupo) e prompt.md (diretriz)
+├── docs/              requirements.md (requisitos do grupo)
 └── ref/               referências de arte e prompts de geração de imagem
 ```
 

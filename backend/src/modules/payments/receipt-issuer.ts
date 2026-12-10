@@ -110,6 +110,7 @@ export class ReceiptIssuer {
             reference: payment.transaction.reference,
             cardHolder: payment.cardHolder,
             cardLastDigits: payment.transaction.cardLastDigits,
+            cardBrand: payment.transaction.cardBrand,
             processedAt: new Date(payment.transaction.processedAt).toISOString(),
           }
         : previousPayment,

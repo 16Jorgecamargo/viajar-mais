@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { hardNavigate } from "@/lib/navigation";
 import { isAdmin, isPartner } from "@/lib/roles";
 import type { RoleCode } from "@viajar/contracts";
-import { useSessionStore } from "@/stores/session";
+import { useSession } from "@/features/auth/session-context";
 import { Avatar } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -58,8 +58,7 @@ function otherAreas(current: AppArea, roles: readonly RoleCode[]): MenuLink[] {
 
 export function AccountMenu({ tone = "light", compact }: AccountMenuProps) {
   const pathname = usePathname();
-  const user = useSessionStore((state) => state.user);
-  const status = useSessionStore((state) => state.status);
+  const { user, status } = useSession();
   const logout = useLogoutMutation();
 
   if (status === "idle" || status === "loading") {

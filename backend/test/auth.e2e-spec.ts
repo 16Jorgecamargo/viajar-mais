@@ -1,12 +1,25 @@
 import request from 'supertest';
+import { EmailVerificationCode } from '../src/modules/auth/entities/email-verification-code.entity';
+import { MailService } from '../src/modules/notifications/channels/mail.service';
 import { API, cookieValue, createTestApp, TestApp } from './test-app';
 
 describe('Auth (e2e)', () => {
   let ctx: TestApp;
+  const sentMail: { to: string; subject: string }[] = [];
 
   beforeAll(async () => {
     ctx = await createTestApp();
+    jest.spyOn(ctx.app.get(MailService), 'sendInBackground').mockImplementation((message) => {
+      sentMail.push({ to: message.to, subject: message.subject });
+    });
   });
+
+  const lastCodeFor = (email: string): string => {
+    const message = [...sentMail].reverse().find((entry) => entry.to === email);
+    const match = message ? /(\d{6})/.exec(message.subject) : null;
+    if (!match) throw new Error(`no verification code sent to ${email}`);
+    return match[1];
+  };
 
   afterAll(async () => {
     await ctx.close();
@@ -20,8 +33,35 @@ describe('Auth (e2e)', () => {
     acceptTerms: true,
   };
 
-  it('registers a tourist, sets httpOnly session cookies and normalizes the e-mail', async () => {
+  it('registers a tourist without a session until the e-mail code is confirmed', async () => {
     const response = await request(ctx.app.getHttpServer()).post(`${API}/auth/register`).send(registration).expect(201);
+    expect(response.body).toEqual({ verificationRequired: true, email: 'marina.souza@example.com', user: null });
+    expect(response.headers['set-cookie']).toBeUndefined();
+    const stored = await ctx.dataSource.manager.getRepository(EmailVerificationCode).find();
+    expect(stored).toHaveLength(1);
+    expect(stored[0].codeHash).toMatch(/^[a-f0-9]{64}$/);
+    expect(stored[0].codeHash).not.toContain(lastCodeFor('marina.souza@example.com'));
+
+    const blocked = await request(ctx.app.getHttpServer())
+      .post(`${API}/auth/login`)
+      .send({ email: 'marina.souza@example.com', password: 'Senha123' })
+      .expect(403);
+    expect(blocked.body.error.code).toBe('EMAIL_NOT_VERIFIED');
+  });
+
+  it('counts wrong codes, then confirms the e-mail and sets httpOnly session cookies', async () => {
+    const code = lastCodeFor('marina.souza@example.com');
+    const wrong = code === '000000' ? '111111' : '000000';
+    const failed = await request(ctx.app.getHttpServer())
+      .post(`${API}/auth/verify-email`)
+      .send({ email: 'marina.souza@example.com', code: wrong })
+      .expect(400);
+    expect(failed.body.error).toMatchObject({ code: 'INVALID_TOKEN', message: 'Código incorreto. Restam 4 tentativas.' });
+
+    const response = await request(ctx.app.getHttpServer())
+      .post(`${API}/auth/verify-email`)
+      .send({ email: 'Marina.Souza@Example.com', code })
+      .expect(200);
     expect(response.body.user).toMatchObject({
       name: 'Marina Souza',
       email: 'marina.souza@example.com',
@@ -38,6 +78,60 @@ describe('Auth (e2e)', () => {
     expect(access).toMatch(/Path=\//);
     expect(refresh).toMatch(/HttpOnly/);
     expect(response.body.user.passwordHash).toBeUndefined();
+
+    const again = await request(ctx.app.getHttpServer())
+      .post(`${API}/auth/verify-email`)
+      .send({ email: 'marina.souza@example.com', code })
+      .expect(409);
+    expect(again.body.error.code).toBe('CONFLICT');
+  });
+
+  it('locks the code after five wrong attempts and lets the person ask for a new one after the cooldown', async () => {
+    const email = 'bloqueio@example.com';
+    await request(ctx.app.getHttpServer()).post(`${API}/auth/register`).send({ ...registration, email }).expect(201);
+    const code = lastCodeFor(email);
+    const wrong = code === '000000' ? '111111' : '000000';
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      await request(ctx.app.getHttpServer()).post(`${API}/auth/verify-email`).send({ email, code: wrong }).expect(400);
+    }
+    const locked = await request(ctx.app.getHttpServer()).post(`${API}/auth/verify-email`).send({ email, code }).expect(400);
+    expect(locked.body.error.message).toBe('Muitas tentativas erradas. Peça um novo código.');
+
+    const sentBefore = sentMail.length;
+    const tooSoon = await request(ctx.app.getHttpServer()).post(`${API}/auth/resend-verification`).send({ email }).expect(200);
+    expect(tooSoon.body.message).toMatch(/a cada 60 segundos/);
+    expect(sentMail.length).toBe(sentBefore);
+
+    await ctx.dataSource.manager
+      .getRepository(EmailVerificationCode)
+      .createQueryBuilder()
+      .update()
+      .set({ createdAt: new Date(Date.now() - 2 * 60_000) })
+      .execute();
+    await request(ctx.app.getHttpServer()).post(`${API}/auth/resend-verification`).send({ email }).expect(200);
+    expect(sentMail.length).toBe(sentBefore + 1);
+    const fresh = lastCodeFor(email);
+    await request(ctx.app.getHttpServer()).post(`${API}/auth/verify-email`).send({ email, code: fresh }).expect(200);
+
+    const unknown = await request(ctx.app.getHttpServer())
+      .post(`${API}/auth/resend-verification`)
+      .send({ email: 'ninguem@example.com' })
+      .expect(200);
+    expect(unknown.body.message).toBe(tooSoon.body.message);
+  });
+
+  it('refuses an expired code', async () => {
+    const email = 'expirado@example.com';
+    await request(ctx.app.getHttpServer()).post(`${API}/auth/register`).send({ ...registration, email }).expect(201);
+    const code = lastCodeFor(email);
+    await ctx.dataSource.manager
+      .getRepository(EmailVerificationCode)
+      .createQueryBuilder()
+      .update()
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .execute();
+    const response = await request(ctx.app.getHttpServer()).post(`${API}/auth/verify-email`).send({ email, code }).expect(400);
+    expect(response.body.error.message).toBe('Este código expirou. Peça um novo.');
   });
 
   it('rejects a duplicated e-mail with 409 EMAIL_IN_USE', async () => {

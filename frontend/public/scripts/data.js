@@ -104,7 +104,7 @@ Viajar.routes = (function () {
         checkIn: isExperience ? "" : source.checkIn,
         checkOut: isExperience ? "" : source.checkOut,
         data: isExperience ? source.date : "",
-        hospedes: isExperience ? "" : source.guests
+        hospedes: isExperience ? source.participants : source.guests
       });
     },
     destinations: () => "/destinos",

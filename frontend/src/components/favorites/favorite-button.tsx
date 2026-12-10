@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { cn } from "@/lib/cn";
 import { useIsFavorite, useToggleFavoriteMutation } from "@/features/favorites/hooks";
-import { useSessionStore } from "@/stores/session";
+import { useSession } from "@/features/auth/session-context";
 
 interface FavoriteButtonProps {
   target: FavoriteTarget;
@@ -18,7 +18,7 @@ interface FavoriteButtonProps {
 }
 
 export function FavoriteButton({ target, id, name, variant = "floating", className }: FavoriteButtonProps) {
-  const status = useSessionStore((state) => state.status);
+  const { status } = useSession();
   const favorite = useIsFavorite(target, id);
   const toggle = useToggleFavoriteMutation();
   const router = useRouter();

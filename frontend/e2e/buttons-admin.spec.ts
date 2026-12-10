@@ -1,4 +1,5 @@
 import { expect, request, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
+import { confirmRegistration } from "./mailbox";
 
 const PASSWORD = "Viajar@2026";
 const ADMIN_EMAIL = "admin@viajar.local";
@@ -69,6 +70,7 @@ async function registerUser(tag: string): Promise<{ context: APIRequestContext; 
     data: { name, email, phone: "(41) 99999-0000", password: PASSWORD, acceptTerms: true, marketingOptIn: false },
   });
   expect(response.ok(), await response.text()).toBeTruthy();
+  await confirmRegistration(context, API, response, email);
   return { context, name, email };
 }
 
@@ -524,8 +526,8 @@ test.describe("botões do painel administrativo", () => {
     await expectAdminShell(page);
 
     for (const [tab, createLabel] of [["Promoções", "Nova promoção"], ["Cupons", "Novo cupom"], ["Benefícios", "Novo benefício"]] as const) {
-      await page.getByRole("tab", { name: tab }).click();
-      await expect(page.getByRole("tab", { name: tab })).toHaveAttribute("aria-selected", "true");
+      await page.getByRole("tab", { name: tab, exact: true }).click();
+      await expect(page.getByRole("tab", { name: tab, exact: true })).toHaveAttribute("aria-selected", "true");
       const createButton = page.getByRole("main").getByRole("button", { name: createLabel });
       await createButton.click();
       const dialog = page.getByRole("dialog");
@@ -533,6 +535,9 @@ test.describe("botões do painel administrativo", () => {
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
     }
+    await page.getByRole("tab", { name: "Resultados de cupons", exact: true }).click();
+    await expect(page.getByRole("tab", { name: "Resultados de cupons", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("LANCAMENTO15").filter({ visible: true }).first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 

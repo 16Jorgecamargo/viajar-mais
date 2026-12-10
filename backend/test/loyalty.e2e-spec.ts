@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { AuditLog } from '../src/modules/audit/entities/audit-log.entity';
 import { Coupon } from '../src/modules/loyalty/entities/coupon.entity';
+import { LoyaltyAccount } from '../src/modules/loyalty/entities/loyalty-account.entity';
+import { LoyaltyService } from '../src/modules/loyalty/loyalty.service';
 import { ReservationsService } from '../src/modules/reservations/reservations.service';
 import {
   approvedCard,
@@ -47,6 +49,7 @@ describe('Loyalty program (e2e)', () => {
       nextTier: 'pinhao',
       pointsToNextTier: 500,
       progressPercent: 0,
+      pointsExpireAt: null,
     });
   });
 
@@ -66,6 +69,9 @@ describe('Loyalty program (e2e)', () => {
 
     const account = await tourist.get(`${API}/loyalty/account`).expect(200);
     expect(account.body).toMatchObject({ balance: 61, lifetimePoints: 61, tier: 'semente', pointsToNextTier: 439 });
+    const expiresIn = new Date(account.body.pointsExpireAt).getTime() - Date.now();
+    expect(expiresIn).toBeGreaterThan(360 * 86_400_000);
+    expect(expiresIn).toBeLessThan(367 * 86_400_000);
     const history = await tourist.get(`${API}/loyalty/transactions`).expect(200);
     expect(history.body.data).toEqual([
       expect.objectContaining({ type: 'earn', points: 61, reservationCode: created.body.code }),
@@ -169,5 +175,85 @@ describe('Loyalty program (e2e)', () => {
 
     const mine = await tourist.get(`${API}/loyalty/coupons`).expect(200);
     expect(mine.body.map((item: { code: string }) => item.code)).toContain(redeemed.body.coupon.code);
+  });
+
+  it('limits a coupon per person, frees the use on cancellation and locks the code after the first use', async () => {
+    const coupon = await admin
+      .post(`${API}/admin/coupons`)
+      .send({ code: 'UMAVEZ', description: 'Uma vez por pessoa', discountType: 'fixed', discountValue: 1000, maxUsesPerUser: 1 })
+      .expect(201);
+    expect(coupon.body).toMatchObject({ maxUsesPerUser: 1, maxUses: null });
+    const book = async (offset: number) => {
+      const stay = await createStay(ctx, geo, partner, { basePriceCents: 20000 });
+      return tourist
+        .post(`${API}/reservations`)
+        .send({ selection: lodgingSelection(stay.unitId, offset, 1), idempotencyKey: randomUUID(), couponCode: 'UMAVEZ' });
+    };
+    const first = await book(20);
+    expect(first.status).toBe(201);
+    const second = await book(22);
+    expect(second.status).toBe(422);
+    expect(second.body.error).toMatchObject({ code: 'COUPON_INVALID', message: 'Você já usou este cupom. Ele vale uma vez por pessoa.' });
+
+    const renamed = await admin.patch(`${API}/admin/coupons/${coupon.body.id}`).send({ code: 'OUTRONOME' }).expect(400);
+    expect(renamed.body.error.message).toBe('O código não pode mudar depois que o cupom já foi usado. Desative este e crie outro.');
+    await admin.patch(`${API}/admin/coupons/${coupon.body.id}`).send({ description: 'Texto novo' }).expect(200);
+
+    await tourist.post(`${API}/reservations/${first.body.code}/cancel`).send({ reason: 'Mudança de planos' }).expect(200);
+    const third = await book(24);
+    expect(third.status).toBe(201);
+  });
+
+  it('reports coupon results for admins with uses, discount and net revenue', async () => {
+    await tourist.get(`${API}/admin/coupons/analytics`).expect(403);
+    const stay = await createStay(ctx, geo, partner, { basePriceCents: 25000 });
+    await admin
+      .post(`${API}/admin/coupons`)
+      .send({ code: 'ANALISE10', description: 'Dez por cento', discountType: 'percent', discountValue: 10 })
+      .expect(201);
+    const created = await tourist
+      .post(`${API}/reservations`)
+      .send({ selection: lodgingSelection(stay.unitId, 30, 2), idempotencyKey: randomUUID(), couponCode: 'ANALISE10' })
+      .expect(201);
+    await tourist.post(`${API}/reservations/${created.body.code}/pay`).send(approvedCard).expect(200);
+    await tourist
+      .post(`${API}/reservations`)
+      .send({ selection: lodgingSelection(stay.unitId, 33, 1), idempotencyKey: randomUUID(), couponCode: 'ANALISE10' })
+      .expect(201);
+
+    const report = await admin.get(`${API}/admin/coupons/analytics`).expect(200);
+    const row = report.body.rows.find((entry: { code: string }) => entry.code === 'ANALISE10');
+    expect(row).toMatchObject({
+      reservations: 2,
+      paidReservations: 1,
+      cancelledReservations: 0,
+      discountCents: 5000,
+      grossCents: 45000,
+      refundedCents: 0,
+      netCents: 45000,
+      conversionPercent: 50,
+      personal: false,
+    });
+    expect(report.body.totals.discountCents).toBeGreaterThanOrEqual(5000);
+    const empty = await admin.get(`${API}/admin/coupons/analytics`).query({ from: '2099-01-01', to: '2099-01-31' }).expect(200);
+    expect(empty.body.rows.find((entry: { code: string }) => entry.code === 'ANALISE10')).toMatchObject({ reservations: 0 });
+    await admin.get(`${API}/admin/coupons/analytics`).query({ from: '2099-02-01', to: '2099-01-01' }).expect(400);
+  });
+
+  it('expires the balance after twelve months without activity and keeps the tier', async () => {
+    const before = await tourist.get(`${API}/loyalty/account`).expect(200);
+    expect(before.body.balance).toBeGreaterThan(0);
+    const repository = ctx.dataSource.manager.getRepository(LoyaltyAccount);
+    const account = await repository.findOneByOrFail({ balance: before.body.balance, lifetimePoints: before.body.lifetimePoints });
+    await repository.update({ userId: account.userId }, { pointsExpireAt: new Date(Date.now() - 60_000) });
+
+    const service = ctx.app.get(LoyaltyService);
+    expect(await service.expireStalePoints()).toBe(1);
+    expect(await service.expireStalePoints()).toBe(0);
+
+    const after = await tourist.get(`${API}/loyalty/account`).expect(200);
+    expect(after.body).toMatchObject({ balance: 0, lifetimePoints: before.body.lifetimePoints, tier: before.body.tier, pointsExpireAt: null });
+    const history = await tourist.get(`${API}/loyalty/transactions`).query({ type: 'expire' }).expect(200);
+    expect(history.body.data).toEqual([expect.objectContaining({ type: 'expire', points: before.body.balance })]);
   });
 });

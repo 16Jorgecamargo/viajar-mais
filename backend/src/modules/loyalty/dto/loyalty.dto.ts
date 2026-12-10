@@ -3,6 +3,8 @@ import {
   benefitListQuerySchema,
   benefitSchema,
   benefitUpdateSchema,
+  couponAnalyticsQuerySchema,
+  couponAnalyticsSchema,
   couponInputSchema,
   couponListQuerySchema,
   couponSchema,
@@ -32,3 +34,5 @@ export class CouponListQueryDto extends createZodDto(couponListQuerySchema) {}
 export class CouponInputDto extends createZodDto(couponInputSchema) {}
 export class CouponUpdateDto extends createZodDto(couponUpdateSchema) {}
 export class RedeemBenefitResultDto extends createZodDto(redeemBenefitResultSchema) {}
+export class CouponAnalyticsDto extends createZodDto(couponAnalyticsSchema) {}
+export class CouponAnalyticsQueryDto extends createZodDto(couponAnalyticsQuerySchema) {}

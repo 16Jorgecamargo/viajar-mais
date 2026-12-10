@@ -5,6 +5,7 @@ export * from './reservations';
 export * from './users';
 export * from './partners';
 export * from './notifications';
+export * from './cards';
 export * from './payments';
 export * from './loyalty';
 export * from './reviews';

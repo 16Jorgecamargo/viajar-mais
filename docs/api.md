@@ -20,7 +20,7 @@ API REST do back-end NestJS. A referência viva e navegável é o Swagger; este 
 
 ## Autenticação
 
-A sessão usa dois cookies `httpOnly` e `SameSite=Lax`, definidos por `POST /auth/login` (ou `/auth/register`):
+A sessão usa dois cookies `httpOnly` e `SameSite=Lax`, definidos por `POST /auth/login` ou `POST /auth/verify-email`. O cadastro (`POST /auth/register`) não abre sessão: ele responde `verificationRequired: true` e envia um código de 6 números por e-mail, que é confirmado em `/auth/verify-email` (reenvio em `/auth/resend-verification`). Com `EMAIL_VERIFICATION_REQUIRED=false` ou `MAIL_ENABLED=false`, o cadastro já abre a sessão:
 
 | Cookie | Conteúdo | Validade |
 |---|---|---|
@@ -154,24 +154,24 @@ A reserva segura o estoque por 15 minutos (`expiresAt`). Repetir exatamente a me
 
 ### 5. Pagar (simulação)
 
-Um cartão terminado em `0000` é sempre recusado (status 422), e a reserva continua aguardando pagamento:
+O número do cartão passa pela verificação de Luhn e a validade não pode estar no passado. O CVV não é enviado. Um cartão terminado em `0000` é sempre recusado (status 422), e a reserva continua aguardando pagamento:
 
 ```bash
 curl -s -b jar.txt -X POST http://localhost:3333/api/v1/reservations/VJ-ZY6HWA/pay \
   -H 'Content-Type: application/json' \
-  -d '{"method":"demo_card","cardHolder":"MARINA SOUZA","cardLastDigits":"0000"}'
+  -d '{"method":"demo_card","card":{"holder":"MARINA SOUZA","number":"4242424242420000","expMonth":12,"expYear":2030}}'
 ```
 
 ```json
 {"error":{"code":"PAYMENT_DECLINED","message":"Pagamento recusado pela simulação. Cartões de demonstração terminados em 0000 são sempre recusados. Tente outro cartão ou método."}}
 ```
 
-Com outro final, o pagamento é aprovado, a reserva vira `confirmed` e o comprovante é emitido:
+Com outro final, o pagamento é aprovado, a reserva vira `confirmed` e o comprovante é emitido. Com `"saveCard":true` o cartão fica salvo (só bandeira, final e validade) e pode ser usado depois com `{"method":"demo_card","savedCardId":"<id>"}`:
 
 ```bash
 curl -s -b jar.txt -X POST http://localhost:3333/api/v1/reservations/VJ-ZY6HWA/pay \
   -H 'Content-Type: application/json' \
-  -d '{"method":"demo_card","cardHolder":"MARINA SOUZA","cardLastDigits":"4242"}'
+  -d '{"method":"demo_card","card":{"holder":"MARINA SOUZA","number":"4242424242424242","expMonth":12,"expYear":2030}}'
 ```
 
 ```json
@@ -255,6 +255,8 @@ Tabela gerada a partir do Swagger (`/api/docs-json`), 190 operações agrupadas 
 | `POST` | `/auth/refresh` | público |
 | `POST` | `/auth/logout` | público |
 | `GET` | `/auth/me` | autenticado |
+| `POST` | `/auth/verify-email` | público |
+| `POST` | `/auth/resend-verification` | público |
 | `POST` | `/auth/forgot-password` | público |
 | `POST` | `/auth/reset-password` | público |
 | `PATCH` | `/auth/password` | autenticado |
@@ -270,6 +272,10 @@ Tabela gerada a partir do Swagger (`/api/docs-json`), 190 operações agrupadas 
 | `PUT` | `/users/me/interests` | autenticado |
 | `GET` | `/users/me/export` | autenticado |
 | `DELETE` | `/users/me` | autenticado |
+| `GET` | `/users/me/cards` | autenticado |
+| `POST` | `/users/me/cards` | autenticado |
+| `PATCH` | `/users/me/cards/{id}` | autenticado |
+| `DELETE` | `/users/me/cards/{id}` | autenticado |
 
 ### partners
 
@@ -312,6 +318,7 @@ Tabela gerada a partir do Swagger (`/api/docs-json`), 190 operações agrupadas 
 | `PATCH` | `/admin/benefits/{id}` | admin |
 | `DELETE` | `/admin/benefits/{id}` | admin |
 | `GET` | `/admin/coupons` | admin |
+| `GET` | `/admin/coupons/analytics` | admin |
 | `POST` | `/admin/coupons` | admin |
 | `PATCH` | `/admin/coupons/{id}` | admin |
 | `DELETE` | `/admin/coupons/{id}` | admin |

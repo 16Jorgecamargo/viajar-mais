@@ -48,6 +48,7 @@ export async function createTestApp(): Promise<TestApp> {
             phone: '(41) 99999-0000',
             passwordHash,
             pushTopic: generatePushTopic(),
+            emailVerifiedAt: new Date(),
             marketingOptIn: false,
             acceptedTermsAt: new Date(),
             roles,

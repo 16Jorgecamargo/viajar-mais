@@ -6,7 +6,7 @@ Projeto da disciplina CC6PDSW (UTFPR), Tema 5: Sistema de Reserva de Hospedagens
 
 Quem planeja uma viagem ao Paraná costuma procurar hospedagem em um lugar, passeios em outro e organizar tudo em anotações soltas. Os pequenos estabelecimentos e guias locais, por sua vez, têm pouca visibilidade e controlam calendário, preço e reservas de forma manual, o que gera conflito de datas, overbooking e retrabalho.
 
-O problema que o Viajar+ resolve é a falta de um ambiente único em que o viajante pesquise, compare, reserve e organize hospedagens e experiências de um destino, e em que parceiros locais administrem seus serviços e reservas com consistência, sob a supervisão de uma administração.
+O problema que o Viajar+ resolve é a falta de um ambiente único em que o viajante pesquise, compare pela lista de resultados, reserve e organize hospedagens e experiências de um destino, e em que parceiros locais administrem seus serviços e reservas com consistência, sob a supervisão de uma administração.
 
 ## 2. Visão do produto
 

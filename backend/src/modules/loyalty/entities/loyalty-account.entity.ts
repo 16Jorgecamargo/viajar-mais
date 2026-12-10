@@ -1,6 +1,6 @@
 import { loyaltyTiers } from '@viajar/contracts';
 import { Check, Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { enumCheck, uuidColumn } from '../../../database/column-types';
+import { enumCheck, nullableDateTimeColumn, uuidColumn } from '../../../database/column-types';
 import { User } from '../../users/entities/user.entity';
 
 @Entity()
@@ -22,6 +22,9 @@ export class LoyaltyAccount {
 
   @Column({ type: 'varchar', length: 20, default: 'semente' })
   tier: string;
+
+  @Column(nullableDateTimeColumn)
+  pointsExpireAt: Date | null;
 
   @CreateDateColumn()
   createdAt: Date;

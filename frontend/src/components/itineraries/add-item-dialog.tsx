@@ -1,9 +1,19 @@
 "use client";
 
-import type { AccommodationCard, ExperienceCard, FavoriteTarget, ItineraryDay, ReservationSummary } from "@viajar/contracts";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  itineraryItemFormSchema,
+  type AccommodationCard,
+  type ExperienceCard,
+  type FavoriteTarget,
+  type ItineraryDay,
+  type ItineraryItemFormValues,
+  type ReservationSummary,
+} from "@viajar/contracts";
 import { BedDouble, Check, Heart, Search, StickyNote, Tent, Ticket } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { reservationStatusMeta } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -17,7 +27,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateItineraryItemMutation, useItineraryFavoritesQuery, useItinerarySearchQuery } from "@/features/itineraries/hooks";
 import { useReservationsQuery } from "@/features/reservations/hooks";
-import { errorMessage, fieldErrorsFromDetails, isApiError } from "@/lib/api-error";
+import { errorMessage } from "@/lib/api-error";
+import { applyApiError } from "@/lib/form-errors";
 import { cn } from "@/lib/cn";
 import { formatCents, formatDate } from "@/lib/format";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
@@ -252,45 +263,42 @@ export function AddItemDialog({ itineraryId, days, day, onOpenChange }: AddItemD
 
 function AddItemForm({ itineraryId, days, initialDay, onDone }: { itineraryId: string; days: ItineraryDay[]; initialDay: ItineraryDay; onDone: () => void }) {
   const [tab, setTab] = useState<TabValue>("favorites");
-  const [dayId, setDayId] = useState(initialDay.id);
   const [selected, setSelected] = useState<Pick | null>(null);
-  const [startTime, setStartTime] = useState("");
-  const [endTime, setEndTime] = useState("");
-  const [note, setNote] = useState("");
-  const [errors, setErrors] = useState<Record<string, string>>({});
   const mutation = useCreateItineraryItemMutation(itineraryId);
   const isNote = tab === "note";
+  const form = useForm<ItineraryItemFormValues>({
+    resolver: zodResolver(itineraryItemFormSchema),
+    mode: "onBlur",
+    reValidateMode: "onChange",
+    defaultValues: { isNote: false, dayId: initialDay.id, targetId: null, reservationId: null, startTime: "", endTime: "", note: "" },
+  });
+  const { errors } = form.formState;
 
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    const nextErrors: Record<string, string> = {};
-    if (isNote && !note.trim()) nextErrors.note = "Escreva a anotação";
-    if (!isNote && !selected) nextErrors.targetId = "Escolha uma hospedagem ou experiência";
-    if (startTime && endTime && endTime < startTime) nextErrors.endTime = "O fim precisa ser depois do início";
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
-    const input = isNote
-      ? { kind: "note" as const, note: note.trim(), startTime: startTime || null, endTime: endTime || null }
-      : {
-          kind: selected!.kind,
-          targetId: selected!.targetId,
-          reservationId: selected!.reservationId,
-          startTime: startTime || null,
-          endTime: endTime || null,
-          note: note.trim() || null,
-        };
+  function choose(pick: Pick | null) {
+    setSelected(pick);
+    form.setValue("targetId", pick?.targetId ?? null, { shouldValidate: form.formState.isSubmitted });
+    form.setValue("reservationId", pick?.reservationId ?? null);
+  }
+
+  const submit = form.handleSubmit((values) => {
+    const times = { startTime: values.startTime || null, endTime: values.endTime || null };
+    const input =
+      values.isNote || !selected
+        ? { kind: "note" as const, note: values.note, ...times }
+        : { kind: selected.kind, targetId: selected.targetId, reservationId: values.reservationId, note: values.note || null, ...times };
     mutation.mutate(
-      { dayId, input },
+      { dayId: values.dayId, input },
       {
         onSuccess: onDone,
         onError: (error) => {
-          if (isApiError(error)) setErrors(fieldErrorsFromDetails(error.details));
+          applyApiError(error, form.setError, ["startTime", "endTime", "note", "targetId", "reservationId"]);
         },
       },
     );
-  }
+  });
 
-  const apiError = mutation.isError && !Object.keys(errors).length ? errorMessage(mutation.error) : (errors.targetId ?? errors.reservationId ?? null);
+  const fieldErrorMessage = errors.targetId?.message ?? errors.reservationId?.message ?? null;
+  const apiError = fieldErrorMessage ?? (mutation.isError && !Object.keys(errors).length ? errorMessage(mutation.error) : null);
 
   return (
     <form onSubmit={submit} className="flex min-w-0 flex-col gap-5" noValidate>
@@ -302,8 +310,9 @@ function AddItemForm({ itineraryId, days, initialDay, onDone }: { itineraryId: s
         value={tab}
         onValueChange={(value) => {
           setTab(value as TabValue);
-          setSelected(null);
-          setErrors({});
+          choose(null);
+          form.setValue("isNote", value === "note");
+          form.clearErrors();
         }}
       >
         <TabsList aria-label="Origem da atividade" className="grid w-full grid-cols-4">
@@ -326,18 +335,18 @@ function AddItemForm({ itineraryId, days, initialDay, onDone }: { itineraryId: s
         </TabsList>
         <div className="mt-4 max-h-[40dvh] overflow-y-auto pr-1">
           <TabsContent value="favorites">
-            <FavoritesTab active={tab === "favorites"} selected={selected} onSelect={setSelected} />
+            <FavoritesTab active={tab === "favorites"} selected={selected} onSelect={choose} />
           </TabsContent>
           <TabsContent value="search">
-            <SearchTab active={tab === "search"} selected={selected} onSelect={setSelected} />
+            <SearchTab active={tab === "search"} selected={selected} onSelect={choose} />
           </TabsContent>
           <TabsContent value="reservations">
-            <ReservationsTab selected={selected} onSelect={setSelected} />
+            <ReservationsTab selected={selected} onSelect={choose} />
           </TabsContent>
           <TabsContent value="note">
-            <FormField label="Anotação" required error={errors.note}>
+            <FormField label="Anotação" required error={errors.note?.message}>
               {(control) => (
-                <Textarea {...control} value={note} onChange={(event) => setNote(event.target.value)} rows={4} maxLength={1000} placeholder="Ex.: Levar casaco, a serra esfria à noite." />
+                <Textarea {...control} {...form.register("note")} rows={4} maxLength={1000} placeholder="Ex.: Levar casaco, a serra esfria à noite." />
               )}
             </FormField>
           </TabsContent>
@@ -345,9 +354,13 @@ function AddItemForm({ itineraryId, days, initialDay, onDone }: { itineraryId: s
       </Tabs>
 
       <div className="grid gap-4 border-t border-dashed border-cream-500 pt-4 sm:grid-cols-3">
-        <FormField label="Dia" className="sm:col-span-1">
+        <FormField label="Dia" className="sm:col-span-1" error={errors.dayId?.message}>
           {(control) => (
-            <Select value={dayId} onValueChange={setDayId}>
+            <Controller
+              control={form.control}
+              name="dayId"
+              render={({ field }) => (
+            <Select value={field.value} onValueChange={field.onChange}>
               <SelectTrigger id={control.id} aria-describedby={control["aria-describedby"]}>
                 <SelectValue />
               </SelectTrigger>
@@ -359,17 +372,19 @@ function AddItemForm({ itineraryId, days, initialDay, onDone }: { itineraryId: s
                 ))}
               </SelectContent>
             </Select>
+              )}
+            />
           )}
         </FormField>
-        <FormField label="Início" error={errors.startTime}>
-          {(control) => <Input {...control} type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} />}
+        <FormField label="Início" error={errors.startTime?.message}>
+          {(control) => <Input {...control} type="time" {...form.register("startTime")} />}
         </FormField>
-        <FormField label="Fim" error={errors.endTime}>
-          {(control) => <Input {...control} type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} />}
+        <FormField label="Fim" error={errors.endTime?.message}>
+          {(control) => <Input {...control} type="time" {...form.register("endTime")} />}
         </FormField>
         {!isNote ? (
-          <FormField label="Observação" hint="Opcional." className="sm:col-span-3">
-            {(control) => <Input {...control} value={note} onChange={(event) => setNote(event.target.value)} maxLength={1000} placeholder="Ex.: Pedir quarto com vista" />}
+          <FormField label="Observação" hint="Opcional." className="sm:col-span-3" error={errors.note?.message}>
+            {(control) => <Input {...control} {...form.register("note")} maxLength={1000} placeholder="Ex.: Pedir quarto com vista" />}
           </FormField>
         ) : null}
       </div>

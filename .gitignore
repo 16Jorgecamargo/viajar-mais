@@ -15,5 +15,6 @@ frontend/test-results/
 frontend/playwright-report/
 .DS_Store
 *.log
-.claude/settings.local.json
+.claude/
+docs/prompt.md
 .vercel

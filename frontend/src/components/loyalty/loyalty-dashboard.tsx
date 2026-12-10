@@ -1,7 +1,7 @@
 "use client";
 
 import { loyaltyTransactionTypes, type LoyaltyTransactionType, type LoyaltyTransactionView } from "@viajar/contracts";
-import { ArrowDownRight, ArrowUpRight, RotateCcw, Ticket } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Hourglass, RotateCcw, Ticket } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -26,6 +26,7 @@ const transactionMeta: Record<LoyaltyTransactionType, { label: string; filterLab
   earn: { label: "Ganhou", filterLabel: "Ganhos", icon: ArrowUpRight, tone: "text-moss-700 bg-moss-100" },
   redeem: { label: "Resgatou", filterLabel: "Resgates", icon: ArrowDownRight, tone: "text-terracotta-700 bg-orange-100" },
   reverse: { label: "Estornou", filterLabel: "Estornos", icon: RotateCcw, tone: "text-petrol-700 bg-petrol-100" },
+  expire: { label: "Venceu", filterLabel: "Vencidos", icon: Hourglass, tone: "text-ink-soft bg-cream-200" },
 };
 
 function AccountSummary() {
@@ -55,6 +56,14 @@ function AccountSummary() {
           Nível <strong className="font-semibold text-terracotta-700">{meta.label}</strong>. {meta.tagline}
         </p>
         <p className="text-[0.9rem] text-ink-muted">{formatNumber(data.lifetimePoints)} pontos acumulados desde o começo.</p>
+        {data.pointsExpireAt ? (
+          <p className="flex items-start gap-1.5 text-[0.9rem] text-ink-muted">
+            <Hourglass aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-terracotta-700" />
+            <span>
+              O saldo vence em <strong className="font-semibold text-ink-soft">{formatDate(data.pointsExpireAt)}</strong> se não houver reserva concluída ou resgate até lá.
+            </span>
+          </p>
+        ) : null}
       </div>
       <div className="flex flex-col gap-4">
         <TierProgress account={data} />

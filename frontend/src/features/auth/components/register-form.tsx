@@ -19,6 +19,7 @@ import { navigateTo } from "@/lib/navigation";
 import { formatPhoneBR } from "@/lib/phone";
 import { homeForRoles, safeNextPath } from "@/lib/roles";
 import { useRegisterMutation } from "../hooks";
+import { verifyEmailHref } from "../verify-email-href";
 import { AuthCard } from "./auth-card";
 import { PasswordInput } from "./password-input";
 
@@ -43,7 +44,12 @@ export function RegisterForm({ nextParam }: { nextParam?: string | null }) {
   const onSubmit = handleSubmit((values) => {
     setFormError(null);
     registerUser.mutate(values, {
-      onSuccess: (user) => {
+      onSuccess: (result) => {
+        if (!result.user) {
+          router.replace(verifyEmailHref(result.email, next));
+          return;
+        }
+        const user = result.user;
         toast.success(`Boas-vindas, ${user.name.split(" ")[0] ?? user.name}! Sua conta está pronta.`);
         navigateTo(next ?? homeForRoles(user.roles), (href) => router.replace(href));
       },
@@ -123,7 +129,15 @@ export function RegisterForm({ nextParam }: { nextParam?: string | null }) {
                     className="mt-0.5"
                   />
                   <Label htmlFor="accept-terms" className="font-normal leading-snug text-ink">
-                    Li e aceito os termos de uso e a política de privacidade da Viajar+, incluindo o uso dos meus dados para reservas.
+                    Li e aceito os{" "}
+                    <Link href="/termos" target="_blank" className="font-semibold text-forest-900 underline underline-offset-2">
+                      termos de uso
+                    </Link>{" "}
+                    e a{" "}
+                    <Link href="/privacidade" target="_blank" className="font-semibold text-forest-900 underline underline-offset-2">
+                      política de privacidade
+                    </Link>{" "}
+                    da Viajar+, incluindo o uso dos meus dados para reservas.
                   </Label>
                 </div>
                 <FieldError id="accept-terms-error" message={errors.acceptTerms?.message} className="pl-9" />

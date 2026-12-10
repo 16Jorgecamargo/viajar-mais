@@ -121,6 +121,7 @@ export class ReservationsService {
   async quote(userId: string, input: QuoteRequest): Promise<QuoteResponse> {
     const manager = this.reservationsRepository.manager;
     const prepared = await this.prepare(input.selection, manager, new Date());
+    await this.assertNotOwnListing(userId, prepared, manager);
     const coupon = input.couponCode
       ? await this.evaluateCoupon(input.couponCode, userId, prepared.subtotalCents, manager)
       : { coupon: null, discountCents: 0, error: null };
@@ -150,6 +151,7 @@ export class ReservationsService {
       const now = new Date();
       const prepared = await this.prepare(input.selection, manager, now);
       let coupon: CouponOutcome = { coupon: null, discountCents: 0, error: null };
+      await this.assertNotOwnListing(user.id, prepared, manager);
       if (input.couponCode) {
         coupon = await this.evaluateCoupon(input.couponCode, user.id, prepared.subtotalCents, manager);
         if (coupon.error) {
@@ -157,6 +159,9 @@ export class ReservationsService {
         }
       }
       if (!prepared.available) throw unavailable(prepared.kind);
+      if (coupon.coupon && !(await this.reservationsRepository.incrementCouponUse(coupon.coupon.id, manager))) {
+        throw new DomainException('COUPON_INVALID', 'Este cupom já atingiu o limite de usos.', HttpStatus.UNPROCESSABLE_ENTITY);
+      }
       await this.reserveInventory(prepared, now, manager);
       const code = await this.uniqueCode(manager);
       const reservation = await this.reservationsRepository.saveReservation(
@@ -341,12 +346,22 @@ export class ReservationsService {
       }
       if (!prepared.available) throw unavailable(prepared.kind);
       await this.reserveInventory(prepared, now, manager);
-      const discountCents = reservation.coupon
-        ? discountFor(reservation.coupon.discountType, reservation.coupon.discountValue, prepared.subtotalCents)
-        : 0;
+      let discountCents = 0;
+      if (reservation.coupon) {
+        const error = couponError(reservation.coupon, user.id, prepared.subtotalCents, now, { alreadyHeld: true });
+        if (error) {
+          throw new DomainException(
+            'COUPON_INVALID',
+            `A alteração não mantém as regras do cupom ${reservation.coupon.code}: ${error}`,
+            HttpStatus.UNPROCESSABLE_ENTITY,
+          );
+        }
+        discountCents = discountFor(reservation.coupon.discountType, reservation.coupon.discountValue, prepared.subtotalCents);
+      }
       const totalCents = prepared.subtotalCents - discountCents;
       const paidCents = await this.reservationsRepository.paidCents(reservation.id, manager);
       const dueCents = totalCents - paidCents;
+      const wasPending = reservation.status === 'pending_payment';
       Object.assign(reservation, {
         checkIn: prepared.checkIn,
         checkOut: prepared.checkOut,
@@ -357,13 +372,21 @@ export class ReservationsService {
         totalCents,
       });
       let refundCents = 0;
+      let refundExplanation: string | null = null;
       if (dueCents > 0) {
         reservation.status = 'pending_payment';
-        reservation.expiresAt = minutesFrom(now, PAYMENT_WINDOW_MINUTES);
+        if (!wasPending || !reservation.expiresAt) reservation.expiresAt = minutesFrom(now, PAYMENT_WINDOW_MINUTES);
       } else if (paidCents > 0) {
         reservation.status = 'confirmed';
         reservation.confirmedAt = reservation.confirmedAt ?? now;
-        refundCents = -dueCents;
+        const decision = refundDecision(
+          reservation.cancellationPolicy as CancellationPolicy,
+          -dueCents,
+          reservationStart(reservation),
+          now,
+        );
+        refundCents = decision.refundCents;
+        refundExplanation = refundCents < -dueCents ? decision.explanation : null;
       }
       if (refundCents > 0) {
         reservation.refundCents += refundCents;
@@ -396,8 +419,10 @@ export class ReservationsService {
         dueCents > 0
           ? `A reserva ${reservation.code} foi alterada. Pague ${formatCents(dueCents)} em até ${PAYMENT_WINDOW_MINUTES} minutos para manter a nova data.`
           : refundCents > 0
-            ? `A reserva ${reservation.code} foi alterada e a diferença de ${formatCents(refundCents)} foi reembolsada.`
-            : `A reserva ${reservation.code} foi alterada sem diferença de valor.`;
+            ? `A reserva ${reservation.code} foi alterada e ${formatCents(refundCents)} da diferença foi reembolsado.${refundExplanation ? ` ${refundExplanation}` : ''}`
+            : dueCents < 0
+              ? `A reserva ${reservation.code} foi alterada. ${refundExplanation ?? 'A diferença não é reembolsável.'}`
+              : `A reserva ${reservation.code} foi alterada sem diferença de valor.`;
       await this.notificationsService.notify(
         reservation.userId,
         { type: 'reservation_changed', title: 'Reserva alterada', body, link: `/conta/reservas/${reservation.code}` },
@@ -533,6 +558,7 @@ export class ReservationsService {
       },
       manager,
     );
+    if (reservation.couponId) await this.reservationsRepository.releaseCouponUse(reservation.couponId, manager);
     await this.loyaltyService.reverseForReservation(reservation.id, reservation.code, manager);
   }
 
@@ -688,9 +714,21 @@ export class ReservationsService {
     };
   }
 
+  private async assertNotOwnListing(userId: string, prepared: PreparedSelection, manager: EntityManager): Promise<void> {
+    const partner = await this.reservationsRepository.findPartnerByUser(userId, manager);
+    if (partner && partner.id === prepared.partnerId) {
+      throw new DomainException(
+        'OWN_LISTING',
+        'Você não pode reservar um anúncio do seu próprio negócio.',
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+    }
+  }
+
   private async evaluateCoupon(code: string, userId: string, subtotalCents: number, manager: EntityManager): Promise<CouponOutcome> {
     const coupon = await this.reservationsRepository.findCouponByCode(code.trim().toUpperCase(), manager);
-    const error = couponError(coupon, userId, subtotalCents, new Date());
+    const userUses = coupon?.maxUsesPerUser ? await this.reservationsRepository.countUserCouponUses(coupon.id, userId, manager) : 0;
+    const error = couponError(coupon, userId, subtotalCents, new Date(), { userUses });
     if (error || !coupon) return { coupon, discountCents: 0, error: error ?? 'Cupom inválido ou inativo.' };
     return { coupon, discountCents: discountFor(coupon.discountType, coupon.discountValue, subtotalCents), error: null };
   }

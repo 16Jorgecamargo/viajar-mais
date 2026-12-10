@@ -31,7 +31,11 @@ function validity(coupon: CouponView): string {
 }
 
 function usage(coupon: CouponView): string {
-  return coupon.maxUses ? `${coupon.usedCount} de ${coupon.maxUses}` : `${coupon.usedCount} · sem limite`;
+  return coupon.maxUses ? `${coupon.usedCount}/${coupon.maxUses}` : `${coupon.usedCount} · sem limite`;
+}
+
+function perUserLimit(coupon: CouponView): string {
+  return coupon.maxUsesPerUser ? `${coupon.maxUsesPerUser} por pessoa` : "Sem limite por pessoa";
 }
 
 export function CouponsTab() {
@@ -72,6 +76,7 @@ export function CouponsTab() {
       cell: (coupon) => (
         <div className="flex flex-col gap-1">
           <span className="tabular-nums text-ink-soft">{usage(coupon)}</span>
+          <span className="text-[0.88rem] text-ink-muted">{perUserLimit(coupon)}</span>
           {coupon.userId ? <Badge tone="info" className="w-fit">Pessoal</Badge> : null}
         </div>
       ),
@@ -131,8 +136,10 @@ export function CouponsTab() {
               <span className="shrink-0 font-semibold tabular-nums text-forest-900">{formatDiscount(coupon.discountType, coupon.discountValue)}</span>
             </div>
             <p className="text-[0.9rem] text-ink-muted">
-              {validity(coupon)} · usos {usage(coupon)}
+              {validity(coupon)}
+              {coupon.minTotalCents > 0 ? ` · mín. ${formatCents(coupon.minTotalCents)}` : ""} · usos {usage(coupon)} · {perUserLimit(coupon).toLowerCase()}
             </p>
+            {coupon.userId ? <Badge tone="info" className="w-fit">Pessoal</Badge> : null}
             <div className="flex items-center justify-between gap-2">
               <ActiveSwitch checked={coupon.active} label={`Cupom ${coupon.code} ativo`} pending={toggle.isPending && toggle.variables?.id === coupon.id} onChange={(next) => onToggle(coupon, next)} />
               <div className="flex gap-1">

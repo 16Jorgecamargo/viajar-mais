@@ -207,5 +207,6 @@ export function lodgingSelection(unitId: string, checkInOffset: number, nights: 
   };
 }
 
-export const approvedCard = { method: 'demo_card', cardHolder: 'Ana Souza', cardLastDigits: '4242' };
-export const declinedCard = { method: 'demo_card', cardHolder: 'Ana Souza', cardLastDigits: '0000' };
+export const cardExpiry = { expMonth: 12, expYear: new Date().getUTCFullYear() + 3 };
+export const approvedCard = { method: 'demo_card', card: { holder: 'Ana Souza', number: '4242 4242 4242 4242', ...cardExpiry } };
+export const declinedCard = { method: 'demo_card', card: { holder: 'Ana Souza', number: '4242424242420000', ...cardExpiry } };

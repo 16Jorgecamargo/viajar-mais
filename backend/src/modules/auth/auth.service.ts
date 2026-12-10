@@ -4,6 +4,9 @@ import {
   ChangePasswordInput,
   ForgotPasswordInput,
   LoginInput,
+  RegisterResult,
+  ResendVerificationInput,
+  VerifyEmailInput,
   PartnerKind,
   PartnerStatus,
   RegisterInput,
@@ -11,7 +14,7 @@ import {
   RoleCode,
   SessionUser,
 } from '@viajar/contracts';
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { PinoLogger } from 'nestjs-pino';
 import { AppConfigService } from '../../config/app-config.service';
 import { DomainException } from '../../common/errors/domain.exception';
@@ -36,6 +39,18 @@ export const FORGOT_PASSWORD_MESSAGE =
   'Se o e-mail estiver cadastrado, você vai receber em alguns minutos um link para criar uma nova senha.';
 
 const RESET_TOKEN_TTL_MS = 30 * 60 * 1000;
+export const VERIFICATION_CODE_TTL_MS = 15 * 60 * 1000;
+export const VERIFICATION_MAX_ATTEMPTS = 5;
+export const VERIFICATION_RESEND_COOLDOWN_MS = 60 * 1000;
+export const VERIFICATION_MAX_PER_HOUR = 5;
+
+export const RESEND_VERIFICATION_MESSAGE =
+  'Se houver um cadastro aguardando confirmação com este e-mail, enviamos um novo código. Você pode pedir outro a cada 60 segundos.';
+
+export interface RegisterOutcome {
+  session: IssuedSession | null;
+  result: RegisterResult;
+}
 
 const invalidSession = () =>
   new DomainException('INVALID_TOKEN', 'Sua sessão expirou. Entre novamente.', HttpStatus.UNAUTHORIZED);
@@ -53,12 +68,13 @@ export class AuthService {
     this.logger.setContext(AuthService.name);
   }
 
-  async register(input: RegisterInput, userAgent: string | null): Promise<IssuedSession> {
+  async register(input: RegisterInput, userAgent: string | null): Promise<RegisterOutcome> {
     if (await this.authRepository.emailExists(input.email)) {
       throw new DomainException('EMAIL_IN_USE', 'Este e-mail já tem cadastro. Entre ou recupere a senha.', HttpStatus.CONFLICT, [
         { field: 'email', message: 'Este e-mail já tem cadastro.' },
       ]);
     }
+    const verificationRequired = this.verificationRequired();
     const passwordHash = await this.passwordHasher.hash(input.password);
     const user = await this.authRepository.transaction((manager) =>
       this.authRepository.createUser(
@@ -70,12 +86,64 @@ export class AuthService {
           pushTopic: generatePushTopic(),
           marketingOptIn: input.marketingOptIn,
           acceptedTermsAt: new Date(),
+          emailVerifiedAt: verificationRequired ? null : new Date(),
           roles: ['tourist'],
         },
         manager,
       ),
     );
+    if (verificationRequired) {
+      await this.sendVerificationCode(user);
+      return { session: null, result: { verificationRequired: true, email: user.email, user: null } };
+    }
+    const session = await this.issueSession(user.id, userAgent, randomUUID());
+    return { session, result: { verificationRequired: false, email: user.email, user: session.user } };
+  }
+
+  async verifyEmail(input: VerifyEmailInput, userAgent: string | null): Promise<IssuedSession> {
+    const user = await this.authRepository.findByEmailForLogin(input.email);
+    const expired = new DomainException('INVALID_TOKEN', 'Este código expirou. Peça um novo.', HttpStatus.BAD_REQUEST);
+    if (!user) throw expired;
+    if (user.emailVerifiedAt) {
+      throw new DomainException('CONFLICT', 'Este e-mail já foi confirmado. Entre com sua senha.', HttpStatus.CONFLICT);
+    }
+    const pending = await this.authRepository.findPendingVerificationCode(user.id);
+    if (!pending || new Date(pending.expiresAt).getTime() <= Date.now()) throw expired;
+    if (pending.attempts >= VERIFICATION_MAX_ATTEMPTS) {
+      throw new DomainException('INVALID_TOKEN', 'Muitas tentativas erradas. Peça um novo código.', HttpStatus.BAD_REQUEST);
+    }
+    if (!this.codeMatches(pending.codeHash, user.id, input.code)) {
+      const attempts = await this.authRepository.registerVerificationAttempt(pending.id, VERIFICATION_MAX_ATTEMPTS);
+      const remaining = Math.max(0, VERIFICATION_MAX_ATTEMPTS - attempts);
+      const message =
+        remaining > 0
+          ? `Código incorreto. ${remaining === 1 ? 'Resta 1 tentativa' : `Restam ${remaining} tentativas`}.`
+          : 'Código incorreto. Peça um novo código.';
+      throw new DomainException('INVALID_TOKEN', message, HttpStatus.BAD_REQUEST, [{ field: 'code', message }]);
+    }
+    this.assertActive(user);
+    await this.authRepository.transaction(async (manager) => {
+      if (!(await this.authRepository.consumeVerificationCode(pending.id, manager))) throw expired;
+      await this.authRepository.markEmailVerified(user.id, manager);
+    });
+    await this.authRepository.touchLastLogin(user.id);
     return this.issueSession(user.id, userAgent, randomUUID());
+  }
+
+  async resendVerification(input: ResendVerificationInput): Promise<{ message: string }> {
+    const user = await this.authRepository.findByEmailForLogin(input.email);
+    if (!user || user.emailVerifiedAt || user.status !== 'active' || !this.verificationRequired()) {
+      return { message: RESEND_VERIFICATION_MESSAGE };
+    }
+    const latest = await this.authRepository.findLatestVerificationCode(user.id);
+    const now = Date.now();
+    if (latest && now - new Date(latest.createdAt).getTime() < VERIFICATION_RESEND_COOLDOWN_MS) {
+      return { message: RESEND_VERIFICATION_MESSAGE };
+    }
+    const lastHour = await this.authRepository.countVerificationCodesSince(user.id, new Date(now - 60 * 60 * 1000));
+    if (lastHour >= VERIFICATION_MAX_PER_HOUR) return { message: RESEND_VERIFICATION_MESSAGE };
+    await this.sendVerificationCode(user);
+    return { message: RESEND_VERIFICATION_MESSAGE };
   }
 
   async login(input: LoginInput, userAgent: string | null): Promise<IssuedSession> {
@@ -87,6 +155,13 @@ export class AuthService {
     const valid = await this.passwordHasher.verify(input.password, user.passwordHash);
     if (!valid) throw this.invalidCredentials();
     this.assertActive(user);
+    if (!user.emailVerifiedAt && this.verificationRequired()) {
+      throw new DomainException(
+        'EMAIL_NOT_VERIFIED',
+        'Confirme seu e-mail para entrar. Enviamos um código de 6 números no cadastro.',
+        HttpStatus.FORBIDDEN,
+      );
+    }
     await this.authRepository.touchLastLogin(user.id);
     return this.issueSession(user.id, userAgent, randomUUID());
   }
@@ -126,6 +201,13 @@ export class AuthService {
   }
 
   async forgotPassword(input: ForgotPasswordInput): Promise<{ message: string }> {
+    if (!this.config.get('MAIL_ENABLED')) {
+      throw new DomainException(
+        'MAIL_DISABLED',
+        'O envio de e-mails está desligado nesta instalação, por isso não é possível recuperar a senha por aqui.',
+        HttpStatus.SERVICE_UNAVAILABLE,
+      );
+    }
     const user = await this.authRepository.findByEmailForLogin(input.email);
     if (user && user.status === 'active') {
       const rawToken = generateOpaqueToken();
@@ -231,6 +313,32 @@ export class AuthService {
       manager,
     );
     return { accessToken, refreshToken, refreshTokenId: stored.id };
+  }
+
+  private verificationRequired(): boolean {
+    return this.config.get('EMAIL_VERIFICATION_REQUIRED') && this.config.get('MAIL_ENABLED');
+  }
+
+  private hashCode(userId: string, code: string): string {
+    return createHmac('sha256', this.config.get('JWT_ACCESS_SECRET')).update(`${userId}:${code}`).digest('hex');
+  }
+
+  private codeMatches(storedHash: string, userId: string, code: string): boolean {
+    const expected = Buffer.from(storedHash, 'hex');
+    const actual = Buffer.from(this.hashCode(userId, code), 'hex');
+    return expected.length === actual.length && timingSafeEqual(expected, actual);
+  }
+
+  private async sendVerificationCode(user: User): Promise<void> {
+    const code = randomInt(0, 1_000_000).toString().padStart(6, '0');
+    await this.authRepository.createVerificationCode(user.id, this.hashCode(user.id, code), new Date(Date.now() + VERIFICATION_CODE_TTL_MS));
+    const link = `${this.config.get('APP_URL')}/confirmar-email?email=${encodeURIComponent(user.email)}`;
+    this.mailService.sendInBackground({
+      to: user.email,
+      subject: `Viajar+ | Seu código de confirmação: ${code}`,
+      text: `Olá, ${user.name}!\n\nSeu código para confirmar o e-mail no Viajar+ é:\n\n${code}\n\nEle vale por 15 minutos. Digite o código em ${link}\n\nSe você não criou esta conta, ignore este e-mail.\n\nEquipe Viajar+`,
+      html: `<p>Olá, ${this.escapeHtml(user.name)}!</p><p>Seu código para confirmar o e-mail no Viajar+ é:</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>Ele vale por 15 minutos. <a href="${link}">Abrir a tela de confirmação</a></p><p>Se você não criou esta conta, ignore este e-mail.</p><p>Equipe Viajar+</p>`,
+    });
   }
 
   private assertActive(user: User): void {

@@ -11,7 +11,9 @@ async function bootstrap(): Promise<void> {
   app.useLogger(app.get(Logger));
   configureApp(app);
   const port = app.get(AppConfigService).get('PORT');
-  await app.listen(port);
+  const server = await app.listen(port);
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 15_000;
   app.get(Logger).log(`Viajar+ API ouvindo em http://localhost:${port}/api/v1 (docs em /api/docs)`);
 }
 

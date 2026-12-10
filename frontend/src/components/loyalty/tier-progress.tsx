@@ -4,7 +4,7 @@ import type { LoyaltyAccountView } from "@viajar/contracts";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
-import { tierMeta, tierOrder, tierThreshold } from "./tier-meta";
+import { tierMeta, tierOrder, tierPerk, tierThreshold } from "./tier-meta";
 
 export function TierProgress({ account, compact }: { account: LoyaltyAccountView; compact?: boolean }) {
   const reduceMotion = useReducedMotion();
@@ -62,6 +62,7 @@ export function TierProgress({ account, compact }: { account: LoyaltyAccountView
               {tierMeta[tier].label}
             </span>
             <span className="text-[0.82rem] text-ink-muted">{formatNumber(tierThreshold(tier))} pts</span>
+            {!compact && <span className="text-[0.78rem] text-ink-muted">{tierPerk(tier)}</span>}
           </div>
         ))}
       </div>

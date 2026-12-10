@@ -73,6 +73,10 @@ export const errorCodes = [
   'COUPON_INVALID',
   'INSUFFICIENT_POINTS',
   'UPLOAD_INVALID',
+  'OWN_LISTING',
+  'EMAIL_NOT_VERIFIED',
+  'CARD_INVALID',
+  'MAIL_DISABLED',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];
 

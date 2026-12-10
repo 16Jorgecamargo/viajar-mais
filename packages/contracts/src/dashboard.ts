@@ -63,6 +63,7 @@ export const reservationReportRowSchema = z.object({
   guests: z.number().int(),
   totalCents: z.number().int(),
   refundCents: z.number().int(),
+  paid: z.boolean(),
   createdAt: z.string(),
 });
 export type ReservationReportRow = z.infer<typeof reservationReportRowSchema>;

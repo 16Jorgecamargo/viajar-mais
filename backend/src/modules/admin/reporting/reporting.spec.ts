@@ -1,6 +1,14 @@
 import { buildCsv, escapeCsvField, formatCentsBr, formatDateBr } from './csv';
 import { addDays, lastMonths, occupancyRanges } from './dates';
-import { buildOccupancyWindow, buildStatusCounts, fillMonthlyRevenue, occupancyRate } from './metrics';
+import {
+  buildOccupancyWindow,
+  buildStatusCounts,
+  fillMonthlyRevenue,
+  occupancyRate,
+  saoPauloMonth,
+  summarizeReservations,
+} from './metrics';
+import { ReservationReportRow } from '@viajar/contracts';
 
 describe('CSV builder', () => {
   it('writes a header, uses ; as separator, CRLF line breaks and a BOM for Excel', () => {
@@ -83,5 +91,40 @@ describe('occupancy and revenue metrics', () => {
       completed: 0,
       cancelled: 1,
     });
+  });
+});
+
+describe('reservation report totals', () => {
+  const row = (status: ReservationReportRow['status'], paid: boolean, totalCents: number): ReservationReportRow => ({
+    id: '00000000-0000-4000-8000-000000000000',
+    code: 'VJ-TESTE',
+    kind: 'lodging',
+    status,
+    listingName: 'Pousada',
+    partnerName: 'Parceiro',
+    guestName: 'Ana',
+    guestEmail: null,
+    serviceDate: null,
+    checkOut: null,
+    guests: 2,
+    totalCents,
+    refundCents: 0,
+    paid,
+    createdAt: '2026-12-01T12:00:00.000Z',
+  });
+
+  it('counts only reservations that were paid in the gross value', () => {
+    const totals = summarizeReservations([
+      row('confirmed', true, 10000),
+      row('cancelled', false, 50000),
+      row('cancelled', true, 7000),
+      row('pending_payment', false, 9000),
+    ]);
+    expect(totals.grossCents).toBe(17000);
+  });
+
+  it('groups payments by month in São Paulo time', () => {
+    expect(saoPauloMonth('2026-12-01T02:30:00.000Z')).toBe('2026-11');
+    expect(saoPauloMonth('2026-12-01T03:30:00.000Z')).toBe('2026-12');
   });
 });

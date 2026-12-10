@@ -1,6 +1,7 @@
 import type { ReservationDetail } from "@viajar/contracts";
 import { BadgeCheck, CircleDot, CircleX, CreditCard, Flag, RotateCcw, Undo2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { maskedCard } from "@/features/payments/card-format";
 import { paymentMethodLabel } from "@/features/reservations/format";
 import { cn } from "@/lib/cn";
 import { formatCents, formatDateTime } from "@/lib/format";
@@ -33,7 +34,7 @@ function buildEvents(reservation: ReservationDetail): TimelineEvent[] {
         id: payment.id,
         at: payment.processedAt,
         title: `Pagamento aprovado · ${formatCents(payment.amountCents)}`,
-        detail: `${paymentMethodLabel[payment.method]}${payment.cardLastDigits ? ` final ${payment.cardLastDigits}` : ""}`,
+        detail: `${paymentMethodLabel[payment.method]}${payment.cardLastDigits ? ` · ${maskedCard(payment.cardLastDigits, payment.cardBrand)}` : ""}`,
         icon: CreditCard,
         tone: "success",
       });

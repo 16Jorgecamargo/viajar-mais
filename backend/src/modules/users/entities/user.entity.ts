@@ -45,6 +45,9 @@ export class User {
   @Column(nullableDateTimeColumn)
   lastLoginAt: Date | null;
 
+  @Column(nullableDateTimeColumn)
+  emailVerifiedAt: Date | null;
+
   @ManyToMany(() => Role)
   @JoinTable({
     name: 'user_role',

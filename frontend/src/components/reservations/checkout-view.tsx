@@ -19,7 +19,7 @@ import { listingHref, peopleLabel, scheduleLabel } from "@/features/reservations
 import { isApiError } from "@/lib/api-error";
 import { cn } from "@/lib/cn";
 import { formatCents, formatDateTime } from "@/lib/format";
-import { useSessionStore } from "@/stores/session";
+import { useSession } from "@/features/auth/session-context";
 import { PaymentForm } from "./payment-form";
 import { ReservationSummaryCard } from "./reservation-summary-card";
 import { useCountdown } from "./use-countdown";
@@ -207,7 +207,7 @@ function PendingPayment({ reservation, onApproved, onExpire }: { reservation: Re
 }
 
 export function CheckoutView({ code }: { code: string }) {
-  const status = useSessionStore((state) => state.status);
+  const { status } = useSession();
   const queryClient = useQueryClient();
   const query = useReservationQuery(code);
   const [celebrate, setCelebrate] = useState(false);

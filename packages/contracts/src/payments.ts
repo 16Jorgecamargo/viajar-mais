@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { centsSchema, idSchema, isoDateSchema } from './common';
-import { paymentMethods, paymentStatuses, paymentTypes } from './enums';
+import { cardBrands, paymentMethods, paymentStatuses, paymentTypes } from './enums';
 
 export const paymentTransactionSchema = z.object({
   id: idSchema,
@@ -12,6 +12,7 @@ export const paymentTransactionSchema = z.object({
   amountCents: centsSchema,
   reference: z.string(),
   cardLastDigits: z.string().nullable(),
+  cardBrand: z.enum(cardBrands).nullable(),
   failureReason: z.string().nullable(),
   processedAt: z.string(),
 });

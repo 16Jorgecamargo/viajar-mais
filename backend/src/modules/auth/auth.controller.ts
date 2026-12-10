@@ -15,8 +15,11 @@ import {
   LoginDto,
   MessageResponseDto,
   RegisterDto,
+  RegisterResultDto,
+  ResendVerificationDto,
   ResetPasswordDto,
   SessionResponseDto,
+  VerifyEmailDto,
 } from './dto/auth.dto';
 import { SessionCookies } from './session-cookies.service';
 
@@ -40,11 +43,31 @@ export class AuthController {
   @Throttle(authThrottle)
   @Post('register')
   @ApiTooManyRequestsResponse({ description: 'Muitas tentativas' })
-  @ZodResponse({ status: HttpStatus.CREATED, type: SessionResponseDto })
+  @ZodResponse({ status: HttpStatus.CREATED, type: RegisterResultDto })
   async register(@Body() body: RegisterDto, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    const session = await this.authService.register(body, userAgentOf(request));
+    const outcome = await this.authService.register(body, userAgentOf(request));
+    if (outcome.session) this.sessionCookies.set(response, outcome.session.accessToken, outcome.session.refreshToken);
+    return outcome.result;
+  }
+
+  @Public()
+  @Throttle(authThrottle)
+  @Post('verify-email')
+  @ApiTooManyRequestsResponse({ description: 'Muitas tentativas' })
+  @ZodResponse({ status: HttpStatus.OK, type: SessionResponseDto })
+  async verifyEmail(@Body() body: VerifyEmailDto, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    const session = await this.authService.verifyEmail(body, userAgentOf(request));
     this.sessionCookies.set(response, session.accessToken, session.refreshToken);
     return { user: session.user };
+  }
+
+  @Public()
+  @Throttle(authThrottle)
+  @Post('resend-verification')
+  @ApiTooManyRequestsResponse({ description: 'Muitas tentativas' })
+  @ZodResponse({ status: HttpStatus.OK, type: MessageResponseDto })
+  resendVerification(@Body() body: ResendVerificationDto) {
+    return this.authService.resendVerification(body);
   }
 
   @Public()

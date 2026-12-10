@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import { centsSchema, idSchema, isoDateTimeSchema } from './common';
+import { centsSchema, idSchema, isoDateSchema, isoDateTimeSchema } from './common';
 import { discountTypes, loyaltyTiers, loyaltyTransactionTypes } from './enums';
 
 export const loyaltyTierThresholds = { semente: 0, pinhao: 500, araucaria: 1500 } as const;
+export const loyaltyTierMultipliers = { semente: 1, pinhao: 1.25, araucaria: 1.5 } as const;
 
 export const loyaltyAccountSchema = z.object({
   balance: z.number().int().min(0),
@@ -11,6 +12,7 @@ export const loyaltyAccountSchema = z.object({
   nextTier: z.enum(loyaltyTiers).nullable(),
   pointsToNextTier: z.number().int().min(0).nullable(),
   progressPercent: z.number().int().min(0).max(100),
+  pointsExpireAt: z.string().nullable(),
 });
 export type LoyaltyAccountView = z.infer<typeof loyaltyAccountSchema>;
 
@@ -92,6 +94,7 @@ export const couponSchema = z.object({
   validFrom: z.string().nullable(),
   validUntil: z.string().nullable(),
   maxUses: z.number().int().nullable(),
+  maxUsesPerUser: z.number().int().nullable(),
   usedCount: z.number().int(),
   userId: idSchema.nullable(),
   active: z.boolean(),
@@ -112,6 +115,7 @@ const couponFields = {
   validFrom: isoDateTimeSchema.nullable(),
   validUntil: isoDateTimeSchema.nullable(),
   maxUses: z.number().int().min(1).max(1_000_000).nullable(),
+  maxUsesPerUser: z.number().int().min(1).max(1_000).nullable(),
   active: z.boolean(),
 };
 
@@ -125,6 +129,7 @@ export const couponInputSchema = z
     validFrom: isoDateTimeSchema.nullable().default(null),
     validUntil: isoDateTimeSchema.nullable().default(null),
     maxUses: z.number().int().min(1).max(1_000_000).nullable().default(null),
+    maxUsesPerUser: z.number().int().min(1).max(1_000).nullable().default(null),
     active: z.boolean().default(true),
   })
   .refine(percentLimit, { message: 'Desconto percentual vai até 100%', path: ['discountValue'] })
@@ -155,3 +160,40 @@ export const redeemBenefitResultSchema = z.object({
   transaction: loyaltyTransactionSchema,
 });
 export type RedeemBenefitResult = z.infer<typeof redeemBenefitResultSchema>;
+
+export const couponAnalyticsQuerySchema = z.object({
+  from: isoDateSchema.optional(),
+  to: isoDateSchema.optional(),
+});
+export type CouponAnalyticsQuery = z.infer<typeof couponAnalyticsQuerySchema>;
+
+export const couponAnalyticsRowSchema = z.object({
+  couponId: idSchema,
+  code: z.string(),
+  description: z.string(),
+  personal: z.boolean(),
+  active: z.boolean(),
+  reservations: z.number().int(),
+  paidReservations: z.number().int(),
+  cancelledReservations: z.number().int(),
+  discountCents: centsSchema,
+  grossCents: centsSchema,
+  refundedCents: centsSchema,
+  netCents: z.number().int(),
+  conversionPercent: z.number().int().min(0).max(100),
+});
+export type CouponAnalyticsRow = z.infer<typeof couponAnalyticsRowSchema>;
+
+export const couponAnalyticsSchema = z.object({
+  from: z.string().nullable(),
+  to: z.string().nullable(),
+  totals: z.object({
+    reservations: z.number().int(),
+    paidReservations: z.number().int(),
+    discountCents: centsSchema,
+    grossCents: centsSchema,
+    netCents: z.number().int(),
+  }),
+  rows: z.array(couponAnalyticsRowSchema),
+});
+export type CouponAnalytics = z.infer<typeof couponAnalyticsSchema>;

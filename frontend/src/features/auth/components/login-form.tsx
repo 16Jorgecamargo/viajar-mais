@@ -10,10 +10,12 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { FormAlert, FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
+import { isApiError } from "@/lib/api-error";
 import { applyApiError } from "@/lib/form-errors";
 import { navigateTo } from "@/lib/navigation";
 import { homeForRoles, safeNextPath } from "@/lib/roles";
 import { useLoginMutation } from "../hooks";
+import { verifyEmailHref } from "../verify-email-href";
 import { AuthCard } from "./auth-card";
 import { DEMO_PASSWORD, DemoAccounts } from "./demo-accounts";
 import { PasswordInput } from "./password-input";
@@ -39,6 +41,10 @@ export function LoginForm({ nextParam }: { nextParam?: string | null }) {
       onSuccess: (user) => navigateTo(next ?? homeForRoles(user.roles), (href) => router.replace(href)),
       onError: (error) => {
         setDemoEmail(null);
+        if (isApiError(error) && error.code === "EMAIL_NOT_VERIFIED") {
+          router.replace(verifyEmailHref(values.email, next, true));
+          return;
+        }
         setFormError(applyApiError(error, setError, ["email", "password"]));
       },
     });

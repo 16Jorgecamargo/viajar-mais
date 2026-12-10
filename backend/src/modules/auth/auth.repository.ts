@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { RoleCode } from '@viajar/contracts';
-import { DataSource, EntityManager, IsNull } from 'typeorm';
+import { DataSource, EntityManager, IsNull, MoreThan } from 'typeorm';
 import { LoyaltyAccount } from '../loyalty/entities/loyalty-account.entity';
 import { PartnerProfile } from '../partners/entities/partner-profile.entity';
 import { UserProfile } from '../users/entities/user-profile.entity';
 import { User } from '../users/entities/user.entity';
+import { EmailVerificationCode } from './entities/email-verification-code.entity';
 import { PasswordResetToken } from './entities/password-reset-token.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { Role } from './entities/role.entity';
@@ -17,6 +18,7 @@ export interface NewUserInput {
   pushTopic: string;
   marketingOptIn: boolean;
   acceptedTermsAt: Date;
+  emailVerifiedAt: Date | null;
   roles: RoleCode[];
 }
 
@@ -66,6 +68,7 @@ export class AuthRepository {
         passwordHash: input.passwordHash,
         pushTopic: input.pushTopic,
         status: 'active',
+        emailVerifiedAt: input.emailVerifiedAt,
         roles,
       }),
     );
@@ -133,5 +136,48 @@ export class AuthRepository {
       .getRepository(PasswordResetToken)
       .update({ id, usedAt: IsNull() }, { usedAt: new Date() });
     return (result.affected ?? 0) > 0;
+  }
+
+  async createVerificationCode(userId: string, codeHash: string, expiresAt: Date, manager: EntityManager = this.dataSource.manager) {
+    const repository = manager.getRepository(EmailVerificationCode);
+    await repository.update({ userId, consumedAt: IsNull() }, { consumedAt: new Date() });
+    await repository.insert({ userId, codeHash, expiresAt, attempts: 0, consumedAt: null });
+  }
+
+  findPendingVerificationCode(userId: string): Promise<EmailVerificationCode | null> {
+    return this.dataSource
+      .getRepository(EmailVerificationCode)
+      .findOne({ where: { userId, consumedAt: IsNull() }, order: { createdAt: 'DESC' } });
+  }
+
+  findLatestVerificationCode(userId: string): Promise<EmailVerificationCode | null> {
+    return this.dataSource.getRepository(EmailVerificationCode).findOne({ where: { userId }, order: { createdAt: 'DESC' } });
+  }
+
+  countVerificationCodesSince(userId: string, since: Date): Promise<number> {
+    return this.dataSource.getRepository(EmailVerificationCode).count({ where: { userId, createdAt: MoreThan(since) } });
+  }
+
+  async registerVerificationAttempt(id: string, maxAttempts: number): Promise<number> {
+    await this.dataSource
+      .getRepository(EmailVerificationCode)
+      .createQueryBuilder()
+      .update()
+      .set({ attempts: () => 'attempts + 1' })
+      .where('id = :id AND attempts < :maxAttempts AND consumed_at IS NULL', { id, maxAttempts })
+      .execute();
+    const stored = await this.dataSource.getRepository(EmailVerificationCode).findOne({ where: { id } });
+    return stored?.attempts ?? maxAttempts;
+  }
+
+  async consumeVerificationCode(id: string, manager: EntityManager): Promise<boolean> {
+    const result = await manager
+      .getRepository(EmailVerificationCode)
+      .update({ id, consumedAt: IsNull() }, { consumedAt: new Date() });
+    return (result.affected ?? 0) > 0;
+  }
+
+  async markEmailVerified(userId: string, manager: EntityManager): Promise<void> {
+    await manager.getRepository(User).update({ id: userId, emailVerifiedAt: IsNull() }, { emailVerifiedAt: new Date() });
   }
 }

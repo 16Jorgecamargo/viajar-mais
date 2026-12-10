@@ -1,4 +1,4 @@
-import { loyaltyTierThresholds, type DiscountType, type LoyaltyTier } from "@viajar/contracts";
+import { loyaltyTierMultipliers, loyaltyTierThresholds, type DiscountType, type LoyaltyTier } from "@viajar/contracts";
 import { formatCents } from "@/lib/format";
 
 export const tierMeta: Record<LoyaltyTier, { label: string; art: string; artClass: string; tagline: string }> = {
@@ -26,6 +26,12 @@ export const tierOrder: LoyaltyTier[] = ["semente", "pinhao", "araucaria"];
 
 export function tierThreshold(tier: LoyaltyTier): number {
   return loyaltyTierThresholds[tier];
+}
+
+export function tierPerk(tier: LoyaltyTier): string {
+  const multiplier = loyaltyTierMultipliers[tier];
+  if (multiplier === 1) return "1 ponto a cada R$ 10";
+  return `${String(multiplier).replace(".", ",")}× pontos por reserva`;
 }
 
 export function discountLabel(type: DiscountType, value: number): string {

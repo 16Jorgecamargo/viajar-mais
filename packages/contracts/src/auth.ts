@@ -30,6 +30,17 @@ export const registerSchema = z.object({
 });
 export type RegisterInput = z.infer<typeof registerSchema>;
 
+export const verificationCodeSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, 'O código tem 6 números');
+
+export const verifyEmailSchema = z.object({ email: emailSchema, code: verificationCodeSchema });
+export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
+
+export const resendVerificationSchema = z.object({ email: emailSchema });
+export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;
+
 export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, 'Informe sua senha').max(72),
@@ -76,3 +87,10 @@ export type SessionUser = z.infer<typeof sessionUserSchema>;
 
 export const sessionResponseSchema = z.object({ user: sessionUserSchema });
 export type SessionResponse = z.infer<typeof sessionResponseSchema>;
+
+export const registerResultSchema = z.object({
+  verificationRequired: z.boolean(),
+  email: z.string(),
+  user: sessionUserSchema.nullable(),
+});
+export type RegisterResult = z.infer<typeof registerResultSchema>;

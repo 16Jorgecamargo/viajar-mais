@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { centsSchema, idSchema, isoDateSchema } from './common';
+import { cardDetailsSchema } from './cards';
 import { paymentTransactionSchema, receiptSchema } from './payments';
 import { cancellationPolicies, paymentMethods, reservationKinds, reservationStatuses, reviewStatuses } from './enums';
 
@@ -82,15 +83,18 @@ export type ReservationListQuery = z.infer<typeof reservationListQuerySchema>;
 export const payReservationSchema = z
   .object({
     method: z.enum(paymentMethods),
-    cardHolder: z.string().trim().min(2).max(80).optional(),
-    cardLastDigits: z
-      .string()
-      .regex(/^\d{4}$/, 'Informe os 4 últimos dígitos do cartão de demonstração')
-      .optional(),
+    card: cardDetailsSchema.optional(),
+    savedCardId: idSchema.optional(),
+    saveCard: z.boolean().default(false),
+    nickname: z.string().trim().min(1).max(40).nullable().default(null),
   })
-  .refine((value) => value.method !== 'demo_card' || (value.cardHolder && value.cardLastDigits), {
-    message: 'Informe titular e final do cartão de demonstração',
-    path: ['cardLastDigits'],
+  .refine((value) => value.method !== 'demo_card' || Boolean(value.card) !== Boolean(value.savedCardId), {
+    message: 'Informe os dados do cartão ou escolha um cartão salvo',
+    path: ['card'],
+  })
+  .refine((value) => value.method === 'demo_card' || (!value.card && !value.savedCardId), {
+    message: 'Dados de cartão só valem para pagamento com cartão',
+    path: ['method'],
   });
 export type PayReservationInput = z.infer<typeof payReservationSchema>;
 

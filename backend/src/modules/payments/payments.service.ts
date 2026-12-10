@@ -9,6 +9,7 @@ import {
   PayReservationInput,
   ReceiptView,
 } from '@viajar/contracts';
+import { EntityManager } from 'typeorm';
 import { DomainException, notFound } from '../../common/errors/domain.exception';
 import { AuthenticatedUser } from '../../common/http/authenticated-request';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -19,11 +20,12 @@ import { paymentReference, ReservationsService } from '../reservations/reservati
 import { PaymentTransaction } from './entities/payment-transaction.entity';
 import { PaymentsRepository } from './payments.repository';
 import { ReceiptIssuer } from './receipt-issuer';
+import { ChargeCard, SavedCardsService } from './saved-cards.service';
 
 export const DECLINED_CARD_DIGITS = '0000';
 
-export function isDeclined(input: PayReservationInput): boolean {
-  return input.method === 'demo_card' && input.cardLastDigits === DECLINED_CARD_DIGITS;
+export function isDeclined(card: ChargeCard | null): boolean {
+  return card !== null && card.lastDigits === DECLINED_CARD_DIGITS;
 }
 
 type PayOutcome = { declined: true } | { declined: false; transaction: PaymentTransaction };
@@ -36,6 +38,7 @@ export class PaymentsService {
     private readonly reservationsService: ReservationsService,
     private readonly receiptIssuer: ReceiptIssuer,
     private readonly notificationsService: NotificationsService,
+    private readonly savedCardsService: SavedCardsService,
   ) {}
 
   async pay(user: AuthenticatedUser, code: string, input: PayReservationInput): Promise<PaymentResult> {
@@ -50,7 +53,8 @@ export class PaymentsService {
       }
       const paidCents = await this.reservationsRepository.paidCents(reservation.id, manager);
       const dueCents = Math.max(0, reservation.totalCents - paidCents);
-      const declined = isDeclined(input);
+      const card = await this.chargeCard(user.id, input, manager);
+      const declined = isDeclined(card);
       const transaction = await this.reservationsRepository.createPayment(
         {
           reservationId: reservation.id,
@@ -59,7 +63,8 @@ export class PaymentsService {
           status: declined ? 'declined' : 'approved',
           amountCents: dueCents,
           reference: paymentReference('PAY'),
-          cardLastDigits: input.method === 'demo_card' ? (input.cardLastDigits ?? null) : null,
+          cardLastDigits: card?.lastDigits ?? null,
+          cardBrand: card?.brand ?? null,
           failureReason: declined ? 'Recusado pela simulação: cartão de demonstração terminado em 0000.' : null,
           processedAt: now,
         },
@@ -78,19 +83,19 @@ export class PaymentsService {
         );
         return { declined: true };
       }
+      if (input.card && input.saveCard) {
+        await this.savedCardsService.store(user.id, input.card, input.nickname, manager);
+      }
       const firstConfirmation = paidCents === 0;
       await this.reservationsRepository.saveReservation(
         { id: reservation.id, status: 'confirmed', confirmedAt: now },
         manager,
       );
-      if (firstConfirmation && reservation.couponId) {
-        await this.reservationsRepository.incrementCouponUse(reservation.couponId, manager);
-      }
       const confirmed = (await this.reservationsRepository.findById(reservation.id, manager))!;
       await this.receiptIssuer.issue(
         confirmed,
         paidCents + dueCents,
-        { transaction, cardHolder: input.method === 'demo_card' ? (input.cardHolder ?? null) : null },
+        { transaction, cardHolder: card?.holder ?? null },
         manager,
       );
       await this.notificationsService.notify(
@@ -127,6 +132,13 @@ export class PaymentsService {
     }
     const reservation = await this.reservationsService.detail(user, code);
     return { transaction: toPaymentView(outcome.transaction, reservation.code), reservation };
+  }
+
+  private async chargeCard(userId: string, input: PayReservationInput, manager: EntityManager): Promise<ChargeCard | null> {
+    if (input.method !== 'demo_card') return null;
+    if (input.savedCardId) return this.savedCardsService.resolveForCharge(userId, input.savedCardId, manager);
+    if (input.card) return this.savedCardsService.chargeCardFrom(input.card);
+    throw new DomainException('CARD_INVALID', 'Informe os dados do cartão ou escolha um cartão salvo.', HttpStatus.BAD_REQUEST);
   }
 
   async receipt(user: AuthenticatedUser, code: string): Promise<ReceiptView> {

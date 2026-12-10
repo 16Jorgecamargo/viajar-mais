@@ -27,6 +27,7 @@ export function FieldError({ id, message, className }: FieldErrorProps) {
         <motion.p
           key={message}
           id={id}
+          role="alert"
           initial={reduceMotion ? false : { opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}

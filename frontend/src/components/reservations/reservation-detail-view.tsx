@@ -11,6 +11,7 @@ import { Panel } from "@/components/ui/panel";
 import { QueryError } from "@/components/ui/query-error";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
+import { maskedCard } from "@/features/payments/card-format";
 import { paymentMethodLabel, paymentTypeLabel } from "@/features/reservations/format";
 import { useReservationQuery } from "@/features/reservations/hooks";
 import { isApiError } from "@/lib/api-error";
@@ -129,7 +130,7 @@ export function ReservationDetailView({ code }: { code: string }) {
                     <div className="flex min-w-0 flex-col">
                       <span className="font-semibold text-forest-900">
                         {paymentTypeLabel[payment.type]} · {paymentMethodLabel[payment.method]}
-                        {payment.cardLastDigits ? ` final ${payment.cardLastDigits}` : ""}
+                        {payment.cardLastDigits ? ` · ${maskedCard(payment.cardLastDigits, payment.cardBrand)}` : ""}
                       </span>
                       <span className="text-[0.88rem] text-ink-muted">
                         {formatDateTime(payment.processedAt)} · <span className="font-mono">{payment.reference}</span>

@@ -11,7 +11,7 @@ import { formatCents, formatDate } from "@/lib/format";
 export function ItinerarySummaryPanel({ itineraryId }: { itineraryId: string }) {
   const query = useItinerarySummaryQuery(itineraryId);
   return (
-    <section aria-labelledby="itinerary-summary-title" className="paper-light flex flex-col gap-4 rounded-sheet border border-cream-500/80 p-5 shadow-[var(--shadow-paper)] sm:p-6">
+    <section aria-labelledby="itinerary-summary-title" className="paper-light @container flex flex-col gap-4 rounded-sheet border border-cream-500/80 p-5 shadow-[var(--shadow-paper)] sm:p-6">
       <h2 id="itinerary-summary-title" className="font-serif text-[1.35rem] font-bold text-forest-900">
         Resumo da viagem
       </h2>
@@ -25,16 +25,21 @@ export function ItinerarySummaryPanel({ itineraryId }: { itineraryId: string }) 
         <QueryError compact error={query.error} onRetry={() => query.refetch()} retrying={query.isFetching} />
       ) : (
         <>
-          <dl className="grid grid-cols-3 gap-2 text-center">
+          <dl className="grid grid-cols-1 gap-2 @[24rem]:grid-cols-3 @[24rem]:text-center">
             {[
               { label: "Hospedagens", value: query.data.counts.accommodations, Icon: BedDouble },
               { label: "Experiências", value: query.data.counts.experiences, Icon: Tent },
               { label: "Anotações", value: query.data.counts.notes, Icon: StickyNote },
             ].map(({ label, value, Icon }) => (
-              <div key={label} className="flex flex-col items-center gap-1 rounded-field border border-cream-500 bg-cream-50 px-2 py-3">
-                <Icon aria-hidden="true" className="order-1 size-4 text-terracotta-700" />
-                <dt className="order-3 text-[0.8rem] text-ink-muted">{label}</dt>
-                <dd className="order-2 font-serif text-2xl font-bold leading-none text-forest-900">{value}</dd>
+              <div
+                key={label}
+                className="flex min-w-0 items-center gap-3 rounded-field border border-cream-500 bg-cream-50 px-3 py-2 @[24rem]:flex-col @[24rem]:gap-1 @[24rem]:px-2 @[24rem]:py-3"
+              >
+                <Icon aria-hidden="true" className="order-1 size-4 shrink-0 text-terracotta-700" />
+                <dt className="order-2 min-w-0 flex-1 text-[0.95rem] text-ink-soft @[24rem]:order-3 @[24rem]:flex-none @[24rem]:text-[0.8rem] @[24rem]:text-ink-muted">
+                  {label}
+                </dt>
+                <dd className="order-3 font-serif text-xl font-bold leading-none tabular-nums text-forest-900 @[24rem]:order-2 @[24rem]:text-2xl">{value}</dd>
               </div>
             ))}
           </dl>

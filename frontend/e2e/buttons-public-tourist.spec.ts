@@ -1,4 +1,19 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readVerificationCode } from "./mailbox";
+
+const APPROVED_CARD = "4242 4242 4242 4242";
+const DECLINED_CARD = "4242 4242 4242 0000";
+
+async function fillNewCard(page: Page, number: string) {
+  await expect(page.getByRole("button", { name: /Tentar pagar de novo|^Pagar R\$/ })).toBeEnabled({ timeout: 20_000 });
+  const otherCard = page.getByRole("radio", { name: /Usar outro cartão/ });
+  if ((await otherCard.count()) > 0 && (await otherCard.getAttribute("aria-checked")) !== "true") await otherCard.click();
+  const expiryYear = String((new Date().getFullYear() + 3) % 100).padStart(2, "0");
+  await page.getByRole("textbox", { name: /Nome impresso no cartão/ }).fill("Turista de Teste");
+  await page.getByRole("textbox", { name: /Número do cartão/ }).fill(number);
+  await page.getByRole("textbox", { name: /Validade/ }).fill(`12/${expiryYear}`);
+  await page.getByRole("textbox", { name: /CVV/ }).fill("123");
+}
 
 const PASSWORD = "Viajar@2026";
 const TOURIST = "turista@viajar.local";
@@ -261,8 +276,19 @@ test.describe("autenticação", () => {
     await page.getByRole("textbox", { name: "Senha" }).fill(PASSWORD);
     await page.getByRole("checkbox", { name: /Li e aceito/ }).click();
     await page.getByRole("button", { name: "Criar conta" }).click();
-    await page.waitForURL((url) => url.pathname.startsWith("/conta"));
-    await expect(page.getByText(/Boas-vindas, Teste!/)).toBeVisible();
+    await page.waitForURL((url) => url.pathname.startsWith("/conta") || url.pathname === "/confirmar-email");
+    if (new URL(page.url()).pathname === "/confirmar-email") {
+      await expect(page.getByRole("heading", { name: "Confirme seu e-mail" })).toBeVisible();
+      await page.getByRole("textbox", { name: "Código de confirmação" }).fill("000000");
+      await page.getByRole("button", { name: "Confirmar e entrar" }).click();
+      await expect(page.getByRole("alert").filter({ hasText: /Código incorreto|expirou/ }).first()).toBeVisible();
+      await page.getByRole("textbox", { name: "Código de confirmação" }).fill(await readVerificationCode(email));
+      await page.getByRole("button", { name: "Confirmar e entrar" }).click();
+      await page.waitForURL((url) => url.pathname.startsWith("/conta"));
+      await expect(page.getByText(/E-mail confirmado. Boas-vindas, Teste!/)).toBeVisible();
+    } else {
+      await expect(page.getByText(/Boas-vindas, Teste!/)).toBeVisible();
+    }
 
     await page.goto("/conta/configuracoes");
     await page.getByRole("button", { name: "Excluir conta" }).click();
@@ -494,12 +520,12 @@ test.describe("área do turista", () => {
     await page.waitForURL(/\/reservar\/VJ-[A-Z0-9]{6}$/);
 
     await page.getByRole("radio", { name: /Pix/ }).click();
-    await expect(page.getByRole("textbox", { name: /Final do cartão/ })).toHaveCount(0);
+    await expect(page.getByRole("textbox", { name: /Número do cartão/ })).toHaveCount(0);
     await page.getByRole("radio", { name: /^Cartão/ }).click();
-    await page.getByRole("textbox", { name: /Final do cartão/ }).fill("0000");
+    await fillNewCard(page, DECLINED_CARD);
     await page.getByRole("button", { name: /^Pagar R\$/ }).click();
     await expect(page.getByText("Pagamento recusado.", { exact: false })).toBeVisible();
-    await page.getByRole("textbox", { name: /Final do cartão/ }).fill("4242");
+    await fillNewCard(page, APPROVED_CARD);
     await page.getByRole("button", { name: /Tentar pagar de novo|^Pagar R\$/ }).click();
     await expect(page.getByRole("heading", { name: "Reserva confirmada!" })).toBeVisible();
     const code = page.url().split("/").pop()!;

@@ -139,4 +139,58 @@ export class LoyaltyRepository {
   listUserCoupons(userId: string): Promise<Coupon[]> {
     return this.dataSource.getRepository(Coupon).find({ where: { userId }, order: { createdAt: 'DESC', id: 'DESC' } });
   }
+
+  listAccountsWithExpiredPoints(now: Date): Promise<LoyaltyAccount[]> {
+    return this.dataSource
+      .getRepository(LoyaltyAccount)
+      .createQueryBuilder('account')
+      .where('account.balance > 0')
+      .andWhere('account.pointsExpireAt IS NOT NULL')
+      .andWhere('account.pointsExpireAt <= :now', { now })
+      .getMany();
+  }
+
+  async couponAnalytics(bounds: { start: string; end: string } | null): Promise<RawCouponAnalyticsRow[]> {
+    const period = bounds ? ' AND r."created_at" >= ? AND r."created_at" < ?' : '';
+    const rows: RawCouponAnalyticsRow[] = await this.dataSource.query(
+      `SELECT c."id" AS couponId, c."code" AS code, c."description" AS description, c."user_id" AS userId, c."active" AS active,
+              COUNT(r."id") AS reservations,
+              COALESCE(SUM(CASE WHEN r."confirmed_at" IS NOT NULL THEN 1 ELSE 0 END), 0) AS paidReservations,
+              COALESCE(SUM(CASE WHEN r."status" = 'cancelled' THEN 1 ELSE 0 END), 0) AS cancelledReservations,
+              COALESCE(SUM(CASE WHEN r."confirmed_at" IS NOT NULL THEN r."discount_cents" ELSE 0 END), 0) AS discountCents,
+              COALESCE(SUM((SELECT COALESCE(SUM(pt."amount_cents"), 0) FROM "payment_transaction" pt
+                             WHERE pt."reservation_id" = r."id" AND pt."type" = 'charge' AND pt."status" IN ('approved', 'refunded'))), 0) AS grossCents,
+              COALESCE(SUM((SELECT COALESCE(SUM(pt."amount_cents"), 0) FROM "payment_transaction" pt
+                             WHERE pt."reservation_id" = r."id" AND pt."type" = 'refund' AND pt."status" IN ('approved', 'refunded'))), 0) AS refundedCents
+       FROM "coupon" c
+       LEFT JOIN "reservation" r ON r."coupon_id" = c."id"${period}
+       GROUP BY c."id"
+       ORDER BY reservations DESC, c."code" ASC`,
+      bounds ? [bounds.start, bounds.end] : [],
+    );
+    return rows.map((row) => ({
+      ...row,
+      reservations: Number(row.reservations),
+      paidReservations: Number(row.paidReservations),
+      cancelledReservations: Number(row.cancelledReservations),
+      discountCents: Number(row.discountCents),
+      grossCents: Number(row.grossCents),
+      refundedCents: Number(row.refundedCents),
+      active: Boolean(Number(row.active)),
+    }));
+  }
+}
+
+export interface RawCouponAnalyticsRow {
+  couponId: string;
+  code: string;
+  description: string;
+  userId: string | null;
+  active: boolean;
+  reservations: number;
+  paidReservations: number;
+  cancelledReservations: number;
+  discountCents: number;
+  grossCents: number;
+  refundedCents: number;
 }

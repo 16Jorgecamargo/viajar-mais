@@ -1,4 +1,5 @@
 import { AuditLog } from '../modules/audit/entities/audit-log.entity';
+import { EmailVerificationCode } from '../modules/auth/entities/email-verification-code.entity';
 import { PasswordResetToken } from '../modules/auth/entities/password-reset-token.entity';
 import { Permission } from '../modules/auth/entities/permission.entity';
 import { RefreshToken } from '../modules/auth/entities/refresh-token.entity';
@@ -30,6 +31,7 @@ import { LoyaltyTransaction } from '../modules/loyalty/entities/loyalty-transact
 import { Notification } from '../modules/notifications/entities/notification.entity';
 import { PartnerProfile } from '../modules/partners/entities/partner-profile.entity';
 import { PaymentTransaction } from '../modules/payments/entities/payment-transaction.entity';
+import { SavedCard } from '../modules/payments/entities/saved-card.entity';
 import { Receipt } from '../modules/payments/entities/receipt.entity';
 import { ReservationItem } from '../modules/reservations/entities/reservation-item.entity';
 import { Reservation } from '../modules/reservations/entities/reservation.entity';
@@ -47,6 +49,7 @@ export const entities = [
   Permission,
   RefreshToken,
   PasswordResetToken,
+  EmailVerificationCode,
   PartnerProfile,
   Region,
   Destination,
@@ -65,6 +68,7 @@ export const entities = [
   ReservationItem,
   PaymentTransaction,
   Receipt,
+  SavedCard,
   Coupon,
   LoyaltyAccount,
   LoyaltyTransaction,

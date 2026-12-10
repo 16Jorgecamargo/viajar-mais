@@ -1,5 +1,6 @@
 import { EntityManager } from 'typeorm';
 import { ExperienceSession } from '../../modules/experiences/entities/experience-session.entity';
+import { Coupon } from '../../modules/loyalty/entities/coupon.entity';
 import { LoyaltyTransaction } from '../../modules/loyalty/entities/loyalty-transaction.entity';
 import { PaymentTransaction } from '../../modules/payments/entities/payment-transaction.entity';
 import { Receipt } from '../../modules/payments/entities/receipt.entity';
@@ -42,6 +43,30 @@ interface PastExperience {
   participants: number;
   method: 'demo_card' | 'demo_pix' | 'demo_boleto';
   review?: PastReview;
+}
+
+const LAUNCH_COUPON = 'LANCAMENTO15';
+const LAUNCH_COUPON_PERCENT = 15;
+const launchCouponReservations = new Set(['VJ-DEMO02', 'VJ-DEMO05', 'VJ-DEMO09', 'VJ-DEMO14']);
+
+async function seedLaunchCoupon(manager: EntityManager): Promise<Coupon> {
+  return upsertBy(
+    manager,
+    Coupon,
+    { code: LAUNCH_COUPON },
+    {
+      description: 'Quinze por cento na campanha de lançamento do Viajar+.',
+      discountType: 'percent',
+      discountValue: LAUNCH_COUPON_PERCENT,
+      minTotalCents: 0,
+      validFrom: new Date('2026-01-01T03:00:00Z'),
+      validUntil: new Date('2026-09-30T03:00:00Z'),
+      maxUses: 200,
+      maxUsesPerUser: 2,
+      userId: null,
+      active: true,
+    },
+  );
 }
 
 const pastReservations: (PastLodging | PastExperience)[] = [
@@ -437,6 +462,7 @@ async function issueDemoPayment(manager: EntityManager, payment: DemoPayment): P
       amountCents: reservation.totalCents,
       reference: `PAY-DEMO${sequence}`,
       cardLastDigits: method === 'demo_card' ? '4242' : null,
+      cardBrand: method === 'demo_card' ? 'visa' : null,
       failureReason: null,
       processedAt: paidAt,
     }),
@@ -552,6 +578,7 @@ async function seedUpcomingReservation(manager: EntityManager, users: DemoUsers,
 }
 
 export async function seedHistory(manager: EntityManager, users: DemoUsers, listings: ListingsSeedResult): Promise<void> {
+  const launchCoupon = await seedLaunchCoupon(manager);
   for (const [index, past] of pastReservations.entries()) {
     const tourist = past.traveler ? users.travelers[past.traveler] : users.tourist;
     const existing = await manager.getRepository(Reservation).findOne({ where: { code: past.code } });
@@ -626,6 +653,10 @@ export async function seedHistory(manager: EntityManager, users: DemoUsers, list
         lineTotalCents: total,
       };
     }
+    const withCoupon = launchCouponReservations.has(past.code);
+    const subtotalCents = reservationValues.subtotalCents ?? 0;
+    const discountCents = withCoupon ? Math.floor((subtotalCents * LAUNCH_COUPON_PERCENT) / 100) : 0;
+    reservationValues.totalCents = subtotalCents - discountCents;
     const createdAt = new Date(startsAt.getTime() - 21 * 86_400_000);
     const confirmedAt = minutesAfter(createdAt, 4);
     const completedAt = minutesAfter(endsAt, 60);
@@ -636,8 +667,8 @@ export async function seedHistory(manager: EntityManager, users: DemoUsers, list
         code: past.code,
         userId: tourist.id,
         status: 'completed',
-        discountCents: 0,
-        couponId: null,
+        discountCents,
+        couponId: withCoupon ? launchCoupon.id : null,
         refundCents: 0,
         expiresAt: minutesAfter(createdAt, 15),
         confirmedAt,
@@ -687,6 +718,8 @@ export async function seedHistory(manager: EntityManager, users: DemoUsers, list
       }),
     );
   }
+  const launchUses = await manager.getRepository(Reservation).count({ where: { couponId: launchCoupon.id } });
+  await manager.getRepository(Coupon).update({ id: launchCoupon.id }, { usedCount: launchUses });
   await seedUpcomingReservation(manager, users, listings);
 }
 

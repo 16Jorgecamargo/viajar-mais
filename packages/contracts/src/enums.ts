@@ -40,6 +40,9 @@ export type PaymentMethod = (typeof paymentMethods)[number];
 export const paymentStatuses = ['approved', 'declined', 'refunded'] as const;
 export type PaymentStatus = (typeof paymentStatuses)[number];
 
+export const cardBrands = ['visa', 'mastercard', 'amex', 'elo', 'hipercard', 'other'] as const;
+export type CardBrand = (typeof cardBrands)[number];
+
 export const discountTypes = ['percent', 'fixed'] as const;
 export type DiscountType = (typeof discountTypes)[number];
 
@@ -58,7 +61,7 @@ export type ItineraryItemKind = (typeof itineraryItemKinds)[number];
 export const loyaltyTiers = ['semente', 'pinhao', 'araucaria'] as const;
 export type LoyaltyTier = (typeof loyaltyTiers)[number];
 
-export const loyaltyTransactionTypes = ['earn', 'redeem', 'reverse'] as const;
+export const loyaltyTransactionTypes = ['earn', 'redeem', 'reverse', 'expire'] as const;
 export type LoyaltyTransactionType = (typeof loyaltyTransactionTypes)[number];
 
 export const seasons = ['summer', 'autumn', 'winter', 'spring'] as const;

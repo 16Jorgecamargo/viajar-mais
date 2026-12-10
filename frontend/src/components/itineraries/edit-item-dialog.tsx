@@ -1,7 +1,9 @@
 "use client";
 
-import type { ItineraryItem } from "@viajar/contracts";
-import { useMemo, useState, type FormEvent } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { itineraryItemFormSchema, type ItineraryItem, type ItineraryItemFormValues } from "@viajar/contracts";
+import { useMemo } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { reservationStatusMeta } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -12,7 +14,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useUpdateItineraryItemMutation } from "@/features/itineraries/hooks";
 import { useReservationsQuery } from "@/features/reservations/hooks";
-import { errorMessage, fieldErrorsFromDetails, isApiError } from "@/lib/api-error";
+import { errorMessage } from "@/lib/api-error";
+import { applyApiError } from "@/lib/form-errors";
 import { formatCents, formatDate } from "@/lib/format";
 
 const noReservation = "none";
@@ -85,40 +88,46 @@ function ReservationPicker({ item, value, onChange, error }: { item: ItineraryIt
 }
 
 function EditItemForm({ itineraryId, item, onDone }: { itineraryId: string; item: ItineraryItem; onDone: () => void }) {
-  const [startTime, setStartTime] = useState(item.startTime?.slice(0, 5) ?? "");
-  const [endTime, setEndTime] = useState(item.endTime?.slice(0, 5) ?? "");
-  const [note, setNote] = useState(item.note ?? "");
-  const [reservationId, setReservationId] = useState(item.reservation?.id ?? noReservation);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const mutation = useUpdateItineraryItemMutation(itineraryId);
   const isNote = item.kind === "note";
+  const mutation = useUpdateItineraryItemMutation(itineraryId);
+  const form = useForm<ItineraryItemFormValues>({
+    resolver: zodResolver(itineraryItemFormSchema),
+    mode: "onBlur",
+    reValidateMode: "onChange",
+    defaultValues: {
+      isNote,
+      dayId: item.dayId,
+      targetId: item.targetId ?? null,
+      reservationId: item.reservation?.id ?? null,
+      startTime: item.startTime?.slice(0, 5) ?? "",
+      endTime: item.endTime?.slice(0, 5) ?? "",
+      note: item.note ?? "",
+    },
+  });
+  const { errors } = form.formState;
 
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    const nextErrors: Record<string, string> = {};
-    if (isNote && !note.trim()) nextErrors.note = "Escreva a anotação";
-    if (startTime && endTime && endTime < startTime) nextErrors.endTime = "O fim precisa ser depois do início";
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+  const submit = form.handleSubmit((values) => {
     mutation.mutate(
       {
         dayId: item.dayId,
         itemId: item.id,
         input: {
-          startTime: startTime || null,
-          endTime: endTime || null,
-          note: note.trim() || null,
-          ...(isNote ? {} : { reservationId: reservationId === noReservation ? null : reservationId }),
+          startTime: values.startTime || null,
+          endTime: values.endTime || null,
+          note: values.note || null,
+          ...(isNote ? {} : { reservationId: values.reservationId }),
         },
       },
       {
         onSuccess: onDone,
         onError: (error) => {
-          if (isApiError(error)) setErrors(fieldErrorsFromDetails(error.details));
+          applyApiError(error, form.setError, ["startTime", "endTime", "note", "reservationId"]);
         },
       },
     );
-  }
+  });
+
+  const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
@@ -127,18 +136,31 @@ function EditItemForm({ itineraryId, item, onDone }: { itineraryId: string; item
         <DialogDescription>{isNote ? "Ajuste o texto e o horário." : (item.target?.name ?? "Ajuste horário, observação e reserva.")}</DialogDescription>
       </DialogHeader>
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Início" error={errors.startTime}>
-          {(control) => <Input {...control} type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} />}
+        <FormField label="Início" error={errors.startTime?.message}>
+          {(control) => <Input {...control} type="time" {...form.register("startTime")} />}
         </FormField>
-        <FormField label="Fim" error={errors.endTime}>
-          {(control) => <Input {...control} type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} />}
+        <FormField label="Fim" error={errors.endTime?.message}>
+          {(control) => <Input {...control} type="time" {...form.register("endTime")} />}
         </FormField>
       </div>
-      <FormField label={isNote ? "Anotação" : "Observação"} required={isNote} error={errors.note}>
-        {(control) => <Textarea {...control} rows={isNote ? 4 : 2} value={note} onChange={(event) => setNote(event.target.value)} maxLength={1000} />}
+      <FormField label={isNote ? "Anotação" : "Observação"} required={isNote} error={errors.note?.message}>
+        {(control) => <Textarea {...control} rows={isNote ? 4 : 2} maxLength={1000} {...form.register("note")} />}
       </FormField>
-      {isNote ? null : <ReservationPicker item={item} value={reservationId} onChange={setReservationId} error={errors.reservationId} />}
-      <FormAlert message={mutation.isError && !Object.keys(errors).length ? errorMessage(mutation.error) : null} />
+      {isNote ? null : (
+        <Controller
+          control={form.control}
+          name="reservationId"
+          render={({ field }) => (
+            <ReservationPicker
+              item={item}
+              value={field.value ?? noReservation}
+              onChange={(value) => field.onChange(value === noReservation ? null : value)}
+              error={errors.reservationId?.message}
+            />
+          )}
+        />
+      )}
+      <FormAlert message={mutation.isError && !hasFieldErrors ? errorMessage(mutation.error) : null} />
       <DialogFooter>
         <Button variant="ghost" onClick={onDone}>
           Cancelar

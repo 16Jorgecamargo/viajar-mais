@@ -106,6 +106,10 @@ export class ReviewsService {
           HttpStatus.UNPROCESSABLE_ENTITY,
         );
       }
+      const ownerUserId = reservation.accommodation?.partner?.userId ?? reservation.experience?.partner?.userId;
+      if (ownerUserId === userId) {
+        throw new DomainException('OWN_LISTING', 'Você não pode avaliar um anúncio do seu próprio negócio.', HttpStatus.UNPROCESSABLE_ENTITY);
+      }
       const review = await this.reviewsRepository.saveReview(
         {
           reservationId: reservation.id,

@@ -59,6 +59,7 @@ Os cinco casos de uso abaixo correspondem aos Fluxos 1 a 5 do requisito ([requir
 - 4a. Duas pessoas disputam a última unidade: a atualização condicional falha para uma delas e a API responde 409 `RESERVATION_UNAVAILABLE`; nada é reservado.
 - 4b. A mesma `idempotencyKey` é reenviada (clique duplo): a API devolve a reserva existente com 200.
 - 4c. Cupom inválido: 422 `COUPON_INVALID`.
+- 5a. Número de cartão que não passa na verificação de Luhn ou validade vencida: o formulário e a API respondem 400 com o campo destacado.
 - 6a. Pagamento recusado (cartão final `0000`): 422 `PAYMENT_DECLINED`, notificação `payment_declined`, a reserva continua `pending_payment` e o turista pode tentar de novo dentro do prazo.
 - 6b. O prazo vence sem pagamento aprovado: o job cancela a reserva, libera o estoque e notifica (`reservation_expired`).
 - 1a. Visitante sem sessão tenta reservar: 401 e redirecionamento para `/entrar`.
@@ -99,7 +100,7 @@ Os cinco casos de uso abaixo correspondem aos Fluxos 1 a 5 do requisito ([requir
 | Objetivo | Cancelar uma reserva e receber o reembolso devido |
 | Regras | RN10, RN12 |
 | Pré-condições | Reserva do próprio turista em `pending_payment` ou `confirmed` |
-| Pós-condições | Reserva `cancelled`, estoque devolvido, reembolso simulado registrado quando houve cobrança, pontos estornados se já concedidos |
+| Pós-condições | Reserva `cancelled`, estoque devolvido, reembolso simulado registrado quando houve cobrança, uso do cupom devolvido |
 
 **Fluxo principal**
 
@@ -114,8 +115,8 @@ Os cinco casos de uso abaixo correspondem aos Fluxos 1 a 5 do requisito ([requir
 
 - 2a. Reserva `pending_payment`: nada foi pago, então o reembolso é zero e a explicação informa isso.
 - 3a. Reserva já cancelada ou concluída: 409 `RESERVATION_INVALID_STATE`.
-- 4a. Política `strict` a menos de 7 dias do início: reembolso zero. `moderate` depois de 5 dias: 50%. `flexible` a menos de 24 horas: zero.
-- 3b. Em vez de cancelar, o turista altera datas ou participantes (`PATCH /reservations/{code}/change`, RN11): o sistema revalida disponibilidade e preço e cobra ou reembolsa a diferença.
+- 4a. Política `strict` a menos de 7 dias do início: reembolso zero. `moderate` a menos de 5 dias do início: 50%. `flexible` a menos de 24 horas: zero.
+- 3b. Em vez de cancelar, o turista altera datas ou participantes (`PATCH /reservations/{code}/change`, RN11): o sistema revalida disponibilidade, preço e regras do cupom; cobra a diferença ou devolve o valor menor conforme a política de cancelamento.
 
 ## UC-05 Avaliação de serviço (Fluxo 5)
 

@@ -9,6 +9,8 @@ import {
   BenefitListQueryDto,
   BenefitPageDto,
   BenefitUpdateDto,
+  CouponAnalyticsDto,
+  CouponAnalyticsQueryDto,
   CouponDto,
   CouponInputDto,
   CouponListQueryDto,
@@ -55,6 +57,12 @@ export class AdminLoyaltyController {
   @ZodResponse({ type: CouponPageDto })
   listCoupons(@Query() query: CouponListQueryDto) {
     return this.loyaltyService.adminListCoupons(query);
+  }
+
+  @Get('coupons/analytics')
+  @ZodResponse({ type: CouponAnalyticsDto })
+  couponAnalytics(@Query() query: CouponAnalyticsQueryDto) {
+    return this.loyaltyService.couponAnalytics(query);
   }
 
   @Post('coupons')

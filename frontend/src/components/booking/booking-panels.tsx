@@ -18,7 +18,7 @@ import { isApiError } from "@/lib/api-error";
 import { cn } from "@/lib/cn";
 import { formatCents, formatDate, toIsoDate } from "@/lib/format";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
-import { useSessionStore } from "@/stores/session";
+import { useSession } from "@/features/auth/session-context";
 import { CountStepper } from "./count-stepper";
 import { CouponField, QuoteSummary } from "./quote-summary";
 
@@ -55,7 +55,7 @@ function useUrlState() {
 
 function useReserveAction() {
   const router = useRouter();
-  const status = useSessionStore((state) => state.status);
+  const { status } = useSession();
   const createMutation = useCreateReservationMutation();
   const attemptRef = useRef<{ signature: string; key: string } | null>(null);
   const [error, setError] = useState<string | null>(null);

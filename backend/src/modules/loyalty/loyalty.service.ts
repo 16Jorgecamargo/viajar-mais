@@ -3,6 +3,8 @@ import {
   BenefitInput,
   BenefitUpdateInput,
   BenefitView,
+  CouponAnalytics,
+  CouponAnalyticsQuery,
   CouponInput,
   CouponListQuery,
   CouponUpdateInput,
@@ -17,6 +19,7 @@ import {
 import { EntityManager } from 'typeorm';
 import { DomainException, notFound } from '../../common/errors/domain.exception';
 import { mapPage } from '../../common/pagination/paginate';
+import { periodBounds } from '../admin/reporting/dates';
 import { NotificationsService } from '../notifications/notifications.service';
 import { randomCode } from '../reservations/reservation-rules';
 import { requiredIso, secureRandom, toIso } from '../reservations/view-helpers';
@@ -24,7 +27,7 @@ import { Benefit } from './entities/benefit.entity';
 import { Coupon } from './entities/coupon.entity';
 import { LoyaltyAccount } from './entities/loyalty-account.entity';
 import { LoyaltyTransaction } from './entities/loyalty-transaction.entity';
-import { accountProgress, BENEFIT_COUPON_VALID_DAYS, pointsForPaid, tierFor } from './loyalty-rules';
+import { accountProgress, BENEFIT_COUPON_VALID_DAYS, pointsExpiryFrom, pointsForPaid, POINTS_VALIDITY_MONTHS, tierFor } from './loyalty-rules';
 import { LoyaltyRepository } from './loyalty.repository';
 
 export interface EarnInput {
@@ -58,6 +61,7 @@ export function toCouponView(coupon: Coupon): CouponView {
     validFrom: toIso(coupon.validFrom),
     validUntil: toIso(coupon.validUntil),
     maxUses: coupon.maxUses,
+    maxUsesPerUser: coupon.maxUsesPerUser,
     usedCount: coupon.usedCount,
     userId: coupon.userId,
     active: Boolean(coupon.active),
@@ -79,7 +83,7 @@ export function toLoyaltyTransactionView(entry: LoyaltyTransaction): LoyaltyTran
 }
 
 function toAccountView(account: LoyaltyAccount): LoyaltyAccountView {
-  return accountProgress(account.balance, account.lifetimePoints);
+  return accountProgress(account.balance, account.lifetimePoints, toIso(account.pointsExpireAt));
 }
 
 @Injectable()
@@ -112,14 +116,15 @@ export class LoyaltyService {
   }
 
   async earnForReservation(input: EarnInput, manager: EntityManager): Promise<number> {
-    const points = pointsForPaid(input.paidCents);
-    if (points <= 0) return 0;
+    if (pointsForPaid(input.paidCents) <= 0) return 0;
     const existing = await this.loyaltyRepository.findReservationTransaction(input.reservationId, 'earn', manager);
     if (existing) return 0;
     const account = await this.loyaltyRepository.ensureAccount(input.userId, manager);
+    const points = pointsForPaid(input.paidCents, tierFor(account.lifetimePoints));
     account.balance += points;
     account.lifetimePoints += points;
     account.tier = tierFor(account.lifetimePoints);
+    account.pointsExpireAt = pointsExpiryFrom(new Date());
     await this.loyaltyRepository.saveAccount(account, manager);
     await this.loyaltyRepository.createTransaction(
       {
@@ -169,6 +174,43 @@ export class LoyaltyService {
     return points;
   }
 
+  async expireStalePoints(now: Date = new Date()): Promise<number> {
+    const accounts = await this.loyaltyRepository.listAccountsWithExpiredPoints(now);
+    let expired = 0;
+    for (const candidate of accounts) {
+      const changed = await this.loyaltyRepository.transaction(async (manager) => {
+        const account = await this.loyaltyRepository.ensureAccount(candidate.userId, manager);
+        if (account.balance <= 0 || !account.pointsExpireAt || new Date(account.pointsExpireAt).getTime() > now.getTime()) return false;
+        const points = account.balance;
+        account.balance = 0;
+        account.pointsExpireAt = null;
+        await this.loyaltyRepository.saveAccount(account, manager);
+        await this.loyaltyRepository.createTransaction(
+          {
+            accountId: account.userId,
+            type: 'expire',
+            points,
+            description: `Pontos vencidos após ${POINTS_VALIDITY_MONTHS} meses sem reservas concluídas ou resgates`,
+          },
+          manager,
+        );
+        await this.notificationsService.notify(
+          account.userId,
+          {
+            type: 'loyalty_points',
+            title: 'Seus pontos venceram',
+            body: `${points} pontos venceram porque a conta ficou ${POINTS_VALIDITY_MONTHS} meses sem reservas concluídas ou resgates. Seu nível continua o mesmo.`,
+            link: '/conta/fidelidade',
+          },
+          manager,
+        );
+        return true;
+      });
+      if (changed) expired += 1;
+    }
+    return expired;
+  }
+
   async redeem(userId: string, benefitId: string): Promise<RedeemBenefitResult> {
     return this.loyaltyRepository.transaction(async (manager) => {
       const benefit = await this.loyaltyRepository.findBenefit(benefitId, manager);
@@ -199,6 +241,7 @@ export class LoyaltyService {
         manager,
       );
       account.balance -= benefit.costPoints;
+      account.pointsExpireAt = pointsExpiryFrom(now);
       await this.loyaltyRepository.saveAccount(account, manager);
       const transaction = await this.loyaltyRepository.createTransaction(
         {
@@ -281,6 +324,14 @@ export class LoyaltyService {
     const coupon = await this.loyaltyRepository.findCoupon(id);
     if (!coupon) throw notFound('Cupom não encontrado.');
     if (input.code && (await this.loyaltyRepository.couponCodeTaken(input.code, id))) throw this.couponCodeConflict();
+    if (input.code && input.code !== coupon.code && coupon.usedCount > 0) {
+      throw new DomainException(
+        'VALIDATION_FAILED',
+        'O código não pode mudar depois que o cupom já foi usado. Desative este e crie outro.',
+        HttpStatus.BAD_REQUEST,
+        [{ field: 'code', message: 'Código bloqueado: o cupom já foi usado.' }],
+      );
+    }
     const merged: Coupon = {
       ...coupon,
       ...input,
@@ -301,6 +352,42 @@ export class LoyaltyService {
       );
     }
     return toCouponView(await this.loyaltyRepository.transaction((manager) => this.loyaltyRepository.saveCoupon(merged, manager)));
+  }
+
+  async couponAnalytics(query: CouponAnalyticsQuery): Promise<CouponAnalytics> {
+    if (query.from && query.to && query.to < query.from) {
+      throw new DomainException('INVALID_DATE_RANGE', 'A data final precisa ser igual ou posterior à inicial.', HttpStatus.BAD_REQUEST);
+    }
+    const from = query.from ?? null;
+    const to = query.to ?? null;
+    const bounds = from || to ? periodBounds(from ?? '2000-01-01', to ?? '2100-12-31') : null;
+    const rows = (await this.loyaltyRepository.couponAnalytics(bounds)).map((row) => ({
+      couponId: row.couponId,
+      code: row.code,
+      description: row.description,
+      personal: row.userId !== null,
+      active: row.active,
+      reservations: row.reservations,
+      paidReservations: row.paidReservations,
+      cancelledReservations: row.cancelledReservations,
+      discountCents: row.discountCents,
+      grossCents: row.grossCents,
+      refundedCents: row.refundedCents,
+      netCents: row.grossCents - row.refundedCents,
+      conversionPercent: row.reservations > 0 ? Math.round((row.paidReservations * 100) / row.reservations) : 0,
+    }));
+    return {
+      from,
+      to,
+      totals: {
+        reservations: rows.reduce((total, row) => total + row.reservations, 0),
+        paidReservations: rows.reduce((total, row) => total + row.paidReservations, 0),
+        discountCents: rows.reduce((total, row) => total + row.discountCents, 0),
+        grossCents: rows.reduce((total, row) => total + row.grossCents, 0),
+        netCents: rows.reduce((total, row) => total + row.netCents, 0),
+      },
+      rows,
+    };
   }
 
   async deactivateCoupon(id: string): Promise<CouponView> {

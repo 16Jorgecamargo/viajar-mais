@@ -25,6 +25,8 @@ export function configureApp(app: NestExpressApplication): void {
     }),
   );
   app.use(cookieParser());
+  app.useBodyParser('json', { limit: '1mb' });
+  app.useBodyParser('urlencoded', { extended: true, limit: '1mb' });
   app.use(writeLockMiddleware);
   app.setGlobalPrefix('api/v1');
   mkdirSync(config.uploadsPath, { recursive: true });

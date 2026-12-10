@@ -531,4 +531,73 @@ describe('Reservations (e2e)', () => {
     const detail = await tourist.get(`${API}/reservations/${created.body.code}`).expect(200);
     expect(detail.body).toMatchObject({ status: 'completed', actions: { canReview: true, canCancel: false } });
   });
+  it('holds a single-use coupon at booking time and gives it back on cancellation', async () => {
+    const stay = await createStay(ctx, geo, lodgingPartner);
+    await ctx.dataSource.manager.getRepository('Coupon').save({
+      code: 'UNICO-TESTE',
+      description: 'Cupom de uso único',
+      discountType: 'fixed',
+      discountValue: 5000,
+      minTotalCents: 0,
+      maxUses: 1,
+    });
+    const first = await createReservation(tourist, lodgingSelection(stay.unitId, 4, 1), { couponCode: 'UNICO-TESTE' }).expect(201);
+    expect(first.body.discountCents).toBe(5000);
+    const second = await createReservation(tourist, lodgingSelection(stay.unitId, 6, 1), { couponCode: 'UNICO-TESTE' }).expect(422);
+    expect(second.body.error.code).toBe('COUPON_INVALID');
+    await tourist.post(`${API}/reservations/${first.body.code}/cancel`).send({ reason: 'Mudei de ideia' }).expect(200);
+    await createReservation(tourist, lodgingSelection(stay.unitId, 6, 1), { couponCode: 'UNICO-TESTE' }).expect(201);
+  });
+
+  it('a change must still meet the coupon rules', async () => {
+    const stay = await createStay(ctx, geo, lodgingPartner, { basePriceCents: 20000 });
+    await ctx.dataSource.manager.getRepository('Coupon').save({
+      code: 'MINIMO-TESTE',
+      description: 'Cupom com mínimo',
+      discountType: 'percent',
+      discountValue: 10,
+      minTotalCents: 40000,
+    });
+    const created = await createReservation(tourist, lodgingSelection(stay.unitId, 10, 2), { couponCode: 'MINIMO-TESTE' }).expect(201);
+    const below = await tourist
+      .patch(`${API}/reservations/${created.body.code}/change`)
+      .send({ selection: lodgingSelection(stay.unitId, 10, 1) })
+      .expect(422);
+    expect(below.body.error.code).toBe('COUPON_INVALID');
+    expect(await reservedUnits(ctx, stay.unitId, dayFromToday(11))).toBe(1);
+  });
+
+  it('a change keeps the payment deadline of an unpaid reservation', async () => {
+    const stay = await createStay(ctx, geo, lodgingPartner);
+    const created = await createReservation(tourist, lodgingSelection(stay.unitId, 12, 1)).expect(201);
+    const changed = await tourist
+      .patch(`${API}/reservations/${created.body.code}/change`)
+      .send({ selection: lodgingSelection(stay.unitId, 13, 1) })
+      .expect(200);
+    expect(changed.body.expiresAt).toBe(created.body.expiresAt);
+  });
+
+  it('shortening a stay follows the cancellation policy for the difference', async () => {
+    const stay = await createStay(ctx, geo, lodgingPartner, { policy: 'strict', basePriceCents: 20000 });
+    const created = await createReservation(tourist, lodgingSelection(stay.unitId, 3, 3)).expect(201);
+    await tourist.post(`${API}/reservations/${created.body.code}/pay`).send(approvedCard).expect(200);
+    const shorter = await tourist
+      .patch(`${API}/reservations/${created.body.code}/change`)
+      .send({ selection: lodgingSelection(stay.unitId, 3, 1) })
+      .expect(200);
+    expect(shorter.body).toMatchObject({ status: 'confirmed', totalCents: 20000, refundCents: 0, paidCents: 60000 });
+    const refunds = await ctx.dataSource.manager
+      .getRepository(PaymentTransaction)
+      .count({ where: { type: 'refund', reservation: { code: created.body.code } } });
+    expect(refunds).toBe(0);
+  });
+
+  it('a partner cannot book their own listing', async () => {
+    const stay = await createStay(ctx, geo, lodgingPartner);
+    const owner = await ctx.login(lodgingPartner.email);
+    const quote = await owner.post(`${API}/reservations/quote`).send({ selection: lodgingSelection(stay.unitId, 3, 1) }).expect(422);
+    expect(quote.body.error.code).toBe('OWN_LISTING');
+    const booking = await createReservation(owner, lodgingSelection(stay.unitId, 3, 1)).expect(422);
+    expect(booking.body.error.code).toBe('OWN_LISTING');
+  });
 });

@@ -161,7 +161,6 @@ Trabalho final web/
 ├── README.md
 ├── docs/
 │   ├── requirements.md
-│   ├── prompt.md
 │   ├── architecture/            esta análise
 │   ├── plan/                    plano por fase
 │   └── api.md                   guia da API (o Swagger é a referência viva)

@@ -11,13 +11,19 @@ services:
       NODE_ENV: production
       PORT: 3333
       DATABASE_PATH: data/viajar.sqlite
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-viajar-dev-secret-change-me-please-0123456789}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-}
       JWT_ACCESS_TTL_SECONDS: ${JWT_ACCESS_TTL_SECONDS:-900}
       REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-7}
+      AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-30}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       APP_URL: ${APP_URL:-http://localhost:3000}
-      SMTP_HOST: mailpit
-      SMTP_PORT: 1025
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-false}
+      MAIL_ENABLED: ${MAIL_ENABLED:-true}
+      EMAIL_VERIFICATION_REQUIRED: ${EMAIL_VERIFICATION_REQUIRED:-true}
       MAIL_FROM: ${MAIL_FROM:-Viajar+ <nao-responder@viajar.local>}
       NTFY_URL: http://ntfy:80
       UPLOADS_DIR: uploads
@@ -66,7 +72,7 @@ services:
       start_period: 20s
 
   mailpit:
-    image: axllent/mailpit:latest
+    image: axllent/mailpit:v1.33.1
     restart: unless-stopped
     ports:
       - "${MAILPIT_SMTP_PORT:-1025}:1025"
@@ -82,7 +88,7 @@ services:
       retries: 5
 
   ntfy:
-    image: binwiederhier/ntfy:latest
+    image: binwiederhier/ntfy:v2.38.4
     restart: unless-stopped
     command: ["serve"]
     environment:

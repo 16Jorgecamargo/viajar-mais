@@ -16,6 +16,8 @@ import { cn } from "@/lib/cn";
 import { formatLongDate, pluralize } from "@/lib/format";
 import { useListingReviewsQuery } from "@/features/catalog/hooks";
 import type { ReviewTarget } from "@/features/catalog/keys";
+import { useSession } from "@/features/auth/session-context";
+import { ReportReviewDialog } from "./report-review-dialog";
 
 const sortLabels: Record<ReviewSort, string> = {
   recent: "Mais recentes",
@@ -43,6 +45,7 @@ export function ReviewsSection({ target, listingId, rating }: ReviewsSectionProp
   const [sort, setSort] = useState<ReviewSort>("recent");
   const [page, setPage] = useState(1);
   const reviews = useListingReviewsQuery(target, listingId, { sort, page, pageSize: 5 });
+  const { isAuthenticated: authenticated } = useSession();
 
   return (
     <section aria-labelledby="reviews-title" className="flex flex-col gap-6">
@@ -126,7 +129,10 @@ export function ReviewsSection({ target, listingId, rating }: ReviewsSectionProp
                       </time>
                     </div>
                   </div>
-                  <RatingStars value={review.rating} showValue={false} />
+                  <div className="flex items-center gap-2">
+                    <RatingStars value={review.rating} showValue={false} />
+                    {authenticated ? <ReportReviewDialog reviewId={review.id} authorName={review.author.name} /> : null}
+                  </div>
                 </header>
                 {review.title ? <h3 className="mt-3 font-serif text-[1.15rem] font-bold text-forest-900">{review.title}</h3> : null}
                 <p className="mt-1.5 whitespace-pre-line leading-relaxed text-ink-soft">{review.comment}</p>

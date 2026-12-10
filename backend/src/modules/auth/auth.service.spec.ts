@@ -16,9 +16,15 @@ const configValues = {
   REFRESH_TTL_DAYS: 7,
   JWT_ACCESS_TTL_SECONDS: 900,
   APP_URL: 'http://localhost:3000',
+  MAIL_ENABLED: true,
+  EMAIL_VERIFICATION_REQUIRED: true,
+  JWT_ACCESS_SECRET: 'unit-secret-that-is-long-enough-for-hmac-1234',
 } as const;
 
-const config = { get: (key: keyof typeof configValues) => configValues[key] } as unknown as AppConfigService;
+const overrides: Partial<Record<string, unknown>> = {};
+const config = {
+  get: (key: keyof typeof configValues) => (key in overrides ? overrides[key] : configValues[key]),
+} as unknown as AppConfigService;
 
 class InMemoryAuthRepository {
   readonly tokens: RefreshToken[] = [];
@@ -89,6 +95,7 @@ function buildUser(passwordHash: string): User {
     passwordHash,
     status: 'active',
     pushTopic: 'vj-test',
+    emailVerifiedAt: new Date('2026-01-01T00:00:00.000Z'),
     roles: [{ code: 'tourist' }],
     profile: { avatarUrl: null },
   });
@@ -191,5 +198,14 @@ describe('AuthService', () => {
     Object.assign(repository, { findByEmailForLogin: jest.fn().mockResolvedValue(null) });
     const answer = await service.forgotPassword({ email: 'ninguem@example.com' });
     expect(answer.message).toContain('Se o e-mail estiver cadastrado');
+  });
+
+  it('refuses password recovery with 503 when e-mail is switched off', async () => {
+    overrides.MAIL_ENABLED = false;
+    try {
+      await expect(service.forgotPassword({ email: 'ninguem@example.com' })).rejects.toMatchObject({ code: 'MAIL_DISABLED', status: 503 });
+    } finally {
+      delete overrides.MAIL_ENABLED;
+    }
   });
 });

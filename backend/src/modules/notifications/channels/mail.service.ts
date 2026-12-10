@@ -19,11 +19,15 @@ export class MailService implements OnModuleDestroy {
     private readonly logger: PinoLogger,
   ) {
     this.logger.setContext(MailService.name);
+    const user = config.get('SMTP_USER');
+    const requireTls = config.get('SMTP_REQUIRE_TLS');
     this.transporter = createTransport({
       host: config.get('SMTP_HOST'),
       port: config.get('SMTP_PORT'),
-      secure: false,
-      ignoreTLS: true,
+      secure: config.get('SMTP_SECURE'),
+      requireTLS: requireTls,
+      ignoreTLS: !requireTls && !config.get('SMTP_SECURE'),
+      auth: user ? { user, pass: config.get('SMTP_PASS') ?? '' } : undefined,
       connectionTimeout: 3000,
       greetingTimeout: 3000,
       socketTimeout: 5000,

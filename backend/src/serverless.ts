@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import './serverless-env';
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { Request, Response } from 'express';

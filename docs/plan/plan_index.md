@@ -14,5 +14,3 @@ Cada fase termina com a aplicação executável e com os critérios de aceite ve
 | 8 | [plan_phase8_delivery.md](plan_phase8_delivery.md) | DevOps | concluída (falta teste do README por outra pessoa) |
 
 Fases 2 e 3 rodam em paralelo depois que `packages/contracts` e as entidades estiverem definidas. As fases 4 a 6 avançam por domínio: cada domínio só entra no front depois de existir na API.
-
-Os papéis da equipe estão em `.claude/skills/viajar-*/SKILL.md`.

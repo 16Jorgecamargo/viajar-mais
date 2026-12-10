@@ -77,7 +77,7 @@ export function parseSearchFilters(params: ReadableParams, mode: SearchMode): Se
     minPrice,
     maxPrice,
     minRating: readInt(params, "nota", 1, 5),
-    guests: readInt(params, "hospedes", 1, 30),
+    guests: readInt(params, "hospedes", 1, type === "experience" ? 50 : 30),
     amenities: type === "experience" ? [] : amenities,
     checkIn: type === "experience" ? undefined : checkIn,
     checkOut: type === "experience" ? undefined : checkOut,

@@ -37,4 +37,4 @@ WORKDIR /app/backend
 USER node
 EXPOSE 3333
 VOLUME ["/app/backend/data", "/app/backend/uploads"]
-CMD ["sh", "-c", "node dist/database/run-migrations.js && if [ \"${SEED_ON_START:-true}\" = \"true\" ]; then node dist/database/seeds/run-seeds.js > /dev/null; fi && exec node dist/main.js"]
+CMD ["sh", "-c", "if [ -z \"$JWT_ACCESS_SECRET\" ]; then [ -s data/.jwt-secret ] || node -e \"process.stdout.write(require('node:crypto').randomBytes(48).toString('hex'))\" > data/.jwt-secret; chmod 600 data/.jwt-secret; export JWT_ACCESS_SECRET=\"$(cat data/.jwt-secret)\"; fi && node dist/database/run-migrations.js && if [ \"${SEED_ON_START:-true}\" = \"true\" ]; then node dist/database/seeds/run-seeds.js > /dev/null; fi && exec node dist/main.js"]

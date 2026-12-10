@@ -67,7 +67,7 @@ export function summarizeReservations(rows: ReservationReportRow[]): Reservation
   for (const row of rows) statusTotals.set(row.status, (statusTotals.get(row.status) ?? 0) + 1);
   return {
     count: buildStatusCounts([...statusTotals].map(([status, total]) => ({ status, total }))),
-    grossCents: rows.filter((row) => row.status !== 'pending_payment').reduce((total, row) => total + row.totalCents, 0),
+    grossCents: rows.filter((row) => row.paid).reduce((total, row) => total + row.totalCents, 0),
     refundCents: rows.reduce((total, row) => total + row.refundCents, 0),
   };
 }
@@ -104,6 +104,14 @@ export function monthsInPeriod(from: string, to: string): string[] {
 export function revenueByMonthFromRows(from: string, to: string, rows: FinancialReportRow[]): MonthlyRevenue[] {
   const monthlyRows: MonthlyRevenueRow[] = rows
     .filter((row) => row.status !== 'declined')
-    .map((row) => ({ month: row.processedAt.slice(0, 7), type: row.type, amount: row.amountCents }));
+    .map((row) => ({ month: saoPauloMonth(row.processedAt), type: row.type, amount: row.amountCents }));
   return fillMonthlyRevenue(monthsInPeriod(from, to), monthlyRows);
+}
+
+const SAO_PAULO_OFFSET_MS = 3 * 60 * 60 * 1000;
+
+export function saoPauloMonth(instant: string): string {
+  const parsed = Date.parse(instant);
+  if (Number.isNaN(parsed)) return instant.slice(0, 7);
+  return new Date(parsed - SAO_PAULO_OFFSET_MS).toISOString().slice(0, 7);
 }

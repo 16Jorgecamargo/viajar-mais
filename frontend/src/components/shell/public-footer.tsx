@@ -56,6 +56,11 @@ export function PublicFooter() {
         <div className="relative border-t border-cream-200/12">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5 text-[0.92rem] text-ink-on-dark-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p>© {new Date().getFullYear()} Viajar+. Projeto acadêmico de turismo no Paraná.</p>
+            <nav aria-label="Institucional" className="flex flex-wrap gap-4">
+              <Link href="/termos" className="hover:text-cream-200 hover:underline">Termos de uso</Link>
+              <Link href="/privacidade" className="hover:text-cream-200 hover:underline">Privacidade</Link>
+              <Link href="/contato" className="hover:text-cream-200 hover:underline">Contato</Link>
+            </nav>
             <p>Pagamentos simulados para fins de demonstração.</p>
           </div>
         </div>

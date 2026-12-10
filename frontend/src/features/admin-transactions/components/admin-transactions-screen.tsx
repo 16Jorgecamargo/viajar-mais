@@ -9,6 +9,7 @@ import { validPeriod } from "@/components/admin/period";
 import { pickOption, useUrlFilters } from "@/components/admin/use-url-filters";
 import { Badge, paymentStatusMeta } from "@/components/ui/badge";
 import type { DataTableColumn } from "@/components/ui/data-table";
+import { maskedCard } from "@/features/payments/card-format";
 import { cn } from "@/lib/cn";
 import { formatCents, formatDateTime } from "@/lib/format";
 import { useAdminTransactionsQuery } from "../hooks";
@@ -62,7 +63,7 @@ export function AdminTransactionsScreen() {
       cell: (row) => (
         <span className="whitespace-nowrap text-ink-soft">
           {paymentMethodLabels[row.method]}
-          {row.cardLastDigits ? <span className="block text-[0.85rem] text-ink-muted">final {row.cardLastDigits}</span> : null}
+          {row.cardLastDigits ? <span className="block text-[0.85rem] text-ink-muted">{maskedCard(row.cardLastDigits, row.cardBrand)}</span> : null}
         </span>
       ),
     },

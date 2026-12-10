@@ -97,6 +97,7 @@ describe('coupon validation', () => {
     discountType: 'percent',
     discountValue: 10,
     minTotalCents: 0,
+    maxUsesPerUser: null,
     validFrom: null,
     validUntil: null,
     maxUses: null,

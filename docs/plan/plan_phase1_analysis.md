@@ -7,7 +7,6 @@
 - Modelagem do banco e ERD: `04_data_model.md`
 - Mapa de navegação: `05_navigation_map.md`
 - Riscos e ambiguidades: `06_risks_and_decisions.md`
-- Skills da equipe: `.claude/skills/viajar-*`
 - Monorepo inicializado (workspaces, `packages/contracts`, esqueleto do backend e do frontend)
 
 ## Critérios de aceite

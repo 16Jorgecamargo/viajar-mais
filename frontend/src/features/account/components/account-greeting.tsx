@@ -2,7 +2,7 @@
 
 import { IllustratedHeader } from "@/components/art/illustrated-header";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useSessionStore } from "@/stores/session";
+import { useSession } from "@/features/auth/session-context";
 
 function greetingFor(hour: number): string {
   if (hour < 5) return "Boa noite";
@@ -12,8 +12,7 @@ function greetingFor(hour: number): string {
 }
 
 export function AccountGreeting() {
-  const user = useSessionStore((state) => state.user);
-  const status = useSessionStore((state) => state.status);
+  const { user, status } = useSession();
   const firstName = user?.name.split(" ")[0];
   const title =
     status === "authenticated" && firstName ? (

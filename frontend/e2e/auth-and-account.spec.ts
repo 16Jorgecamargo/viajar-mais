@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { confirmRegistration } from "./mailbox";
 
 const PASSWORD = "Viajar@2026";
 
@@ -84,6 +85,7 @@ test.describe("parceria", () => {
       data: { name: "Ana Teste Parceira", email, phone: "(41) 99812-3456", password: PASSWORD, acceptTerms: true, marketingOptIn: false },
     });
     expect(registered.status()).toBe(201);
+    await confirmRegistration(page.request, "/api/v1", registered, email);
 
     await page.goto("/seja-parceiro");
     await expect(page.getByRole("heading", { name: "Solicite sua parceria" })).toBeVisible();

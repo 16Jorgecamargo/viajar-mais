@@ -12,6 +12,7 @@ import { QueryError } from "@/components/ui/query-error";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePaymentsQuery } from "@/features/payments/hooks";
+import { maskedCard } from "@/features/payments/card-format";
 import { paymentMethodLabel, paymentTypeLabel } from "@/features/reservations/format";
 import { cn } from "@/lib/cn";
 import { formatCents, formatDateTime, pluralize } from "@/lib/format";
@@ -41,7 +42,7 @@ function MethodCell({ payment }: { payment: PaymentTransactionView }) {
       <Icon aria-hidden="true" className="size-4 shrink-0 text-ink-muted" />
       <span>
         {paymentMethodLabel[payment.method]}
-        {payment.cardLastDigits ? <span className="text-ink-muted"> · final {payment.cardLastDigits}</span> : null}
+        {payment.cardLastDigits ? <span className="text-ink-muted"> · {maskedCard(payment.cardLastDigits, payment.cardBrand)}</span> : null}
       </span>
     </span>
   );

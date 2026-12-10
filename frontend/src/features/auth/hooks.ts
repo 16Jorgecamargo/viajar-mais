@@ -60,9 +60,24 @@ export function useRegisterMutation() {
   const storeUser = useStoreUser();
   return useMutation({
     mutationFn: authApi.register,
+    onSuccess: (result) => {
+      if (result.user) storeUser(result.user);
+    },
+    meta: { silentError: true },
+  });
+}
+
+export function useVerifyEmailMutation() {
+  const storeUser = useStoreUser();
+  return useMutation({
+    mutationFn: authApi.verifyEmail,
     onSuccess: storeUser,
     meta: { silentError: true },
   });
+}
+
+export function useResendVerificationMutation() {
+  return useMutation({ mutationFn: authApi.resendVerification, meta: { silentError: true } });
 }
 
 export function useLogoutMutation() {

@@ -1,4 +1,5 @@
 import {
+  CardBrand,
   CancellationPolicy,
   CancellationPreview,
   PaymentMethod,
@@ -94,6 +95,7 @@ export function toPaymentView(payment: PaymentTransaction, reservationCode: stri
     amountCents: payment.amountCents,
     reference: payment.reference,
     cardLastDigits: payment.cardLastDigits,
+    cardBrand: (payment.cardBrand as CardBrand | null) ?? null,
     failureReason: payment.failureReason,
     processedAt: requiredIso(payment.processedAt),
   };

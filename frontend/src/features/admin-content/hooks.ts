@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CouponInput, CouponUpdateInput, CreateArticleInput, CreatePromotionInput, UpdateArticleInput, UpdatePromotionInput } from "@viajar/contracts";
+import { adminLoyaltyKeys } from "@/features/admin-loyalty/keys";
 import * as api from "./api";
 import { adminContentKeys, type AdminArticleListParams, type AdminCouponListParams, type AdminPromotionListParams } from "./keys";
 
@@ -83,6 +84,7 @@ export function useSaveCouponMutation() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: adminContentKeys.coupons() });
       void queryClient.invalidateQueries({ queryKey: adminContentKeys.promotions() });
+      void queryClient.invalidateQueries({ queryKey: adminLoyaltyKeys.couponAnalytics() });
     },
     meta: { silentError: true },
   });
@@ -92,7 +94,10 @@ export function useToggleCouponMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ id, active }: { id: string; active: boolean }) => api.updateCoupon(id, { active }),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: adminContentKeys.coupons() }),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: adminContentKeys.coupons() });
+      void queryClient.invalidateQueries({ queryKey: adminLoyaltyKeys.couponAnalytics() });
+    },
   });
 }
 

@@ -35,7 +35,7 @@ function needsWriteLock(request: Request): boolean {
   return mutatingReadPaths.some((path) => request.path.includes(path));
 }
 
-export const REQUEST_LOCK_LIMIT_MS = 30_000;
+export const REQUEST_LOCK_LIMIT_MS = 15_000;
 
 const lockLogger = new Logger('WriteLock');
 

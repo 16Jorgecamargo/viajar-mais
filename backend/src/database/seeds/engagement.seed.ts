@@ -7,8 +7,11 @@ import { Favorite } from '../../modules/favorites/entities/favorite.entity';
 import { Benefit } from '../../modules/loyalty/entities/benefit.entity';
 import { Coupon } from '../../modules/loyalty/entities/coupon.entity';
 import { LoyaltyAccount } from '../../modules/loyalty/entities/loyalty-account.entity';
+import { pointsExpiryFrom } from '../../modules/loyalty/loyalty-rules';
 import { LoyaltyTransaction } from '../../modules/loyalty/entities/loyalty-transaction.entity';
 import { Notification } from '../../modules/notifications/entities/notification.entity';
+import { ReviewReport } from '../../modules/reviews/entities/review-report.entity';
+import { Review } from '../../modules/reviews/entities/review.entity';
 import { UserInterest } from '../../modules/users/entities/user-interest.entity';
 import { GeoSeedResult } from './geo.seed';
 import { ListingsSeedResult } from './listings.seed';
@@ -117,9 +120,19 @@ async function recomputeLoyaltyAccount(manager: EntityManager, accountId: string
     .getRawOne<{ earned: number | null; spent: number | null }>();
   const earned = Number(totals?.earned ?? 0);
   const spent = Number(totals?.spent ?? 0);
-  await manager
-    .getRepository(LoyaltyAccount)
-    .update({ userId: accountId }, { lifetimePoints: earned, balance: Math.max(0, earned - spent), tier: tierFor(earned) });
+  const balance = Math.max(0, earned - spent);
+  const lastActivity = await manager
+    .getRepository(LoyaltyTransaction)
+    .findOne({ where: { accountId }, order: { createdAt: 'DESC' } });
+  await manager.getRepository(LoyaltyAccount).update(
+    { userId: accountId },
+    {
+      lifetimePoints: earned,
+      balance,
+      tier: tierFor(earned),
+      pointsExpireAt: balance > 0 && lastActivity ? pointsExpiryFrom(new Date(lastActivity.createdAt)) : null,
+    },
+  );
 }
 
 async function seedPromotions(manager: EntityManager): Promise<void> {
@@ -338,4 +351,32 @@ export async function seedEngagement(
   await seedArticles(manager, users, geo);
   await seedNotifications(manager, users);
   await seedTouristPreferences(manager, users, geo, listings);
+  await seedReviewReports(manager, users);
+}
+
+const reportReasons = [
+  'O comentário cita um funcionário pelo nome de forma ofensiva.',
+  'Parece propaganda de outro estabelecimento, não uma experiência real.',
+];
+
+async function seedReviewReports(manager: EntityManager, users: DemoUsers): Promise<void> {
+  const reviews = await manager
+    .getRepository(Review)
+    .createQueryBuilder('review')
+    .where('review.status = :status', { status: 'published' })
+    .andWhere('review.userId != :touristId', { touristId: users.tourist.id })
+    .orderBy('review.rating', 'ASC')
+    .addOrderBy('review.createdAt', 'ASC')
+    .take(reportReasons.length)
+    .getMany();
+  await insertIgnoringConflicts(
+    manager,
+    ReviewReport,
+    reviews.map((review, index) => ({
+      reviewId: review.id,
+      reporterId: users.tourist.id,
+      reason: reportReasons[index],
+      status: 'open',
+    })),
+  );
 }

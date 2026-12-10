@@ -7,7 +7,7 @@ import { User } from '../../users/entities/user.entity';
 @Check('CHK_coupon_discount_type', enumCheck('discount_type', discountTypes))
 @Check(
   'CHK_coupon_values',
-  `"discount_value" > 0 AND ("discount_type" <> 'percent' OR "discount_value" <= 100) AND "min_total_cents" >= 0 AND "used_count" >= 0 AND ("max_uses" IS NULL OR "used_count" <= "max_uses")`,
+  `"discount_value" > 0 AND ("discount_type" <> 'percent' OR "discount_value" <= 100) AND "min_total_cents" >= 0 AND "used_count" >= 0 AND ("max_uses" IS NULL OR "used_count" <= "max_uses") AND ("max_uses_per_user" IS NULL OR "max_uses_per_user" > 0)`,
 )
 @Index('IDX_coupon_user', ['userId'])
 export class Coupon {
@@ -38,6 +38,9 @@ export class Coupon {
 
   @Column({ type: 'integer', nullable: true })
   maxUses: number | null;
+
+  @Column({ type: 'integer', nullable: true })
+  maxUsesPerUser: number | null;
 
   @Column({ type: 'integer', default: 0 })
   usedCount: number;

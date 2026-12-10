@@ -4,6 +4,7 @@ import type { ReceiptView, ReservationDetail } from "@viajar/contracts";
 import { Printer } from "lucide-react";
 import { Brand } from "@/components/shell/brand";
 import { Button } from "@/components/ui/button";
+import { maskedCard, readCardBrand } from "@/features/payments/card-format";
 import { paymentMethodLabel } from "@/features/reservations/format";
 import { peopleLabel, scheduleLabel } from "@/features/reservations/schedule";
 import { formatCents, formatDateTime } from "@/lib/format";
@@ -62,6 +63,7 @@ export function ReceiptDocument({ receipt, reservation }: { receipt: ReceiptView
   const methodCode = text(payment.method);
   const method = text(payment.methodLabel) ?? (methodCode && methodCode in paymentMethodLabel ? paymentMethodLabel[methodCode as keyof typeof paymentMethodLabel] : null);
   const discount = cents(amounts.discountCents) ?? reservation.discountCents;
+  const cardDigits = text(payment.cardLastDigits);
 
   return (
     <article id="comprovante" aria-labelledby="receipt-title" className="receipt-print scroll-mt-24 rounded-sheet border border-cream-500/80 bg-cream-50 p-6 shadow-[var(--shadow-paper)] sm:p-8">
@@ -100,7 +102,7 @@ export function ReceiptDocument({ receipt, reservation }: { receipt: ReceiptView
           {method ? (
             <p className="text-ink-soft">
               {method}
-              {text(payment.cardLastDigits) ? ` · final ${text(payment.cardLastDigits)}` : ""}
+              {cardDigits ? ` · ${maskedCard(cardDigits, readCardBrand(payment.cardBrand))}` : ""}
             </p>
           ) : null}
           {text(payment.reference) ? <p className="font-mono text-[0.9rem] text-ink-muted">Ref. {text(payment.reference)}</p> : null}

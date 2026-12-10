@@ -4,6 +4,20 @@ const PASSWORD = "Viajar@2026";
 const TOURIST = "turista@viajar.local";
 const STAY_SLUG = "chale-da-geada";
 
+const APPROVED_CARD = "4242 4242 4242 4242";
+const DECLINED_CARD = "4242 4242 4242 0000";
+
+async function fillNewCard(page: Page, number: string) {
+  await expect(page.getByRole("button", { name: /Tentar pagar de novo|^Pagar R\$/ })).toBeEnabled({ timeout: 20_000 });
+  const otherCard = page.getByRole("radio", { name: /Usar outro cartão/ });
+  if ((await otherCard.count()) > 0 && (await otherCard.getAttribute("aria-checked")) !== "true") await otherCard.click();
+  const expiryYear = String((new Date().getFullYear() + 3) % 100).padStart(2, "0");
+  await page.getByRole("textbox", { name: /Nome impresso no cartão/ }).fill("Turista de Teste");
+  await page.getByRole("textbox", { name: /Número do cartão/ }).fill(number);
+  await page.getByRole("textbox", { name: /Validade/ }).fill(`12/${expiryYear}`);
+  await page.getByRole("textbox", { name: /CVV/ }).fill("123");
+}
+
 async function login(page: Page, next: string) {
   await page.goto(`/entrar?next=${encodeURIComponent(next)}`);
   await page.getByRole("textbox", { name: "E-mail" }).fill(TOURIST);
@@ -62,11 +76,11 @@ test.describe("Fluxos de reserva do turista", () => {
     await reserveFromPanel(page, isMobile);
 
     await expect(page.getByRole("timer")).toBeVisible();
-    await page.getByRole("textbox", { name: /Final do cartão/ }).fill("0000");
+    await fillNewCard(page, DECLINED_CARD);
     await page.getByRole("button", { name: /^Pagar R\$/ }).click();
     await expect(page.getByText("Pagamento recusado.", { exact: false })).toBeVisible();
 
-    await page.getByRole("textbox", { name: /Final do cartão/ }).fill("4242");
+    await fillNewCard(page, APPROVED_CARD);
     await page.getByRole("button", { name: /Tentar pagar de novo|^Pagar R\$/ }).click();
     await expect(page.getByRole("heading", { name: "Reserva confirmada!" })).toBeVisible();
     const code = page.url().split("/").pop()!;

@@ -68,7 +68,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
         <FormField label="Nome completo" error={errors.name?.message} required className="sm:col-span-2">
           {(control) => <Input {...control} {...register("name")} autoComplete="name" />}
         </FormField>
-        <FormField label="E-mail" hint="Para trocar o e-mail, fale com o suporte." className="sm:col-span-2">
+        <FormField label="E-mail" hint="Para trocar o e-mail, escreva para a equipe pela página de contato (/contato)." className="sm:col-span-2">
           {(control) => <Input {...control} value={profile.email} readOnly disabled leading={<Lock aria-hidden="true" />} />}
         </FormField>
         <FormField label="Telefone" error={errors.phone?.message} required>
@@ -98,7 +98,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
             />
           )}
         </FormField>
-        <FormField label="Data de nascimento" error={errors.birthDate?.message} hint="Usada só para ofertas de aniversário.">
+        <FormField label="Data de nascimento" error={errors.birthDate?.message} hint="Opcional. Fica só no seu perfil e não aparece para parceiros.">
           {(control) => <Input {...control} {...register("birthDate", { setValueAs: emptyToNull })} type="date" max={toIsoDate(new Date())} min="1900-01-01" />}
         </FormField>
         <FormField

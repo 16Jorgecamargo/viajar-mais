@@ -34,3 +34,10 @@ export function useCreateReviewMutation() {
     meta: { silentError: true, successMessage: "Obrigado! Sua avaliação foi publicada." },
   });
 }
+
+export function useReportReviewMutation(reviewId: string) {
+  return useMutation({
+    mutationFn: (input: Parameters<typeof reviewsApi.reportReview>[1]) => reviewsApi.reportReview(reviewId, input),
+    meta: { silentError: true, successMessage: "Denúncia enviada. A equipe Viajar+ vai analisar." },
+  });
+}

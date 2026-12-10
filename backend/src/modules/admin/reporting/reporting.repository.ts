@@ -41,6 +41,7 @@ interface RawReservationRow {
   totalCents: number;
   refundCents: number;
   createdAt: string;
+  confirmedAt: string | null;
 }
 
 interface RawFinancialRow {
@@ -108,13 +109,13 @@ export class ReportingRepository {
     const params: unknown[] = [...countedChargeStatuses, ...countedRefundStatuses];
     let sinceClause = '';
     if (sinceMonth) {
-      sinceClause = ' AND substr(pt."processed_at", 1, 7) >= ?';
+      sinceClause = ` AND substr(datetime(pt."processed_at", '-3 hours'), 1, 7) >= ?`;
       params.push(sinceMonth);
     }
     const scoped = scope(partnerId, 'AND');
     params.push(...scoped.params);
     const rows: { month: string; type: string; amount: number }[] = await this.dataSource.query(
-      `SELECT substr(pt."processed_at", 1, 7) AS month, pt."type" AS type, COALESCE(SUM(pt."amount_cents"), 0) AS amount
+      `SELECT substr(datetime(pt."processed_at", '-3 hours'), 1, 7) AS month, pt."type" AS type, COALESCE(SUM(pt."amount_cents"), 0) AS amount
        FROM "payment_transaction" pt
        JOIN "reservation" r ON r."id" = pt."reservation_id"
        LEFT JOIN "accommodation" a ON a."id" = r."accommodation_id"
@@ -144,7 +145,8 @@ export class ReportingRepository {
               u."name" AS guestName, u."email" AS guestEmail,
               r."check_in" AS checkIn, r."check_out" AS checkOut,
               (SELECT MIN(s."starts_at") FROM "reservation_item" ri JOIN "experience_session" s ON s."id" = ri."session_id" WHERE ri."reservation_id" = r."id") AS sessionStartsAt,
-              r."guests" AS guests, r."total_cents" AS totalCents, r."refund_cents" AS refundCents, r."created_at" AS createdAt
+              r."guests" AS guests, r."total_cents" AS totalCents, r."refund_cents" AS refundCents, r."created_at" AS createdAt,
+              r."confirmed_at" AS confirmedAt
        ${reservationJoins}
        LEFT JOIN "partner_profile" pa ON pa."id" = a."partner_id"
        LEFT JOIN "partner_profile" pe ON pe."id" = e."partner_id"
@@ -167,6 +169,7 @@ export class ReportingRepository {
       guests: Number(row.guests),
       totalCents: Number(row.totalCents),
       refundCents: Number(row.refundCents),
+      paid: row.confirmedAt !== null && row.confirmedAt !== undefined,
       createdAt: dbDateTimeToIso(row.createdAt) ?? row.createdAt,
     }));
   }

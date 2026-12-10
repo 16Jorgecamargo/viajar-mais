@@ -134,6 +134,16 @@ export class ReservationsRepository {
     return manager.getRepository(Coupon).findOne({ where: { id } });
   }
 
+  countUserCouponUses(couponId: string, userId: string, manager: EntityManager = this.dataSource.manager): Promise<number> {
+    return manager
+      .getRepository(Reservation)
+      .createQueryBuilder('reservation')
+      .where('reservation.couponId = :couponId', { couponId })
+      .andWhere('reservation.userId = :userId', { userId })
+      .andWhere("reservation.status <> 'cancelled'")
+      .getCount();
+  }
+
   async incrementCouponUse(couponId: string, manager: EntityManager): Promise<boolean> {
     const result = await manager
       .createQueryBuilder()
@@ -142,6 +152,15 @@ export class ReservationsRepository {
       .where('id = :couponId AND (max_uses IS NULL OR used_count < max_uses)', { couponId })
       .execute();
     return (result.affected ?? 0) > 0;
+  }
+
+  async releaseCouponUse(couponId: string, manager: EntityManager): Promise<void> {
+    await manager
+      .createQueryBuilder()
+      .update(Coupon)
+      .set({ usedCount: () => 'used_count - 1' })
+      .where('id = :couponId AND used_count > 0', { couponId })
+      .execute();
   }
 
   saveReservation(reservation: Partial<Reservation>, manager: EntityManager): Promise<Reservation> {
@@ -218,8 +237,8 @@ export class ReservationsRepository {
     return row?.url ?? null;
   }
 
-  findPartnerByUser(userId: string): Promise<PartnerProfile | null> {
-    return this.dataSource.getRepository(PartnerProfile).findOne({ where: { userId } });
+  findPartnerByUser(userId: string, manager: EntityManager = this.dataSource.manager): Promise<PartnerProfile | null> {
+    return manager.getRepository(PartnerProfile).findOne({ where: { userId } });
   }
 
   list(filter: ReservationFilter, page: number, pageSize: number): Promise<Paginated<Reservation>> {

@@ -183,6 +183,24 @@ export const updateItineraryItemSchema = z
   .refine(timeRangeIsValid, { message: 'O fim precisa ser depois do início', path: ['endTime'] });
 export type UpdateItineraryItemInput = z.infer<typeof updateItineraryItemSchema>;
 
+export const itineraryItemFormSchema = z
+  .object({
+    isNote: z.boolean(),
+    dayId: z.string().min(1, 'Escolha o dia'),
+    targetId: z.string().nullable(),
+    reservationId: z.string().nullable(),
+    startTime: z.union([z.literal(''), timeOfDaySchema]),
+    endTime: z.union([z.literal(''), timeOfDaySchema]),
+    note: z.string().trim().max(1000, 'Use até 1000 caracteres'),
+  })
+  .refine((value) => value.isNote || Boolean(value.targetId), {
+    message: 'Escolha uma hospedagem ou experiência',
+    path: ['targetId'],
+  })
+  .refine((value) => !value.isNote || value.note.length > 0, { message: 'Escreva a anotação', path: ['note'] })
+  .refine(timeRangeIsValid, { message: 'O fim precisa ser depois do início', path: ['endTime'] });
+export type ItineraryItemFormValues = z.infer<typeof itineraryItemFormSchema>;
+
 export const reorderItineraryItemsSchema = z.object({
   items: z
     .array(

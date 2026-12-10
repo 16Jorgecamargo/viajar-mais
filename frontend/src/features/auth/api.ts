@@ -4,6 +4,9 @@ import type {
   LoginInput,
   MessageResponse,
   RegisterInput,
+  RegisterResult,
+  ResendVerificationInput,
+  VerifyEmailInput,
   ResetPasswordInput,
   SessionUser,
 } from "@viajar/contracts";
@@ -14,9 +17,19 @@ interface UserEnvelope {
   user: SessionUser;
 }
 
-export async function register(input: RegisterInput): Promise<SessionUser> {
-  const { data } = await startSession(() => http.post<UserEnvelope>("/auth/register", input));
+export async function register(input: RegisterInput): Promise<RegisterResult> {
+  const { data } = await startSession(() => http.post<RegisterResult>("/auth/register", input));
+  return data;
+}
+
+export async function verifyEmail(input: VerifyEmailInput): Promise<SessionUser> {
+  const { data } = await startSession(() => http.post<UserEnvelope>("/auth/verify-email", input));
   return data.user;
+}
+
+export async function resendVerification(input: ResendVerificationInput): Promise<MessageResponse> {
+  const { data } = await http.post<MessageResponse>("/auth/resend-verification", input);
+  return data;
 }
 
 export async function login(input: LoginInput): Promise<SessionUser> {
